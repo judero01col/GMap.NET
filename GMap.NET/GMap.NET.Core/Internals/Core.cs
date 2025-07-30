@@ -794,11 +794,11 @@ namespace GMap.NET.Internals
         volatile int _skipOverZoom;
 
 #if NETFRAMEWORK
-        static readonly BlockingCollection<LoadTask> TileLoadQueue4 =
+        readonly BlockingCollection<LoadTask> TileLoadQueue4 =
             new BlockingCollection<LoadTask>(new ConcurrentStack<LoadTask>());
 
-        static List<Task> _tileLoadQueue4Tasks;
-        static int _loadWaitCount;
+        List<Task> _tileLoadQueue4Tasks;
+        int _loadWaitCount;
         void AddLoadTask(LoadTask t)
         {
             if (_tileLoadQueue4Tasks == null)
