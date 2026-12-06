@@ -424,7 +424,7 @@ namespace GMap.NET.MapProviders
 
         public override PureImage GetTileImage(GPoint pos, int zoom)
         {
-            string url = MakeTileImageUrl(pos, zoom, string.Empty);
+            string url = string.Format(CultureInfo.InvariantCulture, UrlFormat, zoom, pos.X, pos.Y);
 
             return GetTileImageUsingHttp(url);
         }
@@ -441,12 +441,6 @@ namespace GMap.NET.MapProviders
 
         #endregion
 
-        string MakeTileImageUrl(GPoint pos, int zoom, string language)
-        {
-            char letter = ServerLetters[GetServerNum(pos, 3)];
-            return string.Format(UrlFormat, letter, zoom, pos.X, pos.Y);
-        }
-
-        static readonly string UrlFormat = "https://{0}.tile.openstreetmap.org/{1}/{2}/{3}.png";
+        static readonly string UrlFormat = "https://tile.openstreetmap.org/{0}/{1}/{2}.png";
     }
 }

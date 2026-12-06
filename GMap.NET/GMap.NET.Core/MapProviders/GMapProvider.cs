@@ -412,7 +412,16 @@ namespace GMap.NET.MapProviders
         protected virtual bool CheckTileImageHttpResponse(WebResponse response)
         {
             //Debug.WriteLine(response.StatusCode + "/" + response.StatusDescription + "/" + response.ContentType + " -> " + response.ResponseUri);
-            return response.ContentType.Contains(responseContentType);
+
+            // some servers return an error tile as an image, so reject anything that isn't a success status
+            if (response is HttpWebResponse http && (int)http.StatusCode / 100 != 2)
+            {
+                Debug.WriteLine("CheckTileImageHttpResponse[bad status " + (int)http.StatusCode + "]: " +
+                                response.ResponseUri);
+                return false;
+            }
+
+            return response.ContentType != null && response.ContentType.Contains(responseContentType);
         }
 
         string _authorization = string.Empty;

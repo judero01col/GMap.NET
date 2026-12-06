@@ -96,7 +96,7 @@ namespace GMap.NET.MapProviders
             {
                 string url =
                     string.Format(
-                        "https://maps.{0}/maps/api/js?client=google-maps-lite&amp;libraries=search&amp;language=en&amp;region=",
+                        "https://maps.{0}/maps/api/js?client=google-maps-lite&libraries=search&language=en&region=",
                         ServerAPIs);
                 try
                 {
@@ -104,24 +104,22 @@ namespace GMap.NET.MapProviders
                         ? Cache.Instance.GetContent(url, CacheType.UrlCache, TimeSpan.FromHours(TTLCache))
                         : string.Empty;
 
-                    if (string.IsNullOrEmpty(html))
+                    bool fetched = string.IsNullOrEmpty(html);
+                    if (fetched)
                     {
                         html = GetContentUsingHttp(url);
-
-                        if (!string.IsNullOrEmpty(html))
-                        {
-                            if (GMaps.Instance.UseUrlCache)
-                            {
-                                Cache.Instance.SaveContent(url, CacheType.UrlCache, html);
-                            }
-                        }
                     }
 
                     if (!string.IsNullOrEmpty(html))
                     {
                         #region -- match versions --
 
-                        var reg = new Regex(string.Format(@"https?://mts?\d.{0}/maps/vt\?lyrs=m@(\d*)", Server),
+                        // did we find the versions we need? if not, retry later rather than use the stale defaults
+                        // (a stale satellite version is what makes Hybrid blurry and Satellite error out)
+                        bool mapMatched = false;
+                        bool satelliteMatched = false;
+
+                        var reg = new Regex(string.Format(@"https?://mts?\d\.{0}/maps/vt\?lyrs=m@(\d+)", Regex.Escape(Server)),
                             RegexOptions.IgnoreCase);
                         var mat = reg.Match(html);
 
@@ -132,6 +130,7 @@ namespace GMap.NET.MapProviders
 
                             if (count > 0)
                             {
+                                mapMatched = true;
                                 string ver = string.Format("m@{0}", gc[1].Value);
                                 string old = GMapProviders.GoogleMap.Version;
 
@@ -157,7 +156,7 @@ namespace GMap.NET.MapProviders
                             }
                         }
 
-                        reg = new Regex(string.Format(@"https?://khms?\d.{0}/kh\?v=(\d*)", Server),
+                        reg = new Regex(string.Format(@"https?://khms?\d\.{0}/kh\?v=(\d+)", Regex.Escape(Server)),
                             RegexOptions.IgnoreCase);
                         mat = reg.Match(html);
 
@@ -168,6 +167,7 @@ namespace GMap.NET.MapProviders
 
                             if (count > 0)
                             {
+                                satelliteMatched = true;
                                 string ver = gc[1].Value;
                                 string old = GMapProviders.GoogleSatelliteMap.Version;
 
@@ -185,7 +185,7 @@ namespace GMap.NET.MapProviders
                             }
                         }
 
-                        reg = new Regex(string.Format(@"https?://mts?\d.{0}/maps/vt\?lyrs=t@(\d*),r@(\d*)", Server),
+                        reg = new Regex(string.Format(@"https?://mts?\d\.{0}/maps/vt\?lyrs=t@(\d+),r@(\d+)", Regex.Escape(Server)),
                             RegexOptions.IgnoreCase);
                         mat = reg.Match(html);
 
@@ -214,12 +214,29 @@ namespace GMap.NET.MapProviders
                         }
 
                         #endregion
-                    }
 
-                    _init = true; // try it only once
+                        // only stop retrying once we've got the versions we need
+                        if (mapMatched && satelliteMatched)
+                        {
+                            _init = true;
+                            if (fetched && GMaps.Instance.UseUrlCache)
+                            {
+                                Cache.Instance.SaveContent(url, CacheType.UrlCache, html);
+                            }
+                        }
+                        else
+                        {
+                            IsInitialized = false;
+                        }
+                    }
+                    else
+                    {
+                        IsInitialized = false;
+                    }
                 }
                 catch (Exception ex)
                 {
+                    IsInitialized = _init;
                     Debug.WriteLine("TryCorrectGoogleVersions failed: " + ex.ToString());
                 }
             }
