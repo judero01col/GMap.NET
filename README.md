@@ -50,8 +50,16 @@ https://github.com/judero01col/GMap.NET/wiki
 - Added the missing .NET 8 and .NET 9 targets to Avalonia.
 - The projects now use the SDK's target framework symbols so that .NET Framework-specific code is compiled only for .NET Framework.
 - Declared Windows Forms designer serialization explicitly for the affected `GMapControl` properties, resolving `WFO1000` on .NET 9 and .NET 10 while preserving the existing designer behavior.
+- GMap.NET.Core uses `System.Data.SQLite` 2.0.4 and `SourceGear.sqlite3` 3.53.3 for .NET Standard, .NET Core, and .NET 6–10. The .NET Framework targets use SQLite 1.0.117 to preserve Any CPU deployment.
+- Verified tile cache writes and reads and MBTiles metadata and tile reads on Windows x64 with .NET Core 3.1 and .NET 10.
 
 On Windows, use Visual Studio's MSBuild to build all declared targets, including the legacy .NET Framework targets.
+
+### LINQPad 5 compatibility
+
+- Verified that `DumpMarkers` and the coordinate overload of `DumpRoute` share a named map panel in LINQPad 5 with the .NET Framework 4.8 build. The test used the local tile cache.
+- When referencing build DLLs directly, point SQLite's `PreLoadSQLite_BaseDirectory` setting to the directory containing the `x86` and `x64` folders with `SQLite.Interop.dll` before creating a map control.
+- The encoded-polyline overload of `DumpRoute` currently throws `FileLoadException` (`0x80131044`) on .NET Framework because `Polylines.dll` lacks a strong name.
 
 ## Version 2.1.6
 
