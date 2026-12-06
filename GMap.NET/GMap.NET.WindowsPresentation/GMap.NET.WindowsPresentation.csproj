@@ -5,12 +5,13 @@
     <Product>GMap.NET.WindowsPresentation</Product>
     <AssemblyTitle>GMap.NET.WindowsPresentation</AssemblyTitle>
     
-    <TargetFrameworks>net46;net461;net462;net47;net471;net472;net48;net481;netcoreapp3.0;netcoreapp3.1;net5.0-windows;net6.0-windows;net7.0-windows</TargetFrameworks>
+    <TargetFrameworks>netcoreapp3.0;netcoreapp3.1;net46;net461;net462;net47;net471;net472;net48;net481;net6.0-windows;net7.0-windows;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>
     <UseWPF>true</UseWPF>
     
     <PackageReleaseNotes>
 - .Net Framework 4.6, 4.7, 4.8 support added
 - .Net Core 3.1, 5.0, 6.0 support added
+- .Net Core 7.0, 8.0, 9.0, 10.0 support added
 
 History Release Notes
 https://github.com/judero01col/GMap.NET/blob/master/README.md#release-notes
