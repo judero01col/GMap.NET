@@ -41,6 +41,14 @@ If you wish to use the cutting-edge version of gmaps-api-net, then you can clone
 # Documentation
 https://github.com/judero01col/GMap.NET/wiki
 
+## Publishing to NuGet
+
+The **Publish NuGet packages** workflow builds all six release packages. Run it manually from GitHub Actions to download and review the `nuget-packages` artifact before publishing.
+
+Configure NuGet.org Trusted Publishing once for this repository. Set **Repository Owner** to `judero01col`, **Repository** to `GMap.NET`, **Workflow File** to `publish-nuget.yml`, and **Environment** to `nuget`. In the GitHub `nuget` environment, set the `NUGET_USER` variable to the NuGet.org profile name authorized to publish the packages.
+
+Push a tag such as `GMap.NETv2.1.9` to publish. The version in the tag must match `PackageVersion` in `Directory.Build.props`. The workflow publishes dependencies before the Windows metapackage. If a run partially succeeds, rerun it to skip package versions already published.
+
 # Release Notes
 
 ## Version 2.1.9
