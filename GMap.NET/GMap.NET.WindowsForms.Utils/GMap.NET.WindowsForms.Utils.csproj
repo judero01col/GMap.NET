@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <PackageId>GMap.NET.WinForms.Utils</PackageId>
@@ -9,13 +9,7 @@
     <UseWindowsForms>true</UseWindowsForms>
       
     <PackageReleaseNotes>
-- Includes the SQL Server client security update from GMap.NET.Core 2.1.9.
-- Verified in LINQPad 5 that DumpMarkers and the coordinate overload of DumpRoute share a named map panel on .NET Framework 4.8.
-- When referencing build DLLs directly in LINQPad, configure SQLite's PreLoadSQLite_BaseDirectory to locate SQLite.Interop.dll.
-- Known issue on .NET Framework. The encoded-polyline overload of DumpRoute throws FileLoadException (0x80131044) because Polylines.dll lacks a strong name.
-
-Full release notes
-https://github.com/judero01col/GMap.NET/blob/master/README.md#version-219
+- Updated the WinForms and Core dependencies to 2.2.0.
     </PackageReleaseNotes>    
   </PropertyGroup>
 

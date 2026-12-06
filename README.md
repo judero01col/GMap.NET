@@ -45,17 +45,28 @@ https://github.com/judero01col/GMap.NET/wiki
 
 The **Publish NuGet packages** workflow builds all six release packages. Run it manually from GitHub Actions to download and review the `nuget-packages` artifact before publishing.
 
-Configure NuGet.org Trusted Publishing once for this repository. Set **Repository Owner** to `judero01col`, **Repository** to `GMap.NET`, **Workflow File** to `publish-nuget.yml`, and **Environment** to `nuget`. In the GitHub `nuget` environment, set the `NUGET_USER` variable to the NuGet.org profile name authorized to publish the packages.
+Configure NuGet.org Trusted Publishing once for this repository. Set **Repository Owner** to `judero01col`, **Repository** to `GMap.NET`, **Workflow File** to `publish-nuget.yml`, and **Environment** to `nuget`. Choose the NuGet.org account or organization that owns the packages as the policy owner. In the GitHub `nuget` environment, set `NUGET_USER` to the NuGet.org username of the person who created the policy. If the token exchange returns HTTP 401, check the creator's username and confirm that the policy is active and matches the workflow and environment.
 
-Push a tag such as `GMap.NETv2.1.9` to publish. The version in the tag must match `PackageVersion` in `Directory.Build.props`. The workflow publishes dependencies before the Windows metapackage. If a run partially succeeds, rerun it to skip package versions already published.
+To publish 2.2.0, push the tag `GMap.NETv2.2.0` on the release commit. The version in the tag must match `PackageVersion` in `Directory.Build.props`. The workflow publishes dependencies before the Windows metapackage. If a run partially succeeds, rerun it to skip package versions already published.
 
 # Release Notes
 
-## Unreleased
+## Version 2.2.0
 
+- Added Azure Maps road, dark, satellite, hybrid, terrain, traffic, weather radar, and weather infrared providers to GMap.NET.Core, based on the RL-Manny fork.
+- Improved tile loading across Windows Forms, WPF, and Avalonia with selective retries for transient failures and fallback imagery outside provider zoom ranges.
+- Improved Google tile version discovery and switched OpenStreetMap to its canonical HTTPS tile endpoint.
+- Bing requests that carry credentials now use HTTPS. The bundled Bing key fallback is disabled by default. Supply your own key, or set `TryGetDefaultKey` to opt in to the fallback.
+- Fixed long WPF routes disappearing at high zoom by clipping route geometry to the visible area.
 - Added the `OnEndDrag` event to the Windows Forms, WPF, and Avalonia map controls. It fires once when an active drag ends and handlers can subscribe directly on each control.
 - Declared the intentional hiding of `DefaultStroke` in `GMapBaloonToolTip` to resolve compiler warning `CS0108`.
 - Replaced obsolete cryptographic provider constructors with `SHA1.Create()` and `TripleDES.Create()`, preserving provider IDs, cache hashes, and compatibility with existing encrypted data.
+
+### Azure Maps
+
+Set `GMapProviders.AzureMap.SubscriptionKey` from your application's secret configuration, then select an Azure provider as the map control's `MapProvider`. Each Azure provider can override the shared key. For header-based authentication, leave the key empty and supply the headers through `GMapProvider.WebRequestFactory`.
+
+Call `GetAttribution` with the visible bounds and zoom for each displayed Azure layer and display the returned text. For a hybrid map, include both Azure layers from `Overlays`. See [Azure Maps attribution guidance](https://learn.microsoft.com/en-us/azure/azure-maps/how-to-show-attribution).
 
 ## Version 2.1.9
 

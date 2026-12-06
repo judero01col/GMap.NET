@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <PackageId>GMap.NET.Core</PackageId>
@@ -8,13 +8,10 @@
     <DefineConstants>MONO_disabled;SQLite;MySQL_disabled;PostgreSQL_disabled;$(DefineConstants)</DefineConstants>
     <TargetFrameworks>net46;net461;net462;net47;net471;net472;net48;net481;netstandard2.1;netcoreapp3.0;netcoreapp3.1;net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
     <PackageReleaseNotes>
-- Updated System.Data.SqlClient to 4.8.6 to address CVE-2024-0056.
-- HTTPS requests through SOCKS use TLS and honor the destination port.
-- HTTP requests use a stable GMap.NET User-Agent and preserve custom request factory values.
-- Encoded reserved characters in OpenStreetMap and GraphHopper geocoding queries and fixed false success reports from uninitialized SQLite tile caches.
-
-Full release notes
-https://github.com/judero01col/GMap.NET/blob/master/README.md#version-219
+- Added Azure Maps road, dark, satellite, hybrid, terrain, traffic, weather radar, and weather infrared layers with shared-key configuration and viewport attribution.
+- Added selective retries for transient tile failures and tile fallback outside provider zoom ranges.
+- Improved Google tile version discovery, switched OpenStreetMap to its canonical HTTPS tile endpoint, and disabled Bing's bundled key fallback by default.
+- Replaced obsolete SHA1 and TripleDES provider constructors while preserving existing cache and encrypted data compatibility.
     </PackageReleaseNotes>    
   </PropertyGroup>
 

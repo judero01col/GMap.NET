@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <PackageId>GMap.NET.WinAvalonia</PackageId>
         <Product>GMap.NET.WinAvalonia</Product>
@@ -8,11 +8,8 @@
         <LangVersion>default</LangVersion>
         <TargetFrameworks>net461;net462;net47;net471;net472;net48;net481;netcoreapp3.0;netcoreapp3.1;net6.0-windows;net7.0-windows;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>
         <PackageReleaseNotes>
-- Updated SkiaSharp and its native assets to 2.88.9, System.Drawing.Common to 4.7.3, and Tmds.DBus to 0.92.0 to address known security advisories.
-- Includes the SQL Server client security update from GMap.NET.Core 2.1.9.
-
-Full release notes
-https://github.com/judero01col/GMap.NET/blob/master/README.md#version-219
+- Added OnEndDrag, which fires once when an active map drag ends.
+- Updated tile rendering for zoom fallback and includes the Azure Maps providers from GMap.NET.Core 2.2.0.
         </PackageReleaseNotes>
     </PropertyGroup>
 

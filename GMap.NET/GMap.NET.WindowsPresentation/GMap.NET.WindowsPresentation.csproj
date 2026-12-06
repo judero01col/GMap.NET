@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
 
   <PropertyGroup>
     <PackageId>GMap.NET.WinPresentation</PackageId>    
@@ -9,10 +9,9 @@
     <UseWPF>true</UseWPF>
     
     <PackageReleaseNotes>
-- Includes the SQL Server client security update from GMap.NET.Core 2.1.9.
-
-Full release notes
-https://github.com/judero01col/GMap.NET/blob/master/README.md#version-219
+- Added OnEndDrag, which fires once when an active map drag ends.
+- Fixed long routes disappearing at high zoom by clipping route geometry to the visible area.
+- Updated tile rendering for zoom fallback and includes the Azure Maps providers from GMap.NET.Core 2.2.0.
     </PackageReleaseNotes>
   </PropertyGroup>
 
