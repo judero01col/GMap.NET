@@ -201,7 +201,7 @@ namespace GMap.NET.MapProviders
 
         string MakeGeocoderUrl(string keywords)
         {
-            return string.Format(GeocoderUrlFormat, keywords.Replace(' ', '+'));
+            return string.Format(GeocoderUrlFormat, Uri.EscapeDataString(keywords));
         }
 
         string MakeReverseGeocoderUrl(PointLatLng pt)

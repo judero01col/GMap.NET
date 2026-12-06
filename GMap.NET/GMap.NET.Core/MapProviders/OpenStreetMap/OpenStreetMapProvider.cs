@@ -226,7 +226,7 @@ namespace GMap.NET.MapProviders
 
         string MakeGeocoderUrl(string keywords)
         {
-            return string.Format(GeocoderUrlFormat, keywords.Replace(' ', '+'));
+            return string.Format(GeocoderUrlFormat, Uri.EscapeDataString(keywords));
         }
 
         string MakeDetailedGeocoderUrl(Placemark placemark)
@@ -234,12 +234,12 @@ namespace GMap.NET.MapProviders
             string street = String.Join(" ", new[] {placemark.HouseNo, placemark.ThoroughfareName}).Trim();
 
             return string.Format(GeocoderDetailedUrlFormat,
-                street.Replace(' ', '+'),
-                placemark.LocalityName.Replace(' ', '+'),
-                placemark.SubAdministrativeAreaName.Replace(' ', '+'),
-                placemark.AdministrativeAreaName.Replace(' ', '+'),
-                placemark.CountryName.Replace(' ', '+'),
-                placemark.PostalCodeNumber.Replace(' ', '+'));
+                Uri.EscapeDataString(street),
+                Uri.EscapeDataString(placemark.LocalityName ?? string.Empty),
+                Uri.EscapeDataString(placemark.SubAdministrativeAreaName ?? string.Empty),
+                Uri.EscapeDataString(placemark.AdministrativeAreaName ?? string.Empty),
+                Uri.EscapeDataString(placemark.CountryName ?? string.Empty),
+                Uri.EscapeDataString(placemark.PostalCodeNumber ?? string.Empty));
         }
 
         string MakeReverseGeocoderUrl(PointLatLng pt)

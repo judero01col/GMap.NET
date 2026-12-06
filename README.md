@@ -48,6 +48,10 @@ https://github.com/judero01col/GMap.NET/wiki
 - Updated GMap.NET.Core to `System.Data.SqlClient` 4.8.6 to address CVE-2024-0056.
 - Updated Avalonia's transitive dependencies to `SkiaSharp` and its native assets 2.88.9, `System.Drawing.Common` 4.7.3, and `Tmds.DBus` 0.92.0 to address known security advisories.
 - The Windows Forms demo now inherits the correct SQLite version for each target from GMap.NET.Core. It explicitly uses the Windows Forms `MethodInvoker` delegate and removes the startup diagnostics that cloned overlays with `BinaryFormatter`.
+- HTTPS requests through SOCKS use TLS and honor the destination port.
+- HTTP requests use a stable GMap.NET `User-Agent` by default and preserve the value supplied by a custom request factory.
+- OpenStreetMap and GraphHopper geocoding encode reserved characters in search terms. SQLite tile cache writes report failure when the cache is uninitialized.
+- Google and GraphHopper integration tests read API keys from `GMAP_TEST_GOOGLE_API_KEY` and `GMAP_TEST_GRAPHHOPPER_API_KEY`, respectively.
 
 On Windows, use Visual Studio's MSBuild to build all declared targets, including the legacy .NET Framework targets.
 

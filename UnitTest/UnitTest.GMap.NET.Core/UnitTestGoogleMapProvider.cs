@@ -6,7 +6,20 @@ namespace UnitTest.GMap.NET.Core
     [TestClass]
     public class UnitTestGoogleMapProvider
     {
-        string ApiKey = "AIzaSyDn8qjiDcnGHOriIrmCnbHs8RK4h_WoGpg";
+        private string ApiKey = null!;
+
+        [TestInitialize]
+        public void LoadApiKey()
+        {
+            const string variable = "GMAP_TEST_GOOGLE_API_KEY";
+            var key = Environment.GetEnvironmentVariable(variable);
+            if (string.IsNullOrWhiteSpace(key))
+            {
+                Assert.Inconclusive($"Set {variable} to run this integration test.");
+            }
+
+            ApiKey = key!;
+        }
 
         [TestMethod]
         public void TestGetPoint()

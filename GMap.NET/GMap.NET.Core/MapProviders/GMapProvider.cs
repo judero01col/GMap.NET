@@ -345,11 +345,10 @@ namespace GMap.NET.MapProviders
 
         /// <summary>
         ///     Gets or sets the value of the User-agent HTTP header.
-        ///     It's pseudo-randomized to avoid blockages...
+        ///     Set this to a stable identifier for your application when the provider requires it.
         /// </summary>
-        public static string UserAgent = string.Format(
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:{0}.0) Gecko/20100101 Firefox/{0}.0",
-            Stuff.Random.Next((DateTime.Today.Year - 2012) * 10 - 10, (DateTime.Today.Year - 2012) * 10));
+        public static string UserAgent = "GMap.NET/" + typeof(GMapProvider).Assembly.GetName().Version.ToString(3) +
+                                         " (+https://github.com/judero01col/GMap.NET)";
 
         /// <summary>
         ///     timeout for provider connections
@@ -455,7 +454,10 @@ namespace GMap.NET.MapProviders
 
             if (request is HttpWebRequest r)
             {
-                r.UserAgent = UserAgent;
+                if (string.IsNullOrEmpty(r.UserAgent))
+                {
+                    r.UserAgent = UserAgent;
+                }
                 r.ReadWriteTimeout = TimeoutMs * 6;
                 r.Accept = requestAccept;
                 if (!string.IsNullOrEmpty(RefererUrl))
@@ -467,9 +469,9 @@ namespace GMap.NET.MapProviders
             }
             else
             {
-                if (!string.IsNullOrEmpty(UserAgent))
+                if (!string.IsNullOrEmpty(UserAgent) && string.IsNullOrEmpty(request.Headers["User-Agent"]))
                 {
-                    request.Headers.Add("User-Agent", UserAgent);
+                    request.Headers.Set("User-Agent", UserAgent);
                 }
 
                 if (!string.IsNullOrEmpty(requestAccept))
@@ -548,7 +550,10 @@ namespace GMap.NET.MapProviders
 
             if (request is HttpWebRequest r)
             {
-                r.UserAgent = UserAgent;
+                if (string.IsNullOrEmpty(r.UserAgent))
+                {
+                    r.UserAgent = UserAgent;
+                }
                 r.ReadWriteTimeout = TimeoutMs * 6;
                 r.Accept = requestAccept;
                 r.Referer = RefererUrl;
@@ -556,9 +561,9 @@ namespace GMap.NET.MapProviders
             }
             else
             {
-                if (!string.IsNullOrEmpty(UserAgent))
+                if (!string.IsNullOrEmpty(UserAgent) && string.IsNullOrEmpty(request.Headers["User-Agent"]))
                 {
-                    request.Headers.Add("User-Agent", UserAgent);
+                    request.Headers.Set("User-Agent", UserAgent);
                 }
 
                 if (!string.IsNullOrEmpty(requestAccept))

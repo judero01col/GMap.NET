@@ -639,7 +639,7 @@ namespace GMap.NET.CacheProviders
 
         bool PureImageCache.PutImageToCache(byte[] tile, int type, GPoint pos, int zoom)
         {
-            bool ret = true;
+            bool ret = _created;
 
             if (_created)
             {

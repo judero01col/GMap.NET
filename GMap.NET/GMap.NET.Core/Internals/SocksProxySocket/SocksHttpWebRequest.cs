@@ -2,6 +2,7 @@
 using System.Collections.Specialized;
 using System.IO;
 using System.Net;
+using System.Net.Security;
 using System.Net.Sockets;
 using System.Text;
 using Org.Mentalis.Network.ProxySocket;
@@ -191,7 +192,7 @@ namespace GMap.NET.Internals
 
             var message = new StringBuilder();
 
-            message.AppendFormat("{0} {1} HTTP/1.0\r\nHost: {2}\r\n", Method, RequestUri.PathAndQuery, RequestUri.Host);
+            message.AppendFormat("{0} {1} HTTP/1.0\r\nHost: {2}\r\n", Method, RequestUri.PathAndQuery, RequestUri.Authority);
 
             // add the headers
             foreach (object key in Headers.Keys)
@@ -229,73 +230,64 @@ namespace GMap.NET.Internals
 
         private SocksHttpWebResponse InternalGetResponse()
         {
-            MemoryStream data = null;
-            string header = string.Empty;
-
-            using (var socksConnection =
-                new ProxySocket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
+            bool useTls = RequestUri.Scheme == Uri.UriSchemeHttps;
+            if (!useTls && RequestUri.Scheme != Uri.UriSchemeHttp)
             {
-                var proxyUri = Proxy.GetProxy(RequestUri);
-                var ipAddress = GetProxyIpAddress(proxyUri);
-                socksConnection.ProxyEndPoint = new IPEndPoint(ipAddress, proxyUri.Port);
-                socksConnection.ProxyType = ProxyTypes.Socks5;
-
-                // open connection
-                socksConnection.Connect(RequestUri.Host, 80);
-
-                // send an HTTP request
-                socksConnection.Send(Encoding.UTF8.GetBytes(RequestMessage));
-
-                // read the HTTP reply
-                byte[] buffer = new byte[1024 * 4];
-                int bytesReceived;
-                bool headerDone = false;
-
-                while ((bytesReceived = socksConnection.Receive(buffer)) > 0)
-                {
-                    if (!headerDone)
-                    {
-                        string headPart = Encoding.UTF8.GetString(buffer, 0, bytesReceived > 1024 ? 1024 : bytesReceived);
-                        int indexOfFirstBlankLine = headPart.IndexOf("\r\n\r\n");
-                        if (indexOfFirstBlankLine > 0)
-                        {
-                            headPart = headPart.Substring(0, indexOfFirstBlankLine);
-                            header += headPart;
-                            headerDone = true;
-
-                            int headerPartLength = Encoding.UTF8.GetByteCount(headPart) + 4;
-
-                            // 0123456789
-                            //   ----
-                            if (headerPartLength < bytesReceived)
-                            {
-                                data = new MemoryStream();
-                                data.Write(buffer, headerPartLength, bytesReceived - headerPartLength);
-                            }
-                        }
-                        else
-                        {
-                            header += headPart;
-                        }
-                    }
-                    else
-                    {
-                        if (data == null)
-                        {
-                            data = new MemoryStream();
-                        }
-
-                        data.Write(buffer, 0, bytesReceived);
-                    }
-                }
-
-                if (data != null)
-                {
-                    data.Position = 0;
-                }
+                throw new NotSupportedException("SOCKS requests support HTTP and HTTPS only.");
             }
 
-            return new SocksHttpWebResponse(data, header);
+            using (var socket = new ProxySocket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
+            {
+                var proxyUri = Proxy.GetProxy(RequestUri);
+                socket.ProxyEndPoint = new IPEndPoint(GetProxyIpAddress(proxyUri), proxyUri.Port);
+                socket.ProxyType = ProxyTypes.Socks5;
+                socket.Connect(RequestUri.IdnHost, RequestUri.Port);
+
+                using (var network = new NetworkStream(socket))
+                using (var secure = useTls ? new SslStream(network, leaveInnerStreamOpen: true) : null)
+                {
+                    if (secure != null)
+                    {
+                        secure.AuthenticateAsClient(RequestUri.IdnHost);
+                    }
+
+                    Stream transport = secure ?? (Stream)network;
+                    var requestBytes = Encoding.UTF8.GetBytes(RequestMessage);
+                    transport.Write(requestBytes, 0, requestBytes.Length);
+
+                    using (var response = new BufferedStream(transport))
+                    using (var headers = new MemoryStream())
+                    {
+                        uint tail = 0;
+                        int value;
+                        do
+                        {
+                            value = response.ReadByte();
+                            if (value < 0)
+                            {
+                                throw new WebException("The SOCKS HTTP response ended before its headers were complete.");
+                            }
+
+                            headers.WriteByte((byte)value);
+                            tail = (tail << 8) | (uint)value;
+                        } while (tail != 0x0d0a0d0a); // CRLF CRLF
+
+                        string header = Encoding.UTF8.GetString(headers.GetBuffer(), 0, (int)headers.Length - 4);
+                        var data = new MemoryStream();
+                        try
+                        {
+                            response.CopyTo(data);
+                            data.Position = 0;
+                            return new SocksHttpWebResponse(data, header);
+                        }
+                        catch
+                        {
+                            data.Dispose();
+                            throw;
+                        }
+                    }
+                }
+            }
         }
 
         private static IPAddress GetProxyIpAddress(Uri proxyUri)
