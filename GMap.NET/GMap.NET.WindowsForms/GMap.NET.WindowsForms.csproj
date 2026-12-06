@@ -10,13 +10,11 @@
     <DefineConstants>ContinuesMapNo;$(DefineConstants)</DefineConstants>
     
     <PackageReleaseNotes>
-- Insert and IndexOf are implemented in ObservableCollection
-- .Net Framework 4.6, 4.7, 4.8 support added
-- .Net Core 3.1, 5.0, 6.0 support added
-- .Net Core 7.0, 8.0, 9.0, 10.0 support added
+- Added Windows targets for .NET 7, 8, 9, and 10.
+- Declared designer serialization explicitly for the affected GMapControl properties to resolve WFO1000 on .NET 9 and .NET 10.
 
-History Release Notes
-https://github.com/judero01col/GMap.NET/blob/master/README.md#release-notes
+Full release notes
+https://github.com/judero01col/GMap.NET/blob/master/README.md#version-217
     </PackageReleaseNotes>
   </PropertyGroup>
 

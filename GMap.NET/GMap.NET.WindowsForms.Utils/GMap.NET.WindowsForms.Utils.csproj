@@ -9,8 +9,12 @@
     <UseWindowsForms>true</UseWindowsForms>
       
     <PackageReleaseNotes>
-        - ObjectExtensions LINQPad
-        Use .DumpMarkers() or .DumpRoute() to add markers or route lines to a map in a new result pane
+- Added Windows targets for .NET 7, 8, 9, and 10.
+- Verified in LINQPad 5 that DumpMarkers and the coordinate overload of DumpRoute share a named map panel on .NET Framework 4.8.
+- Known issue on .NET Framework. The encoded-polyline overload of DumpRoute throws FileLoadException (0x80131044) because Polylines.dll lacks a strong name.
+
+Full release notes
+https://github.com/judero01col/GMap.NET/blob/master/README.md#version-217
     </PackageReleaseNotes>    
   </PropertyGroup>
 

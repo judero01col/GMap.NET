@@ -8,13 +8,11 @@
         <LangVersion>default</LangVersion>
         <TargetFrameworks>net461;net462;net47;net471;net472;net48;net481;netcoreapp3.0;netcoreapp3.1;net6.0-windows;net7.0-windows;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>
         <PackageReleaseNotes>
-- .Net Framework 4.7, 4.8 support added
-- .Net Core 3.1, 5.0, 6.0 support added
-- .Net Core 7.0, 8.0, 9.0, 10.0 support added
-- New GMap.NET.WinAvalonia library
+- Added Windows targets for .NET 7, 8, 9, and 10, including the previously missing .NET 8 and .NET 9 targets.
+- Corrected target framework symbols so modern .NET builds use the intended code paths.
 
-History Release Notes
-https://github.com/judero01col/GMap.NET/blob/master/README.md#release-notes
+Full release notes
+https://github.com/judero01col/GMap.NET/blob/master/README.md#version-217
         </PackageReleaseNotes>
     </PropertyGroup>
 

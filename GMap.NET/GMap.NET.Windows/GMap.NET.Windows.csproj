@@ -8,15 +8,11 @@
     <TargetFrameworks>net46;net461;net462;net47;net471;net472;net48;net481;netcoreapp3.0;netcoreapp3.1;net6.0-windows;net7.0-windows;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>
 
     <PackageReleaseNotes>
-Library migrated to .Net Core and published in new individual packages
+- Updated the GMap.NET Windows metapackage to depend on the 2.1.7 WinForms and WinPresentation packages.
+- Added Windows targets for .NET 7, 8, 9, and 10.
 
-- GMap.NET.Core
-- GMap.NET.WinForms
-- GMap.NET.WinPresentation
-- GMap.NET.WinAvalonia
-
-History Release Notes
-https://github.com/judero01col/GMap.NET/blob/master/README.md#release-notes
+Full release notes
+https://github.com/judero01col/GMap.NET/blob/master/README.md#version-217
     </PackageReleaseNotes>
 
   </PropertyGroup>  
