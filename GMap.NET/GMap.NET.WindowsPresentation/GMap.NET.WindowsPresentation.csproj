@@ -9,11 +9,10 @@
     <UseWPF>true</UseWPF>
     
     <PackageReleaseNotes>
-- Added Windows targets for .NET 8, 9, and 10.
-- Corrected target framework symbols so modern .NET builds use the intended code paths.
+- Includes the SQL Server client security update from GMap.NET.Core 2.1.9.
 
 Full release notes
-https://github.com/judero01col/GMap.NET/blob/master/README.md#version-218
+https://github.com/judero01col/GMap.NET/blob/master/README.md#version-219
     </PackageReleaseNotes>
   </PropertyGroup>
 
