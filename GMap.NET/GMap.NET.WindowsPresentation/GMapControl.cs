@@ -3287,6 +3287,15 @@ namespace GMap.NET.WindowsPresentation
             remove { _core.OnTileLoadStart -= value; }
         }
 
+        /// <summary>
+        ///     Occurs when an active map drag ends.
+        /// </summary>
+        public event EndDrag OnEndDrag
+        {
+            add { _core.OnEndDrag += value; }
+            remove { _core.OnEndDrag -= value; }
+        }
+
         public event MapDrag OnMapDrag
         {
             add { _core.OnMapDrag += value; }

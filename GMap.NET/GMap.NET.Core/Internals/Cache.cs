@@ -194,11 +194,12 @@ namespace GMap.NET.Internals
 
         #region -- etc cache --
 
-        static readonly SHA1CryptoServiceProvider HashProvider = new SHA1CryptoServiceProvider();
-
         void ConvertToHash(ref string s)
         {
-            s = BitConverter.ToString(HashProvider.ComputeHash(Encoding.Unicode.GetBytes(s)));
+            using (var hashProvider = SHA1.Create())
+            {
+                s = BitConverter.ToString(hashProvider.ComputeHash(Encoding.Unicode.GetBytes(s)));
+            }
         }
 
         public void SaveContent(string url, CacheType type, string content)

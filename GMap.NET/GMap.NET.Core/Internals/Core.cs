@@ -401,6 +401,8 @@ namespace GMap.NET.Internals
         /// </summary>
         public event MapDrag OnMapDrag;
 
+        public event EndDrag OnEndDrag;
+
         /// <summary>
         ///     occurs on map zoom changed
         /// </summary>
@@ -637,10 +639,15 @@ namespace GMap.NET.Internals
         /// </summary>
         public void EndDrag()
         {
+            bool wasDragging = IsDragging;
             IsDragging = false;
             MouseDown = GPoint.Empty;
 
             Refresh.Set();
+            if (wasDragging)
+            {
+                OnEndDrag?.Invoke();
+            }
         }
 
         /// <summary>

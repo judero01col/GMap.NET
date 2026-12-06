@@ -51,6 +51,12 @@ Push a tag such as `GMap.NETv2.1.9` to publish. The version in the tag must matc
 
 # Release Notes
 
+## Unreleased
+
+- Added the `OnEndDrag` event to the Windows Forms, WPF, and Avalonia map controls. It fires once when an active drag ends and handlers can subscribe directly on each control.
+- Declared the intentional hiding of `DefaultStroke` in `GMapBaloonToolTip` to resolve compiler warning `CS0108`.
+- Replaced obsolete cryptographic provider constructors with `SHA1.Create()` and `TripleDES.Create()`, preserving provider IDs, cache hashes, and compatibility with existing encrypted data.
+
 ## Version 2.1.9
 
 - Updated GMap.NET.Core to `System.Data.SqlClient` 4.8.6 to address CVE-2024-0056.

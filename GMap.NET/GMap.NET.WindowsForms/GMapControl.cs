@@ -3262,6 +3262,15 @@ namespace GMap.NET.WindowsForms
         }
 
         /// <summary>
+        ///     Occurs when an active map drag ends.
+        /// </summary>
+        public event EndDrag OnEndDrag
+        {
+            add { Core.OnEndDrag += value; }
+            remove { Core.OnEndDrag -= value; }
+        }
+
+        /// <summary>
         ///     occurs on map drag
         /// </summary>
         public event MapDrag OnMapDrag
