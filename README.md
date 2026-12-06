@@ -53,52 +53,135 @@ To publish 2.2.0, push the tag `GMap.NETv2.2.0` on the release commit. The versi
 
 ## Version 2.2.0
 
-- Added Azure Maps road, dark, satellite, hybrid, terrain, traffic, weather radar, and weather infrared providers to GMap.NET.Core, based on the RL-Manny fork.
-- Improved tile loading across Windows Forms, WPF, and Avalonia with selective retries for transient failures and fallback imagery outside provider zoom ranges.
+#### GMap.NET.Core
+
+- Added Azure Maps road, dark, satellite, hybrid, terrain, traffic, weather radar, and weather infrared providers, based on the RL-Manny fork.
+- Added selective retries for transient tile failures and fallback imagery outside provider zoom ranges.
 - Improved Google tile version discovery and switched OpenStreetMap to its canonical HTTPS tile endpoint.
 - Bing requests that carry credentials now use HTTPS. The bundled Bing key fallback is disabled by default. Supply your own key, or set `TryGetDefaultKey` to opt in to the fallback.
-- Fixed long WPF routes disappearing at high zoom by clipping route geometry to the visible area.
-- Added the `OnEndDrag` event to the Windows Forms, WPF, and Avalonia map controls. It fires once when an active drag ends and handlers can subscribe directly on each control.
-- Declared the intentional hiding of `DefaultStroke` in `GMapBaloonToolTip` to resolve compiler warning `CS0108`.
 - Replaced obsolete cryptographic provider constructors with `SHA1.Create()` and `TripleDES.Create()`, preserving provider IDs, cache hashes, and compatibility with existing encrypted data.
 
-### Azure Maps
+##### Azure Maps
 
 Set `GMapProviders.AzureMap.SubscriptionKey` from your application's secret configuration, then select an Azure provider as the map control's `MapProvider`. Each Azure provider can override the shared key. For header-based authentication, leave the key empty and supply the headers through `GMapProvider.WebRequestFactory`.
 
 Call `GetAttribution` with the visible bounds and zoom for each displayed Azure layer and display the returned text. For a hybrid map, include both Azure layers from `Overlays`. See [Azure Maps attribution guidance](https://learn.microsoft.com/en-us/azure/azure-maps/how-to-show-attribution).
 
+#### GMap.NET.WinForms
+
+- Added `OnEndDrag`, which fires once when an active map drag ends.
+- Updated tile rendering to display fallback imagery outside provider zoom ranges.
+- Declared the intentional hiding of `DefaultStroke` in `GMapBaloonToolTip` to resolve compiler warning `CS0108`.
+
+#### GMap.NET.WinForms.Utils
+
+- Updated the Core and WinForms dependencies to 2.2.0.
+
+#### GMap.NET.WinPresentation
+
+- Added `OnEndDrag`, which fires once when an active map drag ends.
+- Updated tile rendering to display fallback imagery outside provider zoom ranges.
+- Fixed long routes disappearing at high zoom by clipping route geometry to the visible area.
+
+#### GMap.NET.Avalonia
+
+- Added `OnEndDrag`, which fires once when an active map drag ends.
+- Updated tile rendering to display fallback imagery outside provider zoom ranges.
+
+#### GMap.NET.Windows
+
+- Updated the Windows metapackage to depend on WinForms and WinPresentation 2.2.0.
+
 ## Version 2.1.9
 
-- Updated GMap.NET.Core to `System.Data.SqlClient` 4.8.6 to address CVE-2024-0056.
-- Updated Avalonia's transitive dependencies to `SkiaSharp` and its native assets 2.88.9, `System.Drawing.Common` 4.7.3, and `Tmds.DBus` 0.92.0 to address known security advisories.
-- The Windows Forms demo now inherits the correct SQLite version for each target from GMap.NET.Core. It explicitly uses the Windows Forms `MethodInvoker` delegate and removes the startup diagnostics that cloned overlays with `BinaryFormatter`.
+#### GMap.NET.Core
+
+- Updated `System.Data.SqlClient` to 4.8.6 to address CVE-2024-0056.
 - HTTPS requests through SOCKS use TLS and honor the destination port.
 - HTTP requests use a stable GMap.NET `User-Agent` by default and preserve the value supplied by a custom request factory.
 - OpenStreetMap and GraphHopper geocoding encode reserved characters in search terms. SQLite tile cache writes report failure when the cache is uninitialized.
 - Google and GraphHopper integration tests read API keys from `GMAP_TEST_GOOGLE_API_KEY` and `GMAP_TEST_GRAPHHOPPER_API_KEY`, respectively.
 
-On Windows, use Visual Studio's MSBuild to build all declared targets, including the legacy .NET Framework targets.
+#### GMap.NET.WinForms
 
-### LINQPad 5 compatibility
+- The Windows Forms demo now inherits the correct SQLite version for each target from GMap.NET.Core. It explicitly uses the Windows Forms `MethodInvoker` delegate and removes the startup diagnostics that cloned overlays with `BinaryFormatter`.
+
+#### GMap.NET.WinForms.Utils
+
+##### LINQPad 5 compatibility
 
 - Verified that `DumpMarkers` and the coordinate overload of `DumpRoute` share a named map panel in LINQPad 5 with the .NET Framework 4.8 build. The test used the local tile cache.
 - When referencing build DLLs directly, point SQLite's `PreLoadSQLite_BaseDirectory` setting to the directory containing the `x86` and `x64` folders with `SQLite.Interop.dll` before creating a map control.
 - The encoded-polyline overload of `DumpRoute` currently throws `FileLoadException` (`0x80131044`) on .NET Framework because `Polylines.dll` lacks a strong name.
 
+#### GMap.NET.Avalonia
+
+- Updated `SkiaSharp` and its native assets to 2.88.9, `System.Drawing.Common` to 4.7.3, and `Tmds.DBus` to 0.92.0 to address known security advisories.
+
+#### Build notes
+
+On Windows, use Visual Studio's MSBuild to build all declared targets, including the legacy .NET Framework targets.
+
 ## Version 2.1.8
 
-- GMap.NET.Core adds targets for .NET 8, 9, and 10. Windows Forms, Windows Forms Utils, Windows Presentation, and Avalonia target the Windows variants of those versions.
-- Restored the .NET Core 3.1 target in GMap.NET.Core and added the `System.Security.Principal.Windows` reference needed by `WindowsIdentity` when selecting the default cache location.
-- Added the missing .NET 8 and .NET 9 targets to Avalonia.
-- The projects now use the SDK's target framework symbols so that .NET Framework-specific code is compiled only for .NET Framework.
-- Declared Windows Forms designer serialization explicitly for the affected `GMapControl` properties, resolving `WFO1000` on .NET 9 and .NET 10 while preserving the existing designer behavior.
-- GMap.NET.Core uses `System.Data.SQLite` 2.0.4 and `SourceGear.sqlite3` 3.53.3 for .NET Standard, .NET Core, and .NET 6–10. The .NET Framework targets use SQLite 1.0.117 to preserve Any CPU deployment.
+#### GMap.NET.Core
+
+- Added targets for .NET 8, 9, and 10.
+- Restored the .NET Core 3.1 target and added the `System.Security.Principal.Windows` reference needed by `WindowsIdentity` when selecting the default cache location.
+- Updated to `System.Data.SQLite` 2.0.4 and `SourceGear.sqlite3` 3.53.3 for .NET Standard, .NET Core, and .NET 6–10. The .NET Framework targets use SQLite 1.0.117 to preserve Any CPU deployment.
 - Verified tile cache writes and reads and MBTiles metadata and tile reads on Windows x64 with .NET Core 3.1 and .NET 10.
+
+#### GMap.NET.WinForms
+
+- Added Windows targets for .NET 8, 9, and 10.
+- Declared designer serialization explicitly for the affected `GMapControl` properties, resolving `WFO1000` on .NET 9 and .NET 10 while preserving the existing designer behavior.
+
+#### GMap.NET.WinForms.Utils
+
+- Added Windows targets for .NET 8, 9, and 10.
+
+#### GMap.NET.WinPresentation
+
+- Added Windows targets for .NET 8, 9, and 10.
+
+#### GMap.NET.Avalonia
+
+- Added Windows targets for .NET 8, 9, and 10, including the previously missing .NET 8 and .NET 9 targets.
+
+#### GMap.NET.Windows
+
+- Added Windows targets for .NET 8, 9, and 10.
+- Updated the Windows metapackage to depend on WinForms and WinPresentation 2.1.8.
+
+#### Build notes
+
+- The projects now use the SDK's target framework symbols so that .NET Framework-specific code is compiled only for .NET Framework.
 
 ## Version 2.1.7
 
+#### GMap.NET.Core
+
 - Added support for .NET 5, 6, and 7.
+
+#### GMap.NET.WinForms
+
+- Added modern .NET support through .NET 7.
+
+#### GMap.NET.WinForms.Utils
+
+- Added modern .NET support through .NET 7.
+
+#### GMap.NET.WinPresentation
+
+- Added modern .NET support through .NET 7.
+
+#### GMap.NET.Avalonia
+
+- Added modern .NET support through .NET 7.
+
+#### GMap.NET.Windows
+
+- Updated the Windows metapackage to depend on WinForms and WinPresentation 2.1.7.
 
 ## Version 2.1.6
 
