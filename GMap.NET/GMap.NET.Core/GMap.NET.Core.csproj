@@ -8,13 +8,13 @@
     <DefineConstants>MONO_disabled;SQLite;MySQL_disabled;PostgreSQL_disabled;$(DefineConstants)</DefineConstants>
     <TargetFrameworks>net46;net461;net462;net47;net471;net472;net48;net481;netstandard2.1;netcoreapp3.0;netcoreapp3.1;net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
     <PackageReleaseNotes>
-- Added .NET 7, 8, 9, and 10 targets and restored the .NET Core 3.1 target.
+- Added .NET 8, 9, and 10 targets and restored the .NET Core 3.1 target.
 - Corrected target framework symbols so modern .NET builds use the intended code paths.
 - Updated to System.Data.SQLite 2.0.4 with SourceGear.sqlite3 3.53.3 on .NET Standard, .NET Core, and .NET 6–10. The .NET Framework targets use SQLite 1.0.117 for Any CPU deployment.
 - Verified tile cache and MBTiles operations on Windows x64 with .NET Core 3.1 and .NET 10.
 
 Full release notes
-https://github.com/judero01col/GMap.NET/blob/master/README.md#version-217
+https://github.com/judero01col/GMap.NET/blob/master/README.md#version-218
     </PackageReleaseNotes>    
   </PropertyGroup>
 

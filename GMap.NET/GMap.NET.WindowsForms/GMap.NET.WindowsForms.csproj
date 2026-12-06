@@ -10,11 +10,11 @@
     <DefineConstants>ContinuesMapNo;$(DefineConstants)</DefineConstants>
     
     <PackageReleaseNotes>
-- Added Windows targets for .NET 7, 8, 9, and 10.
+- Added Windows targets for .NET 8, 9, and 10.
 - Declared designer serialization explicitly for the affected GMapControl properties to resolve WFO1000 on .NET 9 and .NET 10.
 
 Full release notes
-https://github.com/judero01col/GMap.NET/blob/master/README.md#version-217
+https://github.com/judero01col/GMap.NET/blob/master/README.md#version-218
     </PackageReleaseNotes>
   </PropertyGroup>
 

@@ -43,9 +43,9 @@ https://github.com/judero01col/GMap.NET/wiki
 
 # Release Notes
 
-## Version 2.1.7
+## Version 2.1.8
 
-- GMap.NET.Core targets .NET 7, 8, 9, and 10. Windows Forms, Windows Forms Utils, Windows Presentation, and Avalonia target the Windows variants of those versions.
+- GMap.NET.Core adds targets for .NET 8, 9, and 10. Windows Forms, Windows Forms Utils, Windows Presentation, and Avalonia target the Windows variants of those versions.
 - Restored the .NET Core 3.1 target in GMap.NET.Core and added the `System.Security.Principal.Windows` reference needed by `WindowsIdentity` when selecting the default cache location.
 - Added the missing .NET 8 and .NET 9 targets to Avalonia.
 - The projects now use the SDK's target framework symbols so that .NET Framework-specific code is compiled only for .NET Framework.
@@ -60,6 +60,10 @@ On Windows, use Visual Studio's MSBuild to build all declared targets, including
 - Verified that `DumpMarkers` and the coordinate overload of `DumpRoute` share a named map panel in LINQPad 5 with the .NET Framework 4.8 build. The test used the local tile cache.
 - When referencing build DLLs directly, point SQLite's `PreLoadSQLite_BaseDirectory` setting to the directory containing the `x86` and `x64` folders with `SQLite.Interop.dll` before creating a map control.
 - The encoded-polyline overload of `DumpRoute` currently throws `FileLoadException` (`0x80131044`) on .NET Framework because `Polylines.dll` lacks a strong name.
+
+## Version 2.1.7
+
+- Added support for .NET 5, 6, and 7.
 
 ## Version 2.1.6
 
