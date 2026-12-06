@@ -18,6 +18,7 @@ using GMap.NET.WindowsForms;
 using GMap.NET.WindowsForms.Markers;
 using GMap.NET.WindowsForms.ToolTips;
 using System.Reflection;
+using MethodInvoker = System.Windows.Forms.MethodInvoker;
 
 namespace Demo.WindowsForms
 {
@@ -225,28 +226,6 @@ namespace Demo.WindowsForms
                 }
 
                 RegeneratePolygon();
-
-                try
-                {
-                    var overlay = DeepClone(Objects);
-                    Debug.WriteLine("ISerializable status for markers: OK");
-
-                    var overlay2 = DeepClone(Polygons);
-                    Debug.WriteLine("ISerializable status for polygons: OK");
-
-                    var overlay3 = DeepClone(Routes);
-                    Debug.WriteLine("ISerializable status for routes: OK");
-                }
-                catch (Exception ex)
-                {
-                    Debug.WriteLine("ISerializable failure: " + ex.Message);
-#if DEBUG
-                    if (Debugger.IsAttached)
-                    {
-                        Debugger.Break();
-                    }
-#endif
-                }
             }
         }
 
@@ -288,20 +267,6 @@ namespace Demo.WindowsForms
         private void MainMap_OnMarkerDoubleClick(GMapMarker item, MouseEventArgs e)
         {
             
-        }
-
-        public T DeepClone<T>(T obj)
-        {
-            using (var ms = new MemoryStream())
-            {
-                var formatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-
-                formatter.Serialize(ms, obj);
-
-                ms.Position = 0;
-
-                return (T)formatter.Deserialize(ms);
-            }
         }
 
         void Markers_CollectionChanged(object sender, GMap.NET.ObjectModel.NotifyCollectionChangedEventArgs e)

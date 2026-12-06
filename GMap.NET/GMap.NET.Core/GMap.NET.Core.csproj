@@ -12,6 +12,7 @@
 - Corrected target framework symbols so modern .NET builds use the intended code paths.
 - Updated to System.Data.SQLite 2.0.4 with SourceGear.sqlite3 3.53.3 on .NET Standard, .NET Core, and .NET 6–10. The .NET Framework targets use SQLite 1.0.117 for Any CPU deployment.
 - Verified tile cache and MBTiles operations on Windows x64 with .NET Core 3.1 and .NET 10.
+- Updated System.Data.SqlClient to 4.8.6 to address CVE-2024-0056.
 
 Full release notes
 https://github.com/judero01col/GMap.NET/blob/master/README.md#version-218
@@ -31,7 +32,7 @@ https://github.com/judero01col/GMap.NET/blob/master/README.md#version-218
     <PackageReference Include="System.Data.SQLite" Version="2.0.4" />
     <PackageReference Include="SourceGear.sqlite3" Version="3.53.3" />
     <PackageReference Include="System.Data.SqlClient">
-      <Version>4.8.5</Version>
+      <Version>4.8.6</Version>
     </PackageReference>
   </ItemGroup>
 

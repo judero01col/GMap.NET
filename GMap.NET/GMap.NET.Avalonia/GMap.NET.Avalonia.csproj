@@ -10,6 +10,7 @@
         <PackageReleaseNotes>
 - Added Windows targets for .NET 8, 9, and 10, including the previously missing .NET 8 and .NET 9 targets.
 - Corrected target framework symbols so modern .NET builds use the intended code paths.
+- Updated SkiaSharp and its native assets to 2.88.9, System.Drawing.Common to 4.7.3, and Tmds.DBus to 0.92.0 to address known security advisories.
 
 Full release notes
 https://github.com/judero01col/GMap.NET/blob/master/README.md#version-218
@@ -20,6 +21,12 @@ https://github.com/judero01col/GMap.NET/blob/master/README.md#version-218
     <PackageReference Include="Avalonia" Version="0.10.19" />
     <PackageReference Include="Avalonia.Desktop" Version="0.10.19" />
     <PackageReference Include="Avalonia.Diagnostics" Version="0.10.19" />
+    <!-- Override vulnerable transitive dependencies from Avalonia 0.10. -->
+    <PackageReference Include="SkiaSharp" Version="2.88.9" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="2.88.9" />
+    <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="2.88.9" />
+    <PackageReference Include="System.Drawing.Common" Version="4.7.3" />
+    <PackageReference Include="Tmds.DBus" Version="0.92.0" />
    </ItemGroup>
 
 

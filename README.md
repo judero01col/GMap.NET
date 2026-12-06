@@ -52,6 +52,9 @@ https://github.com/judero01col/GMap.NET/wiki
 - Declared Windows Forms designer serialization explicitly for the affected `GMapControl` properties, resolving `WFO1000` on .NET 9 and .NET 10 while preserving the existing designer behavior.
 - GMap.NET.Core uses `System.Data.SQLite` 2.0.4 and `SourceGear.sqlite3` 3.53.3 for .NET Standard, .NET Core, and .NET 6–10. The .NET Framework targets use SQLite 1.0.117 to preserve Any CPU deployment.
 - Verified tile cache writes and reads and MBTiles metadata and tile reads on Windows x64 with .NET Core 3.1 and .NET 10.
+- Updated GMap.NET.Core to `System.Data.SqlClient` 4.8.6 to address CVE-2024-0056.
+- Updated Avalonia's transitive dependencies to `SkiaSharp` and its native assets 2.88.9, `System.Drawing.Common` 4.7.3, and `Tmds.DBus` 0.92.0 to address known security advisories.
+- The Windows Forms demo now inherits the correct SQLite version for each target from GMap.NET.Core. It explicitly uses the Windows Forms `MethodInvoker` delegate and removes the startup diagnostics that cloned overlays with `BinaryFormatter`.
 
 On Windows, use Visual Studio's MSBuild to build all declared targets, including the legacy .NET Framework targets.
 
