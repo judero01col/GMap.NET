@@ -6,7 +6,7 @@
         <RootNamespace>GMap.NET</RootNamespace>
         <Nullable>enable</Nullable>
         <LangVersion>default</LangVersion>
-        <TargetFrameworks>net461;net462;net47;net471;net472;net48;net481;netcoreapp3.0;netcoreapp3.1;net6.0-windows;net7.0-windows;net10.0-windows</TargetFrameworks>        
+        <TargetFrameworks>net461;net462;net47;net471;net472;net48;net481;netcoreapp3.0;netcoreapp3.1;net6.0-windows;net7.0-windows;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>
         <PackageReleaseNotes>
 - .Net Framework 4.7, 4.8 support added
 - .Net Core 3.1, 5.0, 6.0 support added
@@ -18,16 +18,6 @@ https://github.com/judero01col/GMap.NET/blob/master/README.md#release-notes
         </PackageReleaseNotes>
     </PropertyGroup>
 
-    <PropertyGroup Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(TargetFramework)', '^net\d'))">
-        <DefineConstants>NETFRAMEWORK</DefineConstants>
-    </PropertyGroup>
-    <PropertyGroup Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(TargetFramework)', '^netstandard\d'))">
-        <DefineConstants>NETSTANDARD</DefineConstants>
-    </PropertyGroup>
-    <PropertyGroup Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(TargetFramework)', '^netcoreapp\d'))">
-        <DefineConstants>NETCORE</DefineConstants>
-    </PropertyGroup>
-    
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="0.10.19" />
     <PackageReference Include="Avalonia.Desktop" Version="0.10.19" />

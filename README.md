@@ -43,6 +43,15 @@ https://github.com/judero01col/GMap.NET/wiki
 
 # Release Notes
 
+## Version 2.1.7
+
+- GMap.NET.Core targets .NET 7, 8, 9, and 10. Windows Forms, Windows Forms Utils, Windows Presentation, and Avalonia target the Windows variants of those versions.
+- Added the missing .NET 8 and .NET 9 targets to Avalonia.
+- The projects now use the SDK's target framework symbols so that .NET Framework-specific code is compiled only for .NET Framework.
+- Declared Windows Forms designer serialization explicitly for the affected `GMapControl` properties, resolving `WFO1000` on .NET 9 and .NET 10 while preserving the existing designer behavior.
+
+On Windows, use Visual Studio's MSBuild to build all declared targets, including the legacy .NET Framework targets.
+
 ## Version 2.1.6
 
 #### GMap.NET.Core
