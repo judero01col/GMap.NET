@@ -39,7 +39,11 @@ PM> Install-Package GMap.NET.WinAvalonia
 If you wish to use the cutting-edge version of gmaps-api-net, then you can clone the repository (or download the zip) and build the class library yourself. This should require minimal set-up, and also allows you to develop extra features for your own use (or to push upstream using a pull request for everyone else to use!).
 
 # Documentation
-https://github.com/judero01col/GMap.NET/wiki
+
+See the [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) for usage guides.
+
+- [Getting Started](https://github.com/judero01col/GMap.NET/wiki/Getting-Started)
+- [Configuring Map Providers](https://github.com/judero01col/GMap.NET/wiki/Configuring-Map-Providers)
 
 ## Building and testing
 
