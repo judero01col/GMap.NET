@@ -544,6 +544,11 @@ namespace GMap.NET.MapProviders
 
         protected string GetContentUsingHttp(string url)
         {
+            return GetContentUsingHttp(url, null, null);
+        }
+
+        protected string GetContentUsingHttp(string url, string jsonBody, Action<WebRequest> configureRequest)
+        {
             string ret = string.Empty;
 
             var request = IsSocksProxy ? SocksHttpWebRequest.Create(url) : 
@@ -596,6 +601,26 @@ namespace GMap.NET.MapProviders
             }
 
             InitializeWebRequest(request);
+
+            if (jsonBody != null)
+            {
+                var body = Encoding.UTF8.GetBytes(jsonBody);
+                request.Method = "POST";
+                request.ContentType = "application/json; charset=utf-8";
+                request.ContentLength = body.Length;
+                configureRequest?.Invoke(request);
+                using (var stream = request.GetRequestStream())
+                {
+                    stream.Write(body, 0, body.Length);
+                }
+
+                using (var postResponse = request.GetResponse())
+                using (var stream = postResponse.GetResponseStream())
+                using (var reader = new StreamReader(stream, Encoding.UTF8))
+                {
+                    return reader.ReadToEnd();
+                }
+            }
 
             WebResponse response;
 

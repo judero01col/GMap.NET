@@ -41,6 +41,23 @@ If you wish to use the cutting-edge version of gmaps-api-net, then you can clone
 # Documentation
 https://github.com/judero01col/GMap.NET/wiki
 
+## Google Places API (New)
+
+Enable **Places API (New)** in your Google Cloud project and authorize it for your API key.
+Set `GMapProviders.GoogleMap.ApiKey` from your application's secret configuration.
+
+```csharp
+var places = GMapProviders.GoogleMap.SearchPlaces("Museums in Barranquilla, Colombia");
+```
+
+`SearchPlaces` returns the first page of Text Search results with each place ID, display name, formatted address, and coordinates when available. Google bills Text Search according to the requested fields. Follow the [Google Places display and attribution policies](https://developers.google.com/maps/documentation/places/web-service/policies) when displaying the results. Use the existing geocoder for reverse geocoding.
+
+## Google Routes API
+
+Enable **Routes API** in Google Cloud and authorize it for the key configured in `GMapProviders.GoogleMap.ApiKey`. The existing `GetRoute` and `GetDirections` methods use [Compute Routes](https://developers.google.com/maps/documentation/routes/reference/rest/v2/TopLevel/computeRoutes) for driving and walking, including intermediate waypoints in `GetDirections`.
+
+Routes API supplies endpoint coordinates. For address-based requests, `GDirections` preserves the supplied addresses. Use reverse geocoding when you need formatted addresses for coordinate-based requests. Display results according to the [Routes API attribution policies](https://developers.google.com/maps/documentation/routes/policies).
+
 ## Publishing to NuGet
 
 The **Publish NuGet packages** workflow builds all six release packages. Run it manually from GitHub Actions to download and review the `nuget-packages` artifact before publishing.
