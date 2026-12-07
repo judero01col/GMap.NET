@@ -13,8 +13,8 @@
 
   </PropertyGroup>  
   <ItemGroup>
-    <PackageReference Include="GMap.NET.WinForms" Version="$(PackageVersion)" />
-    <PackageReference Include="GMap.NET.WinPresentation" Version="$(PackageVersion)" />
+    <ProjectReference Include="..\GMap.NET.WindowsForms\GMap.NET.WindowsForms.csproj" />
+    <ProjectReference Include="..\GMap.NET.WindowsPresentation\GMap.NET.WindowsPresentation.csproj" />
     <None Include="reame.txt" Pack="true" PackagePath="lib\reame.txt" />
   </ItemGroup>
 </Project>

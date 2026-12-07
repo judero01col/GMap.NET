@@ -4,6 +4,7 @@ using GMap.NET.MapProviders;
 namespace UnitTest.GMap.NET.Core
 {
     [TestClass]
+    [TestCategory("Integration")]
     public class UnitTestOpenStreetMapGraphHopperProvider
     {
         private string ApiKey = null!;

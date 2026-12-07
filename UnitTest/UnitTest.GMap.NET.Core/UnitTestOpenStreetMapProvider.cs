@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 namespace UnitTest.GMap.NET.Core
 {
     [TestClass]
+    [TestCategory("Integration")]
     public class UnitTestOpenStreetMapProvider
     {
         [TestMethod]

@@ -30,9 +30,8 @@ $projects = [ordered]@{
 
 $packageFiles = foreach ($name in $projects.Keys) {
     $project = Join-Path $root "GMap.NET/GMap.NET.$name/GMap.NET.$name.csproj"
-    # The Windows metapackage restores the exact dependency versions from this local feed.
     & $MSBuild $project -restore -t:Pack -m:1 -nologo -v:minimal -p:Configuration=Release `
-        "-p:PackageOutputPath=$output" "-p:RestoreAdditionalProjectSources=$output" | Out-Host
+        "-p:PackageOutputPath=$output" | Out-Host
     if ($LASTEXITCODE -ne 0) {
         throw "MSBuild failed to pack '$name' (exit code $LASTEXITCODE)."
     }

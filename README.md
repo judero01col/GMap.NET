@@ -41,6 +41,21 @@ If you wish to use the cutting-edge version of gmaps-api-net, then you can clone
 # Documentation
 https://github.com/judero01col/GMap.NET/wiki
 
+## Building and testing
+
+Open `GMap.NET.sln` in Visual Studio on Windows to work on the six libraries, the WinForms, WPF, and Avalonia demos, and the Core tests. Use Visual Studio's MSBuild to build all declared targets, including .NET Framework.
+
+`GMap.NET.Legacy.sln` also includes the historical samples in `Testing` and the tools in `Tools`. Some of these projects require older tooling, including the Silverlight build targets.
+
+From Developer PowerShell for Visual Studio, build the maintained solution and run the same offline tests as CI.
+
+```powershell
+msbuild GMap.NET.sln -restore -p:Configuration=Release -m:1
+dotnet test UnitTest/UnitTest.GMap.NET.Core/UnitTest.GMap.NET.Core.csproj -c Release -f net10.0 --filter 'TestCategory=Offline' -- RunConfiguration.TreatNoTestsAsError=true
+```
+
+Use `--filter 'TestCategory=Integration'` to run the live provider tests separately. Set `GMAP_TEST_GOOGLE_API_KEY` and `GMAP_TEST_GRAPHHOPPER_API_KEY` in your environment to include the tests for those providers.
+
 ## Google Places API (New)
 
 Enable **Places API (New)** in your Google Cloud project and authorize it for your API key.
