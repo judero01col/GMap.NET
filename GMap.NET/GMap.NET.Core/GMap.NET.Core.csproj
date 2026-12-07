@@ -16,7 +16,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 
   <!-- Preserve Any CPU native SQLite deployment for .NET Framework consumers. -->
@@ -26,9 +26,11 @@
 
   <ItemGroup Condition="'$(TargetFrameworkIdentifier)' != '.NETFramework'">
     <PackageReference Include="System.Data.SQLite" Version="2.0.4" />
-    <PackageReference Include="SourceGear.sqlite3" Version="3.53.3" />
+    <PackageReference Include="SourceGear.sqlite3" Version="3.53.4" />
     <PackageReference Include="System.Data.SqlClient">
-      <Version>4.8.6</Version>
+      <!-- SqlClient 4.9 requires .NET 6 or later at runtime. -->
+      <Version Condition="'$(TargetFrameworkIdentifier)' == '.NETStandard' Or $(TargetFramework.StartsWith('netcoreapp'))">4.8.6</Version>
+      <Version Condition="'$(TargetFrameworkIdentifier)' != '.NETStandard' And !$(TargetFramework.StartsWith('netcoreapp'))">4.9.1</Version>
     </PackageReference>
   </ItemGroup>
 

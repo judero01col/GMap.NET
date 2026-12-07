@@ -14,15 +14,15 @@
     </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="0.10.19" />
-    <PackageReference Include="Avalonia.Desktop" Version="0.10.19" />
-    <PackageReference Include="Avalonia.Diagnostics" Version="0.10.19" />
+    <PackageReference Include="Avalonia" Version="0.10.22" />
+    <PackageReference Include="Avalonia.Desktop" Version="0.10.22" />
+    <PackageReference Include="Avalonia.Diagnostics" Version="0.10.22" />
     <!-- Override vulnerable transitive dependencies from Avalonia 0.10. -->
     <PackageReference Include="SkiaSharp" Version="2.88.9" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="2.88.9" />
     <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="2.88.9" />
     <PackageReference Include="System.Drawing.Common" Version="4.7.3" />
-    <PackageReference Include="Tmds.DBus" Version="0.92.0" />
+    <PackageReference Include="Tmds.DBus" Version="0.95.2" />
    </ItemGroup>
 
 
