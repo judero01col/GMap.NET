@@ -7,9 +7,9 @@
     <UseWindowsForms>true</UseWindowsForms>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="0.10.22" />
-    <PackageReference Include="Avalonia.Desktop" Version="0.10.22" />
-    <PackageReference Include="Avalonia.Diagnostics" Version="0.10.22" />
+    <PackageReference Include="Avalonia" Version="$(AvaloniaPackageVersion)" />
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaPackageVersion)" />
+    <PackageReference Include="Avalonia.Diagnostics" Version="$(AvaloniaPackageVersion)" />
    </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\GMap.NET\GMap.NET.Avalonia\GMap.NET.Avalonia.csproj" />

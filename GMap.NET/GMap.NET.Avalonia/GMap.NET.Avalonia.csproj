@@ -14,9 +14,9 @@
     </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="0.10.22" />
-    <PackageReference Include="Avalonia.Desktop" Version="0.10.22" />
-    <PackageReference Include="Avalonia.Diagnostics" Version="0.10.22" />
+    <PackageReference Include="Avalonia" Version="$(AvaloniaPackageVersion)" />
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaPackageVersion)" />
+    <PackageReference Include="Avalonia.Diagnostics" Version="$(AvaloniaPackageVersion)" />
     <!-- Override vulnerable transitive dependencies from Avalonia 0.10. -->
     <PackageReference Include="SkiaSharp" Version="2.88.9" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="2.88.9" />

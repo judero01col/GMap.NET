@@ -15,7 +15,6 @@
 
   <ItemGroup>    
     <PackageReference Include="LINQPad" Version="5.46.0" />    
-    <PackageReference Include="Polylines" Version="1.0.0" />
     <PackageReference Include="System.ValueTuple" Version="4.5.0" />
   </ItemGroup>
 

@@ -75,6 +75,16 @@ Routes API supplies endpoint coordinates. For address-based requests, `GDirectio
 
 # Release Notes
 
+## Unreleased
+
+#### GMap.NET.WinForms.Utils
+
+- The encoded-polyline overload of `DumpRoute` uses the Core decoder. WinForms.Utils no longer requires the external `Polylines` package.
+
+#### GMap.NET.Avalonia
+
+- The library and demo share the Avalonia package version from `Directory.Build.props`.
+
 ## Version 2.2.1
 
 #### GMap.NET.Core
@@ -171,7 +181,7 @@ Call `GetAttribution` with the visible bounds and zoom for each displayed Azure 
 
 - Verified that `DumpMarkers` and the coordinate overload of `DumpRoute` share a named map panel in LINQPad 5 with the .NET Framework 4.8 build. The test used the local tile cache.
 - When referencing build DLLs directly, point SQLite's `PreLoadSQLite_BaseDirectory` setting to the directory containing the `x86` and `x64` folders with `SQLite.Interop.dll` before creating a map control.
-- The encoded-polyline overload of `DumpRoute` currently throws `FileLoadException` (`0x80131044`) on .NET Framework because `Polylines.dll` lacks a strong name.
+- In 2.1.9, the encoded-polyline overload of `DumpRoute` throws `FileLoadException` (`0x80131044`) on .NET Framework because `Polylines.dll` lacks a strong name.
 
 #### GMap.NET.Avalonia
 

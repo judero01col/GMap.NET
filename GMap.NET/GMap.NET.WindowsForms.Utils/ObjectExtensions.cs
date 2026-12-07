@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using GMap.NET.MapProviders;
 using GMap.NET.WindowsForms.Markers;
 using LINQPad;
-using Polyline = Polylines.Polyline;
 
 namespace GMap.NET.WindowsForms.MapUtils
 {
@@ -61,8 +60,9 @@ namespace GMap.NET.WindowsForms.MapUtils
             var list = new List<T>();
             foreach (var item in items)
             {
-                Polyline.DecodePolyline(encodedPolylineSelector(item))
-                    .DumpRoute(x => (x.Latitude, x.Longitude), routeNameSelector?.Invoke(item), panel, overlay, r => config?.Invoke(item, r));
+                PureProjection.PolylineDecode(encodedPolylineSelector(item))
+                    .DumpRoute(point => (point.Lat, point.Lng), routeNameSelector?.Invoke(item), panel, overlay,
+                        route => config?.Invoke(item, route));
                 list.Add(item);
             }
             return list;
