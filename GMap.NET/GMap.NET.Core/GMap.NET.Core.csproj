@@ -8,10 +8,10 @@
     <DefineConstants>MONO_disabled;SQLite;MySQL_disabled;PostgreSQL_disabled;$(DefineConstants)</DefineConstants>
     <TargetFrameworks>net46;net461;net462;net47;net471;net472;net48;net481;netstandard2.1;netcoreapp3.0;netcoreapp3.1;net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
     <PackageReleaseNotes>
-- Added Azure Maps road, dark, satellite, hybrid, terrain, traffic, weather radar, and weather infrared layers with shared-key configuration and viewport attribution.
-- Added selective retries for transient tile failures and tile fallback outside provider zoom ranges.
-- Improved Google tile version discovery, switched OpenStreetMap to its canonical HTTPS tile endpoint, and disabled Bing's bundled key fallback by default.
-- Replaced obsolete SHA1 and TripleDES provider constructors while preserving existing cache and encrypted data compatibility.
+- Added Google Places API (New) text search through SearchPlaces.
+- Migrated GetRoute and GetDirections from Directions API (Legacy) to Routes API. Supports driving, walking, intermediate waypoints, and requests for alternatives.
+- Updated Newtonsoft.Json to 13.0.4 and SourceGear.sqlite3 to 3.53.4.
+- Updated System.Data.SqlClient to 4.9.1 for .NET 6 and later. .NET Core 3.x and .NET Standard 2.1 use 4.8.6 for runtime compatibility.
     </PackageReleaseNotes>    
   </PropertyGroup>
 

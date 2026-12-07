@@ -10,9 +10,7 @@
     <DefineConstants>ContinuesMapNo;$(DefineConstants)</DefineConstants>
     
     <PackageReleaseNotes>
-- Added OnEndDrag, which fires once when an active map drag ends.
-- Updated tile rendering for zoom fallback and fixed the GMapBaloonToolTip DefaultStroke hiding warning.
-- Includes the Azure Maps providers from GMap.NET.Core 2.2.0.
+- Includes Google Places API (New) and Google Routes API support through GMap.NET.Core 2.2.1.
     </PackageReleaseNotes>
   </PropertyGroup>
 

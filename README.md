@@ -58,15 +58,42 @@ Enable **Routes API** in Google Cloud and authorize it for the key configured in
 
 Routes API supplies endpoint coordinates. For address-based requests, `GDirections` preserves the supplied addresses. Use reverse geocoding when you need formatted addresses for coordinate-based requests. Display results according to the [Routes API attribution policies](https://developers.google.com/maps/documentation/routes/policies).
 
-## Publishing to NuGet
-
-The **Publish NuGet packages** workflow builds all six release packages. Run it manually from GitHub Actions to download and review the `nuget-packages` artifact before publishing.
-
-Configure NuGet.org Trusted Publishing once for this repository. Set **Repository Owner** to `judero01col`, **Repository** to `GMap.NET`, **Workflow File** to `publish-nuget.yml`, and **Environment** to `nuget`. Choose the NuGet.org account or organization that owns the packages as the policy owner. In the GitHub `nuget` environment, set `NUGET_USER` to the NuGet.org username of the person who created the policy. If the token exchange returns HTTP 401, check the creator's username and confirm that the policy is active and matches the workflow and environment.
-
-To publish 2.2.0, push the tag `GMap.NETv2.2.0` on the release commit. The version in the tag must match `PackageVersion` in `Directory.Build.props`. The workflow publishes dependencies before the Windows metapackage. If a run partially succeeds, rerun it to skip package versions already published.
-
 # Release Notes
+
+## Version 2.2.1
+
+#### GMap.NET.Core
+
+- Added `SearchPlaces` using Google Places API (New) Text Search. It returns place IDs, names, formatted addresses, and coordinates when available.
+- Migrated `GetRoute` and `GetDirections` to Google Routes API. The existing methods support driving, walking, intermediate waypoints, and requests for alternative routes. Enable Routes API and authorize the key configured in `GMapProviders.GoogleMap.ApiKey`.
+- Updated `Newtonsoft.Json` to 13.0.4 and `SourceGear.sqlite3` to 3.53.4.
+- Updated `System.Data.SqlClient` to 4.9.1 for .NET 6 and later. .NET Core 3.x and .NET Standard 2.1 use 4.8.6 for runtime compatibility.
+
+#### GMap.NET.WinForms
+
+- Updated the Core dependency to 2.2.1, which provides the new Google Places and Routes integrations.
+
+#### GMap.NET.WinForms.Utils
+
+- Updated the Core and WinForms dependencies to 2.2.1.
+
+#### GMap.NET.WinPresentation
+
+- Updated the Core dependency to 2.2.1, which provides the new Google Places and Routes integrations.
+
+#### GMap.NET.Avalonia
+
+- Updated Avalonia to 0.10.22 in the library and demo, and updated `Tmds.DBus` to 0.95.2 in the library.
+- Updated the Core dependency to 2.2.1, which provides the new Google Places and Routes integrations.
+
+#### GMap.NET.Windows
+
+- Updated the Windows metapackage to depend on WinForms and WinPresentation 2.2.1.
+
+#### Integration tests
+
+- Added cases for Google Places text search, routing by address, driving with an intermediate waypoint, walking directions, and alternative route requests.
+- Updated Microsoft.NET.Test.Sdk to 17.13.0, MSTest to 3.11.1, and Coverlet to 6.0.4.
 
 ## Version 2.2.0
 

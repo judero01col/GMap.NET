@@ -9,7 +9,7 @@
     <UseWindowsForms>true</UseWindowsForms>
       
     <PackageReleaseNotes>
-- Updated the WinForms and Core dependencies to 2.2.0.
+- Updated GMap.NET.Core and GMap.NET.WinForms dependencies to 2.2.1.
     </PackageReleaseNotes>    
   </PropertyGroup>
 

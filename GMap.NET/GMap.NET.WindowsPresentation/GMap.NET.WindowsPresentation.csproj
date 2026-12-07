@@ -9,9 +9,7 @@
     <UseWPF>true</UseWPF>
     
     <PackageReleaseNotes>
-- Added OnEndDrag, which fires once when an active map drag ends.
-- Fixed long routes disappearing at high zoom by clipping route geometry to the visible area.
-- Updated tile rendering for zoom fallback and includes the Azure Maps providers from GMap.NET.Core 2.2.0.
+- Includes Google Places API (New) and Google Routes API support through GMap.NET.Core 2.2.1.
     </PackageReleaseNotes>
   </PropertyGroup>
 
