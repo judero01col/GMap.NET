@@ -107,6 +107,14 @@ namespace GMap.NET.MapProviders
         public static readonly AzureWeatherRadarMapProvider AzureWeatherRadarMap = AzureWeatherRadarMapProvider.Instance;
 
         public static readonly NearMapProvider NearMap = NearMapProvider.Instance;
+        public static readonly MapTilerStreetsMapProvider MapTilerStreets = MapTilerStreetsMapProvider.Instance;
+        public static readonly MapboxMapProvider MapboxStreets = MapboxMapProvider.Streets;
+        public static readonly MapboxMapProvider MapboxSatellite = MapboxMapProvider.Satellite;
+        public static readonly StadiaMapProvider StadiaStamenToner = StadiaMapProvider.StamenToner;
+        public static readonly StadiaMapProvider StadiaStamenTerrain = StadiaMapProvider.StamenTerrain;
+        public static readonly StadiaMapProvider StadiaStamenWatercolor = StadiaMapProvider.StamenWatercolor;
+        public static readonly TomTomMapProvider TomTomStreets = TomTomMapProvider.Streets;
+        public static readonly TomTomMapProvider TomTomSatellite = TomTomMapProvider.Satellite;
         public static readonly NearSatelliteMapProvider NearSatelliteMap = NearSatelliteMapProvider.Instance;
         public static readonly NearHybridMapProvider NearHybridMap = NearHybridMapProvider.Instance;
 
@@ -426,7 +434,7 @@ namespace GMap.NET.MapProviders
             if (response is HttpWebResponse http && (int)http.StatusCode / 100 != 2)
             {
                 Debug.WriteLine("CheckTileImageHttpResponse[bad status " + (int)http.StatusCode + "]: " +
-                                response.ResponseUri);
+                                response.ResponseUri?.GetLeftPart(UriPartial.Path));
                 return false;
             }
 
@@ -513,7 +521,7 @@ namespace GMap.NET.MapProviders
                     {
                         var data = Stuff.CopyStream(responseStream, false);
 
-                        Debug.WriteLine("Response[" + data.Length + " bytes]: " + url);
+                        Debug.WriteLine("Response[" + data.Length + " bytes]: " + url.Split('?')[0]);
 
                         if (data.Length > 0)
                         {
@@ -533,7 +541,7 @@ namespace GMap.NET.MapProviders
                 }
                 else
                 {
-                    Debug.WriteLine("CheckTileImageHttpResponse[false]: " + url);
+                    Debug.WriteLine("CheckTileImageHttpResponse[false]: " + url.Split('?')[0]);
                 }
 
                 response.Close();

@@ -136,15 +136,193 @@ public class OfflineCoreTests
         }
     }
 
-#pragma warning disable SYSLIB0014 // Fake the provider's WebRequest transport without contacting Google.
+    [TestMethod]
+    public void MapTilerStreetsUsesTileJsonForTilesAndAttribution()
+    {
+        var provider = GMapProviders.MapTilerStreets;
+        var previousFactory = GMapProvider.WebRequestFactory;
+        using var metadata = new FakeWebRequest(
+            "{\"tiles\":[\"https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png\"]," +
+            "\"minzoom\":2,\"maxzoom\":19,\"attribution\":\"<a>&copy; MapTiler</a> &amp; contributors\"}");
+        using var tile = new FakeWebRequest("tile", "image/png");
+        try
+        {
+            var urls = new List<string>();
+            GMapProvider.WebRequestFactory = (_, url) =>
+            {
+                urls.Add(url);
+                return urls.Count == 1 ? metadata : tile;
+            };
+
+            provider.Configure("test&key");
+            Assert.IsTrue(provider.BypassCache);
+            Assert.AreEqual("© MapTiler & contributors", provider.Copyright);
+            Assert.AreEqual(2, provider.MinZoom);
+            Assert.AreEqual(19, provider.MaxZoom);
+            Assert.IsNull(provider.GetTileImage(new GPoint(1, 2), 1));
+            using var image = provider.GetTileImage(new GPoint(1, 2), 3);
+            Assert.IsNotNull(image);
+            CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("tile"), image.Data.ToArray());
+            CollectionAssert.AreEqual(new[]
+            {
+                "https://api.maptiler.com/maps/streets-v4/256/tiles.json?key=test%26key",
+                "https://api.maptiler.com/maps/streets-v4/256/3/1/2.png?key=test%26key"
+            }, urls);
+        }
+        finally
+        {
+            GMapProvider.WebRequestFactory = previousFactory;
+        }
+    }
+
+    [TestMethod]
+    public void MapboxUsesStaticStreetsAndRasterSatelliteEndpoints()
+    {
+        var streets = GMapProviders.MapboxStreets;
+        var satellite = GMapProviders.MapboxSatellite;
+        var previousFactory = GMapProvider.WebRequestFactory;
+        using var metadata = new FakeWebRequest(
+            "{\"minzoom\":0,\"maxzoom\":21,\"attribution\":\"<a>&copy; Mapbox</a> &copy; Maxar\"}");
+        using var png = new FakeWebRequest("street tile", "image/png");
+        using var jpeg = new FakeWebRequest("satellite tile", "image/jpeg");
+        try
+        {
+            var urls = new List<string>();
+            GMapProvider.WebRequestFactory = (provider, url) =>
+            {
+                urls.Add(url);
+                if (url.Contains(".json?"))
+                {
+                    return metadata;
+                }
+
+                return provider == streets ? png : jpeg;
+            };
+
+            streets.Configure("test&token");
+            satellite.Configure("test&token");
+            Assert.IsTrue(streets.BypassCache && satellite.BypassCache);
+            Assert.AreNotEqual(streets.Id, satellite.Id);
+            Assert.AreSame(streets, GMapProviders.TryGetProvider(streets.DbId));
+            Assert.AreSame(satellite, GMapProviders.TryGetProvider(satellite.DbId));
+            Assert.AreEqual("© Mapbox © Maxar", satellite.Copyright);
+            Assert.AreEqual(21, satellite.MaxZoom);
+            Assert.IsNull(satellite.GetTileImage(new GPoint(1, 2), 22));
+
+            using var streetTile = streets.GetTileImage(new GPoint(1, 2), 3);
+            using var satelliteTile = satellite.GetTileImage(new GPoint(1, 2), 3);
+            Assert.IsNotNull(streetTile);
+            Assert.IsNotNull(satelliteTile);
+            CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("street tile"), streetTile.Data.ToArray());
+            CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("satellite tile"), satelliteTile.Data.ToArray());
+            CollectionAssert.AreEqual(new[]
+            {
+                "https://api.mapbox.com/v4/mapbox.satellite.json?access_token=test%26token",
+                "https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/3/1/2.png?access_token=test%26token",
+                "https://api.mapbox.com/v4/mapbox.satellite/3/1/2.jpg90?access_token=test%26token"
+            }, urls);
+        }
+        finally
+        {
+            GMapProvider.WebRequestFactory = previousFactory;
+        }
+    }
+
+    [TestMethod]
+    public void StadiaUsesStamenRasterFormatsAndHeaderAuthentication()
+    {
+        var styles = new[]
+        {
+            (Provider: GMapProviders.StadiaStamenToner, Path: "stamen_toner/3/1/2.png", Type: "image/png", MaxZoom: 20),
+            (Provider: GMapProviders.StadiaStamenTerrain, Path: "stamen_terrain/3/1/2.png", Type: "image/png", MaxZoom: 20),
+            (Provider: GMapProviders.StadiaStamenWatercolor, Path: "stamen_watercolor/3/1/2.jpg", Type: "image/jpeg", MaxZoom: 16)
+        };
+        var previousFactory = GMapProvider.WebRequestFactory;
+        try
+        {
+            foreach (var style in styles)
+            {
+                using var request = new FakeWebRequest("tile", style.Type);
+                var urls = new List<string>();
+                GMapProvider.WebRequestFactory = (_, url) =>
+                {
+                    urls.Add(url);
+                    return request;
+                };
+
+                var provider = style.Provider;
+                provider.Configure("test-stadia-key");
+                Assert.AreSame(provider, GMapProviders.TryGetProvider(provider.DbId));
+                Assert.IsTrue(provider.BypassCache);
+                Assert.AreEqual(style.MaxZoom, provider.MaxZoom);
+                Assert.IsNull(provider.GetTileImage(new GPoint(1, 2), style.MaxZoom + 1));
+                using var image = provider.GetTileImage(new GPoint(1, 2), 3);
+                Assert.IsNotNull(image);
+                CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("tile"), image.Data.ToArray());
+                CollectionAssert.AreEqual(new[] { "https://tiles.stadiamaps.com/tiles/" + style.Path }, urls);
+                Assert.AreEqual("Stadia-Auth test-stadia-key", request.Headers[HttpRequestHeader.Authorization]);
+                Assert.AreEqual(style.MaxZoom == 20, provider.Copyright.Contains("OpenMapTiles"));
+            }
+        }
+        finally
+        {
+            GMapProvider.WebRequestFactory = previousFactory;
+        }
+    }
+
+    [TestMethod]
+    public void TomTomOrbisUsesRasterEndpointsAndVersionedHeaders()
+    {
+        var layers = new[]
+        {
+            (Provider: GMapProviders.TomTomStreets, Path: "raster/tile/3/1/2?style=street-light&tileSize=256",
+                Type: "image/png", MaxZoom: 22),
+            (Provider: GMapProviders.TomTomSatellite, Path: "satellite/tile/3/1/2", Type: "image/jpeg", MaxZoom: 19)
+        };
+        var previousFactory = GMapProvider.WebRequestFactory;
+        try
+        {
+            foreach (var layer in layers)
+            {
+                using var request = new FakeWebRequest("tile", layer.Type);
+                var urls = new List<string>();
+                GMapProvider.WebRequestFactory = (_, url) =>
+                {
+                    urls.Add(url);
+                    return request;
+                };
+
+                var provider = layer.Provider;
+                provider.Configure("test-tomtom-key");
+                Assert.AreSame(provider, GMapProviders.TryGetProvider(provider.DbId));
+                Assert.IsTrue(provider.BypassCache);
+                Assert.AreEqual(layer.MaxZoom, provider.MaxZoom);
+                Assert.IsNull(provider.GetTileImage(new GPoint(1, 2), layer.MaxZoom + 1));
+                using var image = provider.GetTileImage(new GPoint(1, 2), 3);
+                Assert.IsNotNull(image);
+                CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("tile"), image.Data.ToArray());
+                CollectionAssert.AreEqual(new[] { "https://api.tomtom.com/maps/orbis/display/" + layer.Path }, urls);
+                Assert.AreEqual("test-tomtom-key", request.Headers["TomTom-Api-Key"]);
+                Assert.AreEqual("2", request.Headers["TomTom-Api-Version"]);
+            }
+        }
+        finally
+        {
+            GMapProvider.WebRequestFactory = previousFactory;
+        }
+    }
+
+#pragma warning disable SYSLIB0014 // Fake the provider's WebRequest transport without network access.
     private sealed class FakeWebRequest : WebRequest, IDisposable
     {
         private readonly MemoryStream _body = new();
         private readonly string _jsonResponse;
+        private readonly string _responseContentType;
 
-        public FakeWebRequest(string jsonResponse)
+        public FakeWebRequest(string jsonResponse, string responseContentType = "application/json")
         {
             _jsonResponse = jsonResponse;
+            _responseContentType = responseContentType;
         }
 
         public override string Method { get; set; } = string.Empty;
@@ -156,7 +334,7 @@ public class OfflineCoreTests
         public JObject JsonBody => JObject.Parse(Encoding.UTF8.GetString(_body.ToArray()));
 
         public override Stream GetRequestStream() => _body;
-        public override WebResponse GetResponse() => new FakeWebResponse(_jsonResponse);
+        public override WebResponse GetResponse() => new FakeWebResponse(_jsonResponse, _responseContentType);
         public void Dispose() => _body.Dispose();
     }
 #pragma warning restore SYSLIB0014
@@ -165,11 +343,13 @@ public class OfflineCoreTests
     {
         private readonly byte[] _body;
 
-        public FakeWebResponse(string json)
+        public FakeWebResponse(string json, string contentType)
         {
             _body = Encoding.UTF8.GetBytes(json);
+            ContentType = contentType;
         }
 
+        public override string ContentType { get; set; }
         public override Stream GetResponseStream() => new MemoryStream(_body);
         public override void Close() { }
     }
