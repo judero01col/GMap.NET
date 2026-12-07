@@ -67,54 +67,6 @@ var places = GMapProviders.GoogleMap.SearchPlaces("Museums in Barranquilla, Colo
 
 `SearchPlaces` returns the first page of Text Search results with each place ID, display name, formatted address, and coordinates when available. Google bills Text Search according to the requested fields. Follow the [Google Places display and attribution policies](https://developers.google.com/maps/documentation/places/web-service/policies) when displaying the results. Use the existing geocoder for reverse geocoding.
 
-## MapTiler Cloud Streets
-
-Configure the provider before assigning it to a map. `Configure` retrieves TileJSON from MapTiler Cloud, so it requires a network connection.
-
-```csharp
-var provider = GMapProviders.MapTilerStreets;
-provider.Configure(mapTilerApiKey);
-mapControl.MapProvider = provider;
-```
-
-The control draws the attribution text from TileJSON. Add the required attribution links in your application and display the linked MapTiler logo if you use the Free plan. This provider bypasses the persistent GMap.NET tile cache. Use it for interactive display and follow the provider's terms for any offline or bulk-download use. [Attribution requirements](https://docs.maptiler.com/guides/map-design/attribution/add-attribution/) · [MapTiler Cloud terms](https://www.maptiler.com/terms/cloud/)
-
-## Mapbox Streets and Satellite
-
-Configure a Mapbox access token before assigning `GMapProviders.MapboxStreets` or `GMapProviders.MapboxSatellite` to a map control.
-
-```csharp
-var provider = GMapProviders.MapboxStreets;
-provider.Configure(mapboxAccessToken);
-mapControl.MapProvider = provider;
-```
-
-Streets uses the classic `streets-v12` style through the Static Tiles API. Satellite uses the Raster Tiles API and loads its attribution and zoom limits from TileJSON during configuration. Both providers bypass the persistent tile cache. Include the Mapbox logo and the required attribution links in the application. [Static Tiles API](https://docs.mapbox.com/api/maps/static-tiles/) · [Mapbox attribution](https://docs.mapbox.com/help/dive-deeper/attribution/)
-
-## Stadia Maps
-
-Stadia Maps provides three Stamen raster styles through `GMapProviders.StadiaStamenToner`, `GMapProviders.StadiaStamenTerrain`, and `GMapProviders.StadiaStamenWatercolor`. Configure your API key for each style you use before selecting it.
-
-```csharp
-var provider = GMapProviders.StadiaStamenTerrain;
-provider.Configure(stadiaMapsApiKey);
-mapControl.MapProvider = provider;
-```
-
-The key is sent in the authorization header. The styles bypass the persistent tile cache. Add the required attribution links to your application and use the tiles for interactive display. [Raster tile documentation](https://docs.stadiamaps.com/raster/) · [Attribution](https://docs.stadiamaps.com/attribution/) · [Terms of service](https://stadiamaps.com/terms-of-service/)
-
-## TomTom Orbis
-
-Configure a TomTom API key for `GMapProviders.TomTomStreets` or `GMapProviders.TomTomSatellite` before assigning the layer to a map control.
-
-```csharp
-var provider = GMapProviders.TomTomStreets;
-provider.Configure(tomTomApiKey);
-mapControl.MapProvider = provider;
-```
-
-Both use the Orbis Map Display API v2 with header-based authentication and bypass the persistent tile cache. Streets uses the light style through zoom 22 and Satellite provides imagery through zoom 19. Follow the [TomTom Orbis copyright guidance](https://docs.tomtom.com/tomtom-orbis-maps/documentation/copyright) when displaying these maps. [Streets API](https://docs.tomtom.com/map-display-api/documentation/tomtom-orbis-maps/v2/raster/raster-tile) · [Satellite API](https://docs.tomtom.com/map-display-api/documentation/tomtom-orbis-maps/v2/raster/satellite-tile)
-
 ## Google Routes API
 
 Enable **Routes API** in Google Cloud and authorize it for the key configured in `GMapProviders.GoogleMap.ApiKey`. The existing `GetRoute` and `GetDirections` methods use [Compute Routes](https://developers.google.com/maps/documentation/routes/reference/rest/v2/TopLevel/computeRoutes) for driving and walking, including intermediate waypoints in `GetDirections`.
