@@ -15,7 +15,10 @@ Install-Package GMap.NET.WinForms
 Install-Package GMap.NET.WinForms.Utils
 Install-Package GMap.NET.WinPresentation
 Install-Package GMap.NET.WinAvalonia
+Install-Package GMap.NET.WebBlazor
 ```
+
+`GMap.NET.WebBlazor` targets .NET 10. See the [Blazor Guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide#install-from-nuget) for setup.
 
 # Documentation
 
