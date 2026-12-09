@@ -4,8 +4,20 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PackageId>GMap.NET.WebBlazor</PackageId>
+    <IsPackable>true</IsPackable>
+    <Title>GMap.NET.WebBlazor</Title>
+    <Description>Interactive Leaflet maps for ASP.NET Core Blazor on .NET 10, with raster tile layers, markers, routes, polygons, and map events.</Description>
+    <PackageTags>blazor;aspnetcore;leaflet;maps;gis;raster-tiles</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseUrl />
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageIconUrl />
+    <RepositoryUrl>https://github.com/judero01col/GMap.NET.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <None Update="README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
   </ItemGroup>
 </Project>

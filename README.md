@@ -34,6 +34,7 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 #### GMap.NET.WebBlazor
 
 - Renamed the library, namespace, and NuGet package from `GMap.NET.Blazor` to `GMap.NET.WebBlazor`. Renamed the sample to `Demo.WebBlazor` and updated its static asset paths.
+- Included `GMap.NET.WebBlazor` in the NuGet release workflow with package-specific metadata, an embedded license, and a NuGet readme.
 - Added a .NET 10 Razor class library with an interactive Leaflet map, configurable raster tiles, markers, route polylines, and map-click events.
 - Added an Interactive Server demo with the Core provider catalog, Web Mercator layer switching, attribution, and routing through Core.
 - Added coordinate navigation, geocoding, editable overlays, routes with custom endpoints, tile grid and reload controls, area selection, JSON import and export, SVG export, and live Vilnius vehicles.
