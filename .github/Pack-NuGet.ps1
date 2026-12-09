@@ -26,7 +26,7 @@ $projects = [ordered]@{
     'WindowsPresentation' = 'GMap.NET.WinPresentation'
     'Avalonia'             = 'GMap.NET.WinAvalonia'
     'Windows'              = 'GMap.NET.Windows'
-    'WebBlazor'            = 'GMap.NET.WebBlazor'
+    'Blazor'               = 'GMap.NET.Blazor'
 }
 
 $packageFiles = foreach ($name in $projects.Keys) {

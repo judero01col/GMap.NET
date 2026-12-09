@@ -1,4 +1,4 @@
-namespace GMap.NET.WebBlazor;
+namespace GMap.NET.Blazor;
 
 public readonly record struct MapPosition(double Latitude, double Longitude);
 
@@ -9,6 +9,8 @@ public sealed record MapPath(string Label, IReadOnlyList<MapPosition> Points);
 public sealed record MapArea(MapPosition First, MapPosition Second);
 
 public sealed record MapViewport(MapPosition Center, int Zoom);
+
+public sealed record MapTileRequest(string SourceId, int Zoom, int X, int Y);
 
 public sealed record MapInteraction
 {
@@ -31,6 +33,7 @@ public sealed record MapTileLayer(string UrlTemplate, string Attribution, int Ma
     public int MinZoom { get; init; }
     public IReadOnlyList<string> OverlayUrlTemplates { get; init; } = Array.Empty<string>();
     public bool AllowOffline { get; init; }
+    public string? TileSourceId { get; init; }
 
     public static MapTileLayer OpenStreetMap { get; } = new(
         "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "© OpenStreetMap contributors",

@@ -15,10 +15,10 @@ Install-Package GMap.NET.WinForms
 Install-Package GMap.NET.WinForms.Utils
 Install-Package GMap.NET.WinPresentation
 Install-Package GMap.NET.WinAvalonia
-Install-Package GMap.NET.WebBlazor
+Install-Package GMap.NET.Blazor
 ```
 
-`GMap.NET.WebBlazor` targets .NET 10. See the [Blazor Guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide#install-from-nuget) for setup.
+`GMap.NET.Blazor` targets .NET 10. See the [Blazor Guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide#install-from-nuget) for setup.
 
 # Documentation
 
@@ -31,6 +31,24 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - [Building and Testing](https://github.com/judero01col/GMap.NET/wiki/Building-and-Testing)
 
 # Release Notes
+
+## Unreleased
+
+#### GMap.NET.Blazor
+
+- Renamed the library, namespace, and NuGet package from `GMap.NET.WebBlazor` to `GMap.NET.Blazor`. The static web asset path is now `_content/GMap.NET.Blazor/`.
+- Added a .NET MAUI Blazor Hybrid demo for Android and enabled the shared Razor library to run in a native Blazor WebView. See the [Blazor Guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide).
+- Added a provider selector to the Android demo. Google, Bing, and ArcGIS layers fetch raster tiles through GMap.NET.Core on the device.
+- The Android demo switches back to OpenStreetMap and keeps overlays visible if the selected Core provider returns no usable tiles on the initial load.
+
+#### GMap.NET.Core
+
+- Fixed Google Satellite tile downloads by moving the satellite layer from the legacy imagery endpoint to the raster tile endpoint.
+
+#### Validation
+
+- Built the web and Android demos with the renamed library. Verified the new static asset paths in the web app and APK, and checked the renamed NuGet package.
+- Verified live Google Satellite tiles on Android 16 and added an offline regression test for the satellite tile URL.
 
 ## Version 2.2.2
 

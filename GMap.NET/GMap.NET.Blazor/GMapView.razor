@@ -14,6 +14,8 @@
     [Parameter] public MapPosition Center { get; set; } = new(0, 0);
     [Parameter] public int Zoom { get; set; } = 2;
     [Parameter] public MapTileLayer TileLayer { get; set; } = MapTileLayer.OpenStreetMap;
+    [Parameter] public Func<MapTileRequest, Task<string?>>? TileRequested { get; set; }
+    [Parameter] public EventCallback<string> TileSourceUnavailable { get; set; }
     [Parameter] public IReadOnlyList<MapMarker> Markers { get; set; } = Array.Empty<MapMarker>();
     [Parameter] public IReadOnlyList<MapPosition> Route { get; set; } = Array.Empty<MapPosition>();
     [Parameter] public EventCallback<MapPosition> MapClicked { get; set; }
@@ -40,7 +42,7 @@
 
         try
         {
-            var moduleUrl = new Uri(new Uri(Navigation.BaseUri), "_content/GMap.NET.WebBlazor/map.js");
+            var moduleUrl = new Uri(new Uri(Navigation.BaseUri), "_content/GMap.NET.Blazor/map.js");
             _moduleTask ??= JS.InvokeAsync<IJSObjectReference>("import", moduleUrl.AbsoluteUri).AsTask();
             var module = await _moduleTask;
             if (_disposed)
@@ -77,6 +79,18 @@
 
     [JSInvokable]
     public Task NotifyLiveVehicleCount(int count) => LiveVehicleCountChanged.InvokeAsync(count);
+
+    [JSInvokable]
+    public Task<string?> RequestRasterTile(string sourceId, int zoom, int x, int y) =>
+        TileRequested is { } request && !_disposed && sourceId == TileLayer.TileSourceId
+            ? request(new(sourceId, zoom, x, y))
+            : Task.FromResult<string?>(null);
+
+    [JSInvokable]
+    public Task NotifyTileSourceUnavailable(string sourceId) =>
+        !_disposed && sourceId == TileLayer.TileSourceId
+            ? TileSourceUnavailable.InvokeAsync(sourceId)
+            : Task.CompletedTask;
 
     public ValueTask<T> RunMapCommandAsync<T>(string command, object? argument = null) =>
         !_disposed && !_initializationError && _moduleTask is { IsCompletedSuccessfully: true }

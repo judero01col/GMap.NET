@@ -4,7 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using GMap.NET;
-using GMap.NET.WebBlazor;
+using GMap.NET.Blazor;
 using GMap.NET.MapProviders;
 using GMap.NET.Projections;
 

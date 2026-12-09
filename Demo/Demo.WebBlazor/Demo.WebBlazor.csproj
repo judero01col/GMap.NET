@@ -7,7 +7,7 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\GMap.NET\GMap.NET.WebBlazor\GMap.NET.WebBlazor.csproj" />
+    <ProjectReference Include="..\..\GMap.NET\GMap.NET.Blazor\GMap.NET.Blazor.csproj" />
     <ProjectReference Include="..\..\GMap.NET\GMap.NET.Core\GMap.NET.Core.csproj" />
   </ItemGroup>
 </Project>

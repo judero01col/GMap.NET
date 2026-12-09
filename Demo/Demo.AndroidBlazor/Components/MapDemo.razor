@@ -1,0 +1,107 @@
+@using GMap.NET.Blazor
+@using Microsoft.AspNetCore.Components.Web
+@implements IDisposable
+
+<main>
+    <header>
+        <h1>Barranquilla</h1>
+        <p>GMap.NET · Android</p>
+    </header>
+    <section class="map-panel" aria-label="Barranquilla map">
+        <GMapView @ref="_map" Center="Center" Zoom="14"
+                  TileLayer="@(_showTiles ? SelectedProvider.Layer : BlankLayer)" TileRequested="LoadTile"
+                  TileSourceUnavailable="UseFallback"
+                  Markers="@(_showLandmarks ? Landmarks : [])"
+                  Route="@(_showRoute ? Route : [])"
+                  MapClicked="SelectPoint" CssClass="map" ContainerStyle="" />
+    </section>
+    <section class="controls" aria-label="Map controls">
+        <label>Map provider
+            <select @bind="_providerIndex" @bind:after="ChangeProvider">
+                @for (var i = 0; i < AndroidTileProviders.Options.Count; i++)
+                {
+                    <option value="@i">@AndroidTileProviders.Options[i].Name</option>
+                }
+            </select>
+        </label>
+        <div class="layers">
+            <label><input type="checkbox" @bind="_showTiles" @bind:after="ResetRequests" /> Base map</label>
+            <label><input type="checkbox" @bind="_showLandmarks" /> Landmarks</label>
+            <label><input type="checkbox" @bind="_showRoute" /> Route</label>
+        </div>
+        <button type="button" disabled="@(!_showRoute)" @onclick="FitRoute">Fit route</button>
+        @if (_providerMessage is not null)
+        {
+            <output role="status">@_providerMessage</output>
+        }
+        <output aria-live="polite">@_coordinates</output>
+    </section>
+</main>
+
+@code {
+    private static readonly MapPosition Center = new(10.99337, -74.79731);
+    private static readonly MapPosition Stadium = new(10.99389, -74.80694);
+    private static readonly MapPosition Museum = new(10.99284, -74.78767);
+    private static readonly MapMarker[] Landmarks =
+    [
+        new(Stadium, "Estadio Romelio Martínez"), new(Museum, "Museo del Carnaval")
+    ];
+    private static readonly MapPosition[] Route =
+    [
+        Stadium, new(10.9940, -74.8036), new(10.9963, -74.7998),
+        new(10.9975, -74.7931), Museum
+    ];
+    private static readonly MapTileLayer BlankLayer = new("", "");
+    private GMapView? _map;
+    private CancellationTokenSource? _tileRequests = new();
+    private int _providerIndex;
+    private AndroidTileProviders.TileOption SelectedProvider =>
+        AndroidTileProviders.Options[_providerIndex];
+    private bool _showTiles = true;
+    private bool _showLandmarks = true;
+    private bool _showRoute = true;
+    private string _coordinates = "Tap the map to see coordinates.";
+    private string? _providerMessage;
+
+    private Task FitRoute() => _map?.FitRouteAsync() ?? Task.CompletedTask;
+
+    private Task<string?> LoadTile(MapTileRequest request) =>
+        _tileRequests is { } requests
+            ? AndroidTileProviders.LoadAsync(SelectedProvider, request, requests.Token)
+            : Task.FromResult<string?>(null);
+
+    private void ChangeProvider()
+    {
+        _providerMessage = null;
+        ResetRequests();
+    }
+
+    private void UseFallback(string sourceId)
+    {
+        if (!_showTiles || sourceId != SelectedProvider.Layer.TileSourceId)
+        {
+            return;
+        }
+
+        _providerMessage = $"No tiles from {SelectedProvider.Name}. Showing OpenStreetMap.";
+        _providerIndex = 0;
+        ResetRequests();
+    }
+
+    private void ResetRequests()
+    {
+        Dispose();
+        _tileRequests = new();
+    }
+
+    public void Dispose()
+    {
+        var requests = _tileRequests;
+        _tileRequests = null;
+        requests?.Cancel();
+        requests?.Dispose();
+    }
+
+    private void SelectPoint(MapPosition point) =>
+        _coordinates = FormattableString.Invariant($"{point.Latitude:F5}, {point.Longitude:F5}");
+}

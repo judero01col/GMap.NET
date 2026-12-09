@@ -58,6 +58,34 @@ export function render(element, receiver, center, zoom, layer, markers, route, i
             attribution: index === 0 ? attribution(layer) : "",
             minZoom: layer.minZoom, maxZoom: layer.maxZoom
         }, layer.allowOffline, interaction.cacheMode, interaction.showGrid && index === urls.length - 1).addTo(state.map));
+        if (layer.tileSourceId) {
+            const tileSource = leaflet.GridLayer.extend({
+                createTile(coords, done) {
+                    const image = document.createElement("img");
+                    image.alt = "";
+                    image.onload = () => done(null, image);
+                    image.onerror = () => done(new Error("Invalid raster tile"), image);
+                    receiver.invokeMethodAsync("RequestRasterTile", layer.tileSourceId, coords.z, coords.x, coords.y)
+                        .then(source => {
+                            if (!source?.startsWith("data:image/")) throw new Error("Raster tile unavailable");
+                            image.src = source;
+                        }).catch(error => done(error, image));
+                    return image;
+                }
+            });
+            const nativeLayer = new tileSource({ attribution: attribution(layer), minZoom: layer.minZoom,
+                maxZoom: layer.maxZoom });
+            let loadedTile = false;
+            let failedTile = false;
+            nativeLayer.on("tileload", () => { loadedTile = true; });
+            nativeLayer.on("tileerror", () => { failedTile = true; });
+            nativeLayer.once("load", () => {
+                if (failedTile && !loadedTile && state.map.hasLayer(nativeLayer)) {
+                    receiver.invokeMethodAsync("NotifyTileSourceUnavailable", layer.tileSourceId).catch(() => {});
+                }
+            });
+            state.tiles.push(nativeLayer.addTo(state.map));
+        }
         state.layerKey = layerKey;
     }
     state.layer = layer;

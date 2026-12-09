@@ -137,6 +137,39 @@ public class OfflineCoreTests
     }
 
     [TestMethod]
+    public void RequestsGoogleSatelliteThroughTheRasterTileEndpoint()
+    {
+        var provider = GMapProviders.GoogleSatelliteMap;
+        var previousFactory = GMapProvider.WebRequestFactory;
+        var previousVersion = provider.Version;
+        using var request = new FakeWebRequest("satellite tile", "image/jpeg");
+        try
+        {
+            provider.Version = "192";
+            Uri? tileUri = null;
+            GMapProvider.WebRequestFactory = (_, url) =>
+            {
+                tileUri = new Uri(url);
+                return request;
+            };
+
+            using var image = provider.GetTileImage(new GPoint(4787, 7688), 14);
+            Assert.IsNotNull(image);
+            Assert.IsNotNull(tileUri);
+            Assert.AreEqual("mt3." + provider.Server, tileUri.Host);
+            StringAssert.StartsWith(tileUri.AbsolutePath, "/maps/vt/lyrs=s@192&");
+            StringAssert.Contains(tileUri.AbsolutePath, "&x=4787");
+            StringAssert.Contains(tileUri.AbsolutePath, "&y=7688&z=14&");
+            CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("satellite tile"), image.Data.ToArray());
+        }
+        finally
+        {
+            provider.Version = previousVersion;
+            GMapProvider.WebRequestFactory = previousFactory;
+        }
+    }
+
+    [TestMethod]
     public void MapTilerStreetsUsesTileJsonForTilesAndAttribution()
     {
         var provider = GMapProviders.MapTilerStreets;

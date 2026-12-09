@@ -1,5 +1,5 @@
 using System.Globalization;
-using GMap.NET.WebBlazor;
+using GMap.NET.Blazor;
 
 namespace Demo.WebBlazor;
 

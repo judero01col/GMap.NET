@@ -1,0 +1,22 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    background: #edf1ed;
+    color: #20322f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { display: flex; min-height: 100dvh; flex-direction: column; gap: 14px; padding: 18px 14px; }
+header { padding: 0 4px; }
+h1 { margin: 0; font: 500 2.3rem Georgia, serif; }
+header p { margin: 4px 0 0; color: #526760; font-size: .88rem; }
+.map-panel { display: flex; flex: 1; overflow: hidden; border: 1px solid #cfdad3; border-radius: 12px; }
+.map { width: 100%; min-height: 290px; background: #dce7df; }
+.controls { display: grid; gap: 8px; }
+.controls select { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 6px; font: inherit; }
+.layers { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.layers label { display: flex; min-height: 44px; align-items: center; gap: 5px; font-size: .84rem; }
+input { accent-color: #087f77; }
+button { min-height: 44px; border: 0; border-radius: 6px; background: #183e38; color: white; font: inherit; }
+button:disabled { opacity: .55; }
+output { min-height: 1.3em; color: #526760; font-size: .84rem; font-variant-numeric: tabular-nums; }

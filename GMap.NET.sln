@@ -1,7 +1,6 @@
-
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.2.32516.85
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12430.321 oobstable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GMap.NET.Core", "GMap.NET\GMap.NET.Core\GMap.NET.Core.csproj", "{D0C39D9D-BED0-418B-9A5E-713176CAF40C}"
 EndProject
@@ -35,9 +34,11 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UnitTest.GMap.NET.Core", "U
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GMap.NET.WindowsForms.Utils", "GMap.NET\GMap.NET.WindowsForms.Utils\GMap.NET.WindowsForms.Utils.csproj", "{839D3F3C-D762-44D8-A3C7-50B3105C61C2}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GMap.NET.WebBlazor", "GMap.NET\GMap.NET.WebBlazor\GMap.NET.WebBlazor.csproj", "{D491C57E-0396-4B51-BB48-1F2F8E7DEDA6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GMap.NET.Blazor", "GMap.NET\GMap.NET.Blazor\GMap.NET.Blazor.csproj", "{D491C57E-0396-4B51-BB48-1F2F8E7DEDA6}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Demo.WebBlazor", "Demo\Demo.WebBlazor\Demo.WebBlazor.csproj", "{71CDE64A-6E3F-4711-B4E2-EF21635662CB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Demo.AndroidBlazor", "Demo\Demo.AndroidBlazor\Demo.AndroidBlazor.csproj", "{AD453D3F-2382-37CA-2710-34836CF65B57}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -93,6 +94,11 @@ Global
 		{71CDE64A-6E3F-4711-B4E2-EF21635662CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{71CDE64A-6E3F-4711-B4E2-EF21635662CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{71CDE64A-6E3F-4711-B4E2-EF21635662CB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AD453D3F-2382-37CA-2710-34836CF65B57}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD453D3F-2382-37CA-2710-34836CF65B57}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD453D3F-2382-37CA-2710-34836CF65B57}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{AD453D3F-2382-37CA-2710-34836CF65B57}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD453D3F-2382-37CA-2710-34836CF65B57}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -110,6 +116,7 @@ Global
 		{839D3F3C-D762-44D8-A3C7-50B3105C61C2} = {E797B22B-142C-4068-8F18-9E7E2C7B422C}
 		{D491C57E-0396-4B51-BB48-1F2F8E7DEDA6} = {E797B22B-142C-4068-8F18-9E7E2C7B422C}
 		{71CDE64A-6E3F-4711-B4E2-EF21635662CB} = {7C6014F2-A785-4632-91AE-C5181F78C0FC}
+		{AD453D3F-2382-37CA-2710-34836CF65B57} = {7C6014F2-A785-4632-91AE-C5181F78C0FC}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {121217E7-9EA2-4663-8B5C-E6E1F37A5CA9}

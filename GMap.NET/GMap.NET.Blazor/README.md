@@ -1,17 +1,17 @@
-# GMap.NET.WebBlazor
+# GMap.NET.Blazor
 
 Render interactive Leaflet maps in a .NET 10 Blazor Web App. Add a raster tile layer, markers, routes, and polygons, and receive map-click and viewport events from your Razor components.
 
 ## Installation
 
 ```sh
-dotnet add package GMap.NET.WebBlazor
+dotnet add package GMap.NET.Blazor
 ```
 
 Enable Interactive Server in your Blazor Web App and load Leaflet CSS and JavaScript in the host page. The package includes the JavaScript modules that connect the map to Blazor. See the [Blazor integration guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide).
 
 ```razor
-@using GMap.NET.WebBlazor
+@using GMap.NET.Blazor
 @using static Microsoft.AspNetCore.Components.Web.RenderMode
 @rendermode InteractiveServer
 
