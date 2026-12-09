@@ -1,0 +1,97 @@
+@using Microsoft.AspNetCore.Components
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+<div @ref="_element" class="@CssClass" style="@ContainerStyle" aria-label="@Label"></div>
+@if (_initializationError)
+{
+    <p role="alert">The map could not be loaded. Check that Leaflet is available.</p>
+}
+
+@code {
+    [Parameter] public MapPosition Center { get; set; } = new(0, 0);
+    [Parameter] public int Zoom { get; set; } = 2;
+    [Parameter] public MapTileLayer TileLayer { get; set; } = MapTileLayer.OpenStreetMap;
+    [Parameter] public IReadOnlyList<MapMarker> Markers { get; set; } = Array.Empty<MapMarker>();
+    [Parameter] public IReadOnlyList<MapPosition> Route { get; set; } = Array.Empty<MapPosition>();
+    [Parameter] public EventCallback<MapPosition> MapClicked { get; set; }
+    [Parameter] public string? CssClass { get; set; }
+    [Parameter] public string ContainerStyle { get; set; } = "height: 400px";
+    [Parameter] public string Label { get; set; } = "Interactive map";
+
+    private ElementReference _element;
+    private Task<IJSObjectReference>? _moduleTask;
+    private DotNetObjectReference<GMapView>? _self;
+    private bool _disposed;
+    private bool _initializationError;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_disposed || _initializationError)
+        {
+            return;
+        }
+
+        try
+        {
+            var moduleUrl = new Uri(new Uri(Navigation.BaseUri), "_content/GMap.NET.Blazor/map.js");
+            _moduleTask ??= JS.InvokeAsync<IJSObjectReference>("import", moduleUrl.AbsoluteUri).AsTask();
+            var module = await _moduleTask;
+            if (_disposed)
+            {
+                return;
+            }
+
+            _self ??= DotNetObjectReference.Create(this);
+            await module.InvokeVoidAsync("render", _element, _self, Center, Zoom, TileLayer, Markers, Route);
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+        catch (JSException)
+        {
+            _initializationError = true;
+            StateHasChanged();
+        }
+    }
+
+    [JSInvokable]
+    public Task NotifyMapClick(double latitude, double longitude)
+    {
+        return MapClicked.InvokeAsync(new MapPosition(latitude, longitude));
+    }
+
+    public async Task FitRouteAsync()
+    {
+        if (!_disposed && !_initializationError && _moduleTask is { IsCompletedSuccessfully: true })
+        {
+            var module = await _moduleTask;
+            await module.InvokeVoidAsync("fitRoute", _element);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        _disposed = true;
+        try
+        {
+            if (_moduleTask != null)
+            {
+                var module = await _moduleTask;
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSException)
+        {
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+        finally
+        {
+            _self?.Dispose();
+        }
+    }
+}

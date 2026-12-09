@@ -47,7 +47,7 @@ See the [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) for usage 
 
 ## Building and testing
 
-Open `GMap.NET.sln` in Visual Studio on Windows to work on the six libraries, the WinForms, WPF, and Avalonia demos, and the Core tests. Use Visual Studio's MSBuild to build all declared targets, including .NET Framework.
+Open `GMap.NET.sln` in Visual Studio on Windows to work on the libraries, demos, and Core tests. Use Visual Studio's MSBuild to build all declared targets, including .NET Framework.
 
 `GMap.NET.Legacy.sln` also includes the historical samples in `Testing` and the tools in `Tools`. Some of these projects require older tooling, including the Silverlight build targets.
 
@@ -80,6 +80,24 @@ Routes API supplies endpoint coordinates. For address-based requests, `GDirectio
 # Release Notes
 
 ## Unreleased
+
+#### GMap.NET.Blazor
+
+- Added a .NET 10 Razor class library with an interactive Leaflet map, configurable raster tiles, markers, route polylines, and map-click events.
+- Added an Interactive Server demo that uses OpenStreetMap tiles and can draw a route calculated by GMap.NET.Core through OSRM. Run `dotnet run --project Demo/Demo.Blazor` and open `http://localhost:5184`. The demo loads Leaflet and map tiles over the network.
+- To use `GMapView` in another interactive Blazor app, reference `GMap.NET.Blazor` and include Leaflet CSS and JavaScript as shown in the [demo host](Demo/Demo.Blazor/Components/App.razor).
+- To draw the demo map with a Core provider, set `MapTiles__MbTilesPath` to a raster MBTiles file (PNG, JPEG, or WebP) before starting the demo. ASP.NET Core serves the tiles through `MBTilesMapProvider`, and Leaflet renders them with the tileset's zoom limits and attribution. Set `MapTiles__Attribution` and `MapTiles__AttributionUrl` if the source requires specific attribution text or a link.
+
+  ```powershell
+  $env:MapTiles__MbTilesPath = 'C:\maps\barranquilla.mbtiles'
+  dotnet run --project Demo/Demo.Blazor
+  ```
+
+- The **Map provider** selector lists all 97 entries in the Core catalog. It offers 48 choices with the default demo configuration, including the empty layer, and explains why other entries are disabled. Switching providers preserves the markers and route. The demo uses Web Mercator and updates the visible attribution when the base map changes.
+- Configure online providers on the demo server with `MapTiles__AzureSubscriptionKey`, `MapTiles__MapTilerApiKey`, `MapTiles__MapboxAccessToken`, `MapTiles__StadiaApiKey`, or `MapTiles__TomTomApiKey`. Keys stay on the server. For CustomMapProvider, set `MapTiles__CustomTileUrl` to an HTTPS XYZ template containing `{z}`, `{x}`, and `{y}`.
+- The legacy HERE providers require `MapTiles__HereAppId` and `MapTiles__HereAppCode`. CloudMade requires `MapTiles__CloudMadeApiKey`. The demo keeps the legacy Yahoo providers disabled because Core uses embedded credentials for their tile requests.
+- Verified tile downloads around Barranquilla without configuring API credentials for classic Google Maps (streets, terrain, satellite, and both hybrid layers), Bing Maps and Satellite, ArcGIS World Street and World Topo, OpenStreetMap, OpenStreetMap GraphHopper, OpenCycleMap, and WikiMapia. Some catalog entries use legacy tile services or cover only specific regions.
+- To supply the required display credits for a source, set `MapTiles:Providers:<provider-guid>:Attribution` and `MapTiles:Providers:<provider-guid>:AttributionUrl` on the server.
 
 #### GMap.NET.Core
 
