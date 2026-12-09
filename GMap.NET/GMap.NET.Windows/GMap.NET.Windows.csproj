@@ -6,6 +6,7 @@
     <AssemblyTitle>GMap.NET.Windows</AssemblyTitle>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <TargetFrameworks>net46;net461;net462;net47;net471;net472;net48;net481;netcoreapp3.0;netcoreapp3.1;net6.0-windows;net7.0-windows;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackMetapackagePlaceholder</TargetsForTfmSpecificContentInPackage>
 
     <PackageReleaseNotes>
 - Updated the Windows metapackage to depend on GMap.NET.WinForms and GMap.NET.WinPresentation 2.2.2.
@@ -15,6 +16,15 @@
   <ItemGroup>
     <ProjectReference Include="..\GMap.NET.WindowsForms\GMap.NET.WindowsForms.csproj" />
     <ProjectReference Include="..\GMap.NET.WindowsPresentation\GMap.NET.WindowsPresentation.csproj" />
-    <None Include="reame.txt" Pack="true" PackagePath="lib\reame.txt" />
   </ItemGroup>
+
+  <Target Name="PackMetapackagePlaceholder">
+    <PropertyGroup>
+      <MetapackageFolder>$(TargetFramework)</MetapackageFolder>
+      <MetapackageFolder Condition="$(TargetFramework.EndsWith('-windows'))">$(TargetFramework)$(TargetPlatformVersion)</MetapackageFolder>
+    </PropertyGroup>
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="_._" PackagePath="lib/$(MetapackageFolder)/" />
+    </ItemGroup>
+  </Target>
 </Project>

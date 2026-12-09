@@ -6,19 +6,12 @@
     <PackageId>GMap.NET.Blazor</PackageId>
     <IsPackable>true</IsPackable>
     <Title>GMap.NET.Blazor</Title>
-    <Description>Interactive Leaflet maps for ASP.NET Core Blazor on .NET 10, with raster tile layers, markers, routes, polygons, and map events.</Description>
+    <Description>Interactive Leaflet maps for Blazor Web Apps and .NET MAUI Blazor Hybrid on .NET 10. Supports raster tile layers, markers, routes, polygons, and map events.</Description>
     <PackageTags>blazor;aspnetcore;leaflet;maps;gis;raster-tiles</PackageTags>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageReleaseNotes>Initial NuGet release for .NET 10. Includes an interactive Leaflet map, raster layers, markers, routes, polygons, and map events.</PackageReleaseNotes>
-    <PackageLicenseUrl />
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
-    <PackageIconUrl />
-    <RepositoryUrl>https://github.com/judero01col/GMap.NET.git</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" />
     <None Update="README.md" Pack="true" PackagePath="/" />
-    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
   </ItemGroup>
 </Project>

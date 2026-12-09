@@ -2,8 +2,7 @@
 
 ![GMap.Net](https://raw.githubusercontent.com/judero01col/GMap.NET/master/GMap.ico "this is the result")
 
-GMap.NET Windows Forms, Presentation & Avalonia is an excellent open source, powerful, free and cross-platform .NET control.
-Allows the use of routing, geocoding, directions and maps from Google, Yahoo!, Bing, OpenStreetMap, ArcGIS, Pergo, SigPac, Yendux, Mapy.cz, Maps.lt, iKarte.lv, NearMap, HereMap, CloudMade, WikiMapia, MapQuest and many more.
+GMap.NET is an open-source .NET mapping library for Windows Forms, WPF, Avalonia, and Blazor. It includes raster map providers, tile caching, routing, directions, and geocoding with services such as Google Maps, Bing Maps, OpenStreetMap, and ArcGIS.
 
 # Installing
 
@@ -33,6 +32,10 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 # Release Notes
 
 ## Unreleased
+
+#### NuGet packages
+
+- Embedded the project license, a PNG icon, and a readme in each NuGet package. Added framework placeholders to the Windows metapackage to match its dependency groups.
 
 #### GMap.NET.Blazor
 
