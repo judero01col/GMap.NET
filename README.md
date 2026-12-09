@@ -6,76 +6,26 @@ GMap.NET Windows Forms, Presentation & Avalonia is an excellent open source, pow
 Allows the use of routing, geocoding, directions and maps from Google, Yahoo!, Bing, OpenStreetMap, ArcGIS, Pergo, SigPac, Yendux, Mapy.cz, Maps.lt, iKarte.lv, NearMap, HereMap, CloudMade, WikiMapia, MapQuest and many more.
 
 # Installing
-GMap.NET is available as a Nuget package from:
 
-https://www.nuget.org/packages/GMap.NET.Core
+Install the NuGet package for your application from Visual Studio's Package Manager Console.
 
-https://www.nuget.org/packages/GMap.NET.WinForms
-
-https://www.nuget.org/packages/GMap.NET.WinForms.Utils
-
-https://www.nuget.org/packages/GMap.NET.WinPresentation 
-
-https://www.nuget.org/packages/GMap.NET.WinAvalonia 
-
-Are installable using the following command in the Package Manager Console:
-
+```powershell
+Install-Package GMap.NET.Core
+Install-Package GMap.NET.WinForms
+Install-Package GMap.NET.WinForms.Utils
+Install-Package GMap.NET.WinPresentation
+Install-Package GMap.NET.WinAvalonia
 ```
-PM> Install-Package GMap.NET.Core
-```
-```
-PM> Install-Package GMap.NET.WinForms
-```
-```
-PM> Install-Package GMap.NET.WinForms.Utils
-```
-```
-PM> Install-Package GMap.NET.WinPresentation
-```
-```
-PM> Install-Package GMap.NET.WinAvalonia
-```
-
-If you wish to use the cutting-edge version of gmaps-api-net, then you can clone the repository (or download the zip) and build the class library yourself. This should require minimal set-up, and also allows you to develop extra features for your own use (or to push upstream using a pull request for everyone else to use!).
 
 # Documentation
 
-See the [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) for usage guides.
+The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the installation, usage, and integration guides.
 
 - [Getting Started](https://github.com/judero01col/GMap.NET/wiki/Getting-Started)
 - [Configuring Map Providers](https://github.com/judero01col/GMap.NET/wiki/Configuring-Map-Providers)
-
-## Building and testing
-
-Open `GMap.NET.sln` in Visual Studio on Windows to work on the libraries, demos, and Core tests. Use Visual Studio's MSBuild to build all declared targets, including .NET Framework.
-
-`GMap.NET.Legacy.sln` also includes the historical samples in `Testing` and the tools in `Tools`. Some of these projects require older tooling, including the Silverlight build targets.
-
-From Developer PowerShell for Visual Studio, build the maintained solution and run the same offline tests as CI.
-
-```powershell
-msbuild GMap.NET.sln -restore -p:Configuration=Release -m:1
-dotnet test UnitTest/UnitTest.GMap.NET.Core/UnitTest.GMap.NET.Core.csproj -c Release -f net10.0 --filter 'TestCategory=Offline' -- RunConfiguration.TreatNoTestsAsError=true
-```
-
-Use `--filter 'TestCategory=Integration'` to run the live provider tests separately. Set `GMAP_TEST_GOOGLE_API_KEY` and `GMAP_TEST_GRAPHHOPPER_API_KEY` in your environment to include the tests for those providers.
-
-## Google Places API (New)
-
-Enable **Places API (New)** in your Google Cloud project and authorize it for your API key.
-Set `GMapProviders.GoogleMap.ApiKey` from your application's secret configuration.
-
-```csharp
-var places = GMapProviders.GoogleMap.SearchPlaces("Museums in Barranquilla, Colombia");
-```
-
-`SearchPlaces` returns the first page of Text Search results with each place ID, display name, formatted address, and coordinates when available. Google bills Text Search according to the requested fields. Follow the [Google Places display and attribution policies](https://developers.google.com/maps/documentation/places/web-service/policies) when displaying the results. Use the existing geocoder for reverse geocoding.
-
-## Google Routes API
-
-Enable **Routes API** in Google Cloud and authorize it for the key configured in `GMapProviders.GoogleMap.ApiKey`. The existing `GetRoute` and `GetDirections` methods use [Compute Routes](https://developers.google.com/maps/documentation/routes/reference/rest/v2/TopLevel/computeRoutes) for driving and walking, including intermediate waypoints in `GetDirections`.
-
-Routes API supplies endpoint coordinates. For address-based requests, `GDirections` preserves the supplied addresses. Use reverse geocoding when you need formatted addresses for coordinate-based requests. Display results according to the [Routes API attribution policies](https://developers.google.com/maps/documentation/routes/policies).
+- [Routing and Location Services](https://github.com/judero01col/GMap.NET/wiki/Routing-and-Location-Services)
+- [Blazor Guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide)
+- [Building and Testing](https://github.com/judero01col/GMap.NET/wiki/Building-and-Testing)
 
 # Release Notes
 
@@ -84,24 +34,11 @@ Routes API supplies endpoint coordinates. For address-based requests, `GDirectio
 #### GMap.NET.Blazor
 
 - Added a .NET 10 Razor class library with an interactive Leaflet map, configurable raster tiles, markers, route polylines, and map-click events.
-- Added an Interactive Server demo that uses OpenStreetMap tiles and can draw a route calculated by GMap.NET.Core through OSRM. Run `dotnet run --project Demo/Demo.Blazor` and open `http://localhost:5184`. The demo loads Leaflet and map tiles over the network.
-- To use `GMapView` in another interactive Blazor app, reference `GMap.NET.Blazor` and include Leaflet CSS and JavaScript as shown in the [demo host](Demo/Demo.Blazor/Components/App.razor).
-- To draw the demo map with a Core provider, set `MapTiles__MbTilesPath` to a raster MBTiles file (PNG, JPEG, or WebP) before starting the demo. ASP.NET Core serves the tiles through `MBTilesMapProvider`, and Leaflet renders them with the tileset's zoom limits and attribution. Set `MapTiles__Attribution` and `MapTiles__AttributionUrl` if the source requires specific attribution text or a link.
-
-  ```powershell
-  $env:MapTiles__MbTilesPath = 'C:\maps\barranquilla.mbtiles'
-  dotnet run --project Demo/Demo.Blazor
-  ```
-
-- The **Map provider** selector lists all 97 entries in the Core catalog. It offers 48 choices with the default demo configuration, including the empty layer, and explains why other entries are disabled. Switching providers preserves the markers and route. The demo uses Web Mercator and updates the visible attribution when the base map changes.
-- Configure online providers on the demo server with `MapTiles__AzureSubscriptionKey`, `MapTiles__MapTilerApiKey`, `MapTiles__MapboxAccessToken`, `MapTiles__StadiaApiKey`, or `MapTiles__TomTomApiKey`. Keys stay on the server. For CustomMapProvider, set `MapTiles__CustomTileUrl` to an HTTPS XYZ template containing `{z}`, `{x}`, and `{y}`.
-- The legacy HERE providers require `MapTiles__HereAppId` and `MapTiles__HereAppCode`. CloudMade requires `MapTiles__CloudMadeApiKey`. The demo keeps the legacy Yahoo providers disabled because Core uses embedded credentials for their tile requests.
-- Verified tile downloads around Barranquilla without configuring API credentials for classic Google Maps (streets, terrain, satellite, and both hybrid layers), Bing Maps and Satellite, ArcGIS World Street and World Topo, OpenStreetMap, OpenStreetMap GraphHopper, OpenCycleMap, and WikiMapia. Some catalog entries use legacy tile services or cover only specific regions.
-- To supply the required display credits for a source, set `MapTiles:Providers:<provider-guid>:Attribution` and `MapTiles:Providers:<provider-guid>:AttributionUrl` on the server.
-- The demo includes coordinate navigation, place search and reverse geocoding, a draggable position pin, marker placement and editing, removal of individual overlays, routes with custom endpoints, tile reload and grid controls, and area selection. Routing and geocoding use the selected provider when it implements the corresponding service, with OpenStreetMap as the fallback for providers that do not implement it. The web map has a fixed north-up orientation.
-- Export and import markers, routes, and polygons as JSON, or save the current view as SVG. The SVG includes visible raster tiles that the browser can read. The animation panel includes a marker stress test, simulated transport, and live [Vilnius vehicle positions](https://judumas.vycius.lt/duomenys/dinaminiai-duomenys).
-- Local MBTiles layers support server-only, server-and-cache, and cache-only tile access. Select two corners to prefetch up to 64 tiles at the current zoom. The demo can clear, export, and import the browser tile cache. Cache-only tile access still uses a running Blazor server for the interactive controls.
-- Verified in Edge that the demo can edit overlays, calculate routes, find places, export an SVG, reimport map data and cached MBTiles, and display live Vilnius vehicles.
+- Added an Interactive Server demo with the Core provider catalog, Web Mercator layer switching, attribution, and routing through Core.
+- Added coordinate navigation, geocoding, editable overlays, routes with custom endpoints, tile grid and reload controls, area selection, JSON import and export, SVG export, and live Vilnius vehicles.
+- Added browser caching, prefetch, import, and export for local raster MBTiles.
+- Verified tile downloads around Barranquilla without configuring API credentials for classic Google Maps, Bing, ArcGIS World Street and World Topo, OpenStreetMap, OpenStreetMap GraphHopper, OpenCycleMap, and WikiMapia.
+- Verified overlay editing, routing, geocoding, export and reimport, and live transport in Edge. See the [Blazor Guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide).
 
 #### GMap.NET.Core
 
@@ -129,7 +66,7 @@ Routes API supplies endpoint coordinates. For address-based requests, `GDirectio
 #### GMap.NET.Core
 
 - Added `SearchPlaces` using Google Places API (New) Text Search. It returns place IDs, names, formatted addresses, and coordinates when available.
-- Migrated `GetRoute` and `GetDirections` to Google Routes API. The existing methods support driving, walking, intermediate waypoints, and requests for alternative routes. Enable Routes API and authorize the key configured in `GMapProviders.GoogleMap.ApiKey`.
+- Migrated `GetRoute` and `GetDirections` to Google Routes API. The existing methods support driving, walking, intermediate waypoints, and requests for alternative routes. See [Routing and Location Services](https://github.com/judero01col/GMap.NET/wiki/Routing-and-Location-Services).
 - Updated `Newtonsoft.Json` to 13.0.4 and `SourceGear.sqlite3` to 3.53.4.
 - Updated `System.Data.SqlClient` to 4.9.1 for .NET 6 and later. .NET Core 3.x and .NET Standard 2.1 use 4.8.6 for runtime compatibility.
 
@@ -168,12 +105,6 @@ Routes API supplies endpoint coordinates. For address-based requests, `GDirectio
 - Improved Google tile version discovery and switched OpenStreetMap to its canonical HTTPS tile endpoint.
 - Bing requests that carry credentials now use HTTPS. The bundled Bing key fallback is disabled by default. Supply your own key, or set `TryGetDefaultKey` to opt in to the fallback.
 - Replaced obsolete cryptographic provider constructors with `SHA1.Create()` and `TripleDES.Create()`, preserving provider IDs, cache hashes, and compatibility with existing encrypted data.
-
-##### Azure Maps
-
-Set `GMapProviders.AzureMap.SubscriptionKey` from your application's secret configuration, then select an Azure provider as the map control's `MapProvider`. Each Azure provider can override the shared key. For header-based authentication, leave the key empty and supply the headers through `GMapProvider.WebRequestFactory`.
-
-Call `GetAttribution` with the visible bounds and zoom for each displayed Azure layer and display the returned text. For a hybrid map, include both Azure layers from `Overlays`. See [Azure Maps attribution guidance](https://learn.microsoft.com/en-us/azure/azure-maps/how-to-show-attribution).
 
 #### GMap.NET.WinForms
 
@@ -219,7 +150,7 @@ Call `GetAttribution` with the visible bounds and zoom for each displayed Azure 
 ##### LINQPad 5 compatibility
 
 - Verified that `DumpMarkers` and the coordinate overload of `DumpRoute` share a named map panel in LINQPad 5 with the .NET Framework 4.8 build. The test used the local tile cache.
-- When referencing build DLLs directly, point SQLite's `PreLoadSQLite_BaseDirectory` setting to the directory containing the `x86` and `x64` folders with `SQLite.Interop.dll` before creating a map control.
+- See [Getting Started](https://github.com/judero01col/GMap.NET/wiki/Getting-Started#use-the-map-in-linqpad-5) for direct DLL setup.
 - In 2.1.9, the encoded-polyline overload of `DumpRoute` throws `FileLoadException` (`0x80131044`) on .NET Framework because `Polylines.dll` lacks a strong name.
 
 #### GMap.NET.Avalonia
@@ -228,7 +159,7 @@ Call `GetAttribution` with the visible bounds and zoom for each displayed Azure 
 
 #### Build notes
 
-On Windows, use Visual Studio's MSBuild to build all declared targets, including the legacy .NET Framework targets.
+See [Building and Testing](https://github.com/judero01col/GMap.NET/wiki/Building-and-Testing) for legacy .NET Framework targets.
 
 ## Version 2.1.8
 
@@ -305,8 +236,7 @@ On Windows, use Visual Studio's MSBuild to build all declared targets, including
 - .Net Core 3.1, 5.0, 6.0 support added
 
 #### GMap.NET.Windows Forms Utils 
-- ObjectExtensions LINQPad 
-Use .DumpMarkers() or .DumpRoute() to add markers or route lines to a map in a new result pane
+- Added `DumpMarkers` and `DumpRoute` extensions for LINQPad result panes.
 
 #### GMap.NET.WinPresentation
 - .Net Framework 4.6, 4.7, 4.8 support added
