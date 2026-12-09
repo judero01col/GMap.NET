@@ -9,9 +9,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <DefineConstants>ContinuesMapNo;$(DefineConstants)</DefineConstants>
     
-    <PackageReleaseNotes>
-- Updated the GMap.NET.Core dependency to 2.2.3, which fixes Google Satellite tile downloads.
-    </PackageReleaseNotes>
+    <PackageReleaseNotes>Updated the GMap.NET.Core dependency to 2.2.4.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>

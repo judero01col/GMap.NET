@@ -11,9 +11,9 @@ Install the NuGet package for your application from Visual Studio's Package Mana
 ```powershell
 Install-Package GMap.NET.Core
 Install-Package GMap.NET.WinForms
-Install-Package GMap.NET.WinForms.Utils
+Install-Package GMap.NET.Utils
 Install-Package GMap.NET.WinPresentation
-Install-Package GMap.NET.WinAvalonia
+Install-Package GMap.NET.Avalonia
 Install-Package GMap.NET.Blazor
 ```
 
@@ -30,6 +30,20 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - [Building and Testing](https://github.com/judero01col/GMap.NET/wiki/Building-and-Testing)
 
 # Release Notes
+
+## Version 2.2.4
+
+#### GMap.NET.Utils
+
+- Renamed the utilities project and NuGet package to `GMap.NET.Utils`. Update package references from `GMap.NET.WinForms.Utils`.
+
+#### GMap.NET.Avalonia
+
+- Changed the NuGet package ID from `GMap.NET.WinAvalonia` to `GMap.NET.Avalonia`.
+
+#### GMap.NET.Windows
+
+- Retired the metapackage from the release workflow. Use `GMap.NET.WinForms` for Windows Forms or `GMap.NET.WinPresentation` for WPF.
 
 ## Version 2.2.3
 

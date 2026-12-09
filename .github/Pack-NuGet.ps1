@@ -22,10 +22,10 @@ $output = (New-Item -ItemType Directory -Path $OutputDirectory -Force).FullName
 $projects = [ordered]@{
     'Core'                 = 'GMap.NET.Core'
     'WindowsForms'         = 'GMap.NET.WinForms'
-    'WindowsForms.Utils'   = 'GMap.NET.WinForms.Utils'
+    'Utils'                = 'GMap.NET.Utils'
     'WindowsPresentation' = 'GMap.NET.WinPresentation'
-    'Avalonia'             = 'GMap.NET.WinAvalonia'
-    'Windows'              = 'GMap.NET.Windows'
+    'Avalonia'             = 'GMap.NET.Avalonia'
+
     'Blazor'               = 'GMap.NET.Blazor'
 }
 

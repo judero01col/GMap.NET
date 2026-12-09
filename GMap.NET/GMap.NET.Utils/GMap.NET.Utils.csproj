@@ -1,16 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <PackageId>GMap.NET.WinForms.Utils</PackageId>
-    <Product>GMap.NET.WinForms.Utils</Product>
-    <AssemblyTitle>GMap.NET.WinForms.Utils</AssemblyTitle>
+    <PackageId>GMap.NET.Utils</PackageId>
+    <Product>GMap.NET.Utils</Product>
+    <AssemblyTitle>GMap.NET.Utils</AssemblyTitle>
     <RootNamespace>GMap.NET</RootNamespace>
     <TargetFrameworks>net46;net461;net462;net47;net471;net472;net48;net481;net6.0-windows;net7.0-windows;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>
     <UseWindowsForms>true</UseWindowsForms>
       
-    <PackageReleaseNotes>
-- Updated GMap.NET.Core and GMap.NET.WinForms dependencies to 2.2.3.
-    </PackageReleaseNotes>    
+    <PackageReleaseNotes>Renamed from GMap.NET.WinForms.Utils. Updated Core and WinForms dependencies to 2.2.4.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>    

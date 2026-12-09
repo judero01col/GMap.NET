@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net10.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PackageId>GMap.NET.Blazor</PackageId>
@@ -8,10 +8,11 @@
     <Title>GMap.NET.Blazor</Title>
     <Description>Interactive Leaflet maps for Blazor Web Apps and .NET MAUI Blazor Hybrid on .NET 10. Supports raster tile layers, markers, routes, polygons, and map events.</Description>
     <PackageTags>blazor;aspnetcore;leaflet;maps;gis;raster-tiles</PackageTags>
-    <PackageReleaseNotes>Renamed GMap.NET.WebBlazor to GMap.NET.Blazor. Added support for .NET MAUI Blazor Hybrid and an Android sample that draws raster tiles through GMap.NET.Core.</PackageReleaseNotes>
+    <PackageReleaseNotes>Updated to the 2.2.4 release.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" />
-    <None Update="README.md" Pack="true" PackagePath="/" />
+    <None Remove="README.md" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 </Project>
