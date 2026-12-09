@@ -17,7 +17,7 @@ Install-Package GMap.NET.Avalonia
 Install-Package GMap.NET.Blazor
 ```
 
-`GMap.NET.Blazor` targets .NET 10. See the [Blazor Guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide#install-from-nuget) for setup.
+`GMap.NET.Blazor` targets .NET 6 through .NET 10. Use a Blazor Server host on .NET 6 or 7. For the integration example on .NET 8 or later, see the [Blazor Guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide#install-from-nuget).
 
 # Documentation
 
@@ -30,6 +30,11 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - [Building and Testing](https://github.com/judero01col/GMap.NET/wiki/Building-and-Testing)
 
 # Release Notes
+
+## Unreleased
+
+- Added .NET 6, 7, 8, and 9 targets to `GMap.NET.Blazor` alongside .NET 10.
+- Consolidated the repository documentation into the root README and verified that all six NuGet packages embed one copy of it.
 
 ## Version 2.2.4
 

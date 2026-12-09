@@ -12,7 +12,6 @@
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)../LICENSE" Pack="true" PackagePath="/" />
     <None Include="$(MSBuildThisFileDirectory)GMap.png" Pack="true" PackagePath="/" />
-    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/"
-          Condition="'$(MSBuildProjectName)' != 'GMap.NET.Blazor'" />
+    <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 </Project>
