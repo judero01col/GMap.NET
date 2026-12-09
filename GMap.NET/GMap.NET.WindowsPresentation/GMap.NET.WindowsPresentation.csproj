@@ -9,7 +9,7 @@
     <UseWPF>true</UseWPF>
     
     <PackageReleaseNotes>
-- Includes Google Places API (New) and Google Routes API support through GMap.NET.Core 2.2.1.
+- Updated the GMap.NET.Core dependency to 2.2.2.
     </PackageReleaseNotes>
   </PropertyGroup>
 

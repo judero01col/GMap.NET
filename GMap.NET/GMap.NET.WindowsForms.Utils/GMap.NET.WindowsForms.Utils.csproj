@@ -9,7 +9,8 @@
     <UseWindowsForms>true</UseWindowsForms>
       
     <PackageReleaseNotes>
-- Updated GMap.NET.Core and GMap.NET.WinForms dependencies to 2.2.1.
+- The encoded-polyline overload of DumpRoute uses the Core decoder and no longer requires the Polylines package.
+- Updated GMap.NET.Core and GMap.NET.WinForms dependencies to 2.2.2.
     </PackageReleaseNotes>    
   </PropertyGroup>
 

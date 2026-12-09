@@ -9,6 +9,7 @@
     <Description>Interactive Leaflet maps for ASP.NET Core Blazor on .NET 10, with raster tile layers, markers, routes, polygons, and map events.</Description>
     <PackageTags>blazor;aspnetcore;leaflet;maps;gis;raster-tiles</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Initial NuGet release for .NET 10. Includes an interactive Leaflet map, raster layers, markers, routes, polygons, and map events.</PackageReleaseNotes>
     <PackageLicenseUrl />
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageIconUrl />

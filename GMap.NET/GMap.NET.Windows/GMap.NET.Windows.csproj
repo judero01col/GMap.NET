@@ -8,7 +8,7 @@
     <TargetFrameworks>net46;net461;net462;net47;net471;net472;net48;net481;netcoreapp3.0;netcoreapp3.1;net6.0-windows;net7.0-windows;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>
 
     <PackageReleaseNotes>
-- Updated the Windows metapackage to depend on GMap.NET.WinForms and GMap.NET.WinPresentation 2.2.1.
+- Updated the Windows metapackage to depend on GMap.NET.WinForms and GMap.NET.WinPresentation 2.2.2.
     </PackageReleaseNotes>
 
   </PropertyGroup>  
