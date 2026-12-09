@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
@@ -19,7 +19,7 @@ namespace Demo.AvaloniaUi
             this.AttachDevTools();
 #endif
 
-            GoogleMapProvider.Instance.ApiKey = "AIzaSyAmO6pIPTz0Lt8lmYZEIAaixitKjq-4WlB";
+            DesktopSettings.ConfigureProviders();
 
             MainMap = this.Get<GMapControl>("GMap");
             MainMap.MapProvider = GMapProviders.GoogleMap;

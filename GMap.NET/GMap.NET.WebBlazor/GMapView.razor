@@ -40,7 +40,7 @@
 
         try
         {
-            var moduleUrl = new Uri(new Uri(Navigation.BaseUri), "_content/GMap.NET.Blazor/map.js");
+            var moduleUrl = new Uri(new Uri(Navigation.BaseUri), "_content/GMap.NET.WebBlazor/map.js");
             _moduleTask ??= JS.InvokeAsync<IJSObjectReference>("import", moduleUrl.AbsoluteUri).AsTask();
             var module = await _moduleTask;
             if (_disposed)

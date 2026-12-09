@@ -1,4 +1,4 @@
-namespace GMap.NET.Blazor;
+namespace GMap.NET.WebBlazor;
 
 public readonly record struct MapPosition(double Latitude, double Longitude);
 

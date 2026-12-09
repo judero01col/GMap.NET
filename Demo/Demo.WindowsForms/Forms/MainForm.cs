@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -74,10 +74,9 @@ namespace Demo.WindowsForms
                 //----------------------------------------
                 // Config Map at Startup
                 //----------------------------------------
+                DesktopSettings.ConfigureProviders();
                 MainMap.MapProvider = GMapProviders.GoogleMap;
 
-                OpenStreetMapGraphHopperProvider.Instance.ApiKey = Stuff.OpenStreetMapsGraphHopperApiKey;
-                GoogleMapProvider.Instance.ApiKey = Stuff.GoogleMapsApiKey;
 
                 // Custom Map Provider
                 //MainMap.MapProvider = GMapProviders.CustomMap;

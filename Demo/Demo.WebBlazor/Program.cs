@@ -1,5 +1,5 @@
-using Demo.Blazor;
-using Demo.Blazor.Components;
+using Demo.WebBlazor;
+using Demo.WebBlazor.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();

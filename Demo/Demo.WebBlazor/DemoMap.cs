@@ -1,14 +1,14 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using GMap.NET;
-using GMap.NET.Blazor;
+using GMap.NET.WebBlazor;
 using GMap.NET.MapProviders;
 using GMap.NET.Projections;
 
-namespace Demo.Blazor;
+namespace Demo.WebBlazor;
 
 public sealed class DemoMap
 {
@@ -53,7 +53,7 @@ public sealed class DemoMap
             var path = settings["MbTilesPath"];
             if (string.IsNullOrWhiteSpace(path))
             {
-                return Unavailable("Set MapTiles__MbTilesPath");
+                return Unavailable("Set MapTiles:MbTilesPath in appsettings.json");
             }
 
             var file = new FileInfo(Path.GetFullPath(path, environment.ContentRootPath));
@@ -105,7 +105,7 @@ public sealed class DemoMap
                     var appId = settings["HereAppId"];
                     var appCode = settings["HereAppCode"];
                     if (string.IsNullOrWhiteSpace(appId) || string.IsNullOrWhiteSpace(appCode))
-                        return Unavailable("Requires legacy HERE App ID and App Code");
+                        return Unavailable("Set MapTiles:HereAppId and MapTiles:HereAppCode in appsettings.json");
                     here.AppId = appId;
                     here.AppCode = appCode;
                     break;
@@ -117,7 +117,7 @@ public sealed class DemoMap
                     return Unavailable("Uses legacy embedded tile credentials");
                 case CustomMapProvider custom:
                     var url = settings["CustomTileUrl"];
-                    if (string.IsNullOrWhiteSpace(url)) return Unavailable("Set MapTiles__CustomTileUrl");
+                    if (string.IsNullOrWhiteSpace(url)) return Unavailable("Set MapTiles:CustomTileUrl in appsettings.json");
                     if (!IsTileTemplate(url)) return Unavailable("Requires an HTTPS XYZ tile template");
                     custom.CustomServerUrl = url;
                     break;
@@ -155,7 +155,7 @@ public sealed class DemoMap
             var value = settings[name];
             if (string.IsNullOrWhiteSpace(value))
             {
-                return "Set MapTiles__" + name;
+                return $"Set MapTiles:{name} in appsettings.json";
             }
 
             configure(value);

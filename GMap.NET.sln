@@ -1,4 +1,4 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.2.32516.85
@@ -35,9 +35,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UnitTest.GMap.NET.Core", "U
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GMap.NET.WindowsForms.Utils", "GMap.NET\GMap.NET.WindowsForms.Utils\GMap.NET.WindowsForms.Utils.csproj", "{839D3F3C-D762-44D8-A3C7-50B3105C61C2}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GMap.NET.Blazor", "GMap.NET\GMap.NET.Blazor\GMap.NET.Blazor.csproj", "{D491C57E-0396-4B51-BB48-1F2F8E7DEDA6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GMap.NET.WebBlazor", "GMap.NET\GMap.NET.WebBlazor\GMap.NET.WebBlazor.csproj", "{D491C57E-0396-4B51-BB48-1F2F8E7DEDA6}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Demo.Blazor", "Demo\Demo.Blazor\Demo.Blazor.csproj", "{71CDE64A-6E3F-4711-B4E2-EF21635662CB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Demo.WebBlazor", "Demo\Demo.WebBlazor\Demo.WebBlazor.csproj", "{71CDE64A-6E3F-4711-B4E2-EF21635662CB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

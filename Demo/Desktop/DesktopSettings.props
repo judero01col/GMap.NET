@@ -1,0 +1,10 @@
+<Project>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)DesktopSettings.cs" Link="DesktopSettings.cs" />
+    <None Include="$(MSBuildThisFileDirectory)appsettings.json" Link="appsettings.json"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)appsettings.Local.json" Link="appsettings.Local.json"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never"
+          Condition="Exists('$(MSBuildThisFileDirectory)appsettings.Local.json')" />
+  </ItemGroup>
+</Project>

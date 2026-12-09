@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data.SQLite;
 using System.Diagnostics;
@@ -56,9 +56,6 @@ namespace Demo.WindowsForms
 
     public class Stuff
     {
-        //public const string GoogleMapsApiKey = "AIzaSyCoz0fVRmn6L-zZuLXnIXtRcGLKf2PHI5Q"; // this key is not working
-        public const string GoogleMapsApiKey = "AIzaSyDn8qjiDcnGHOriIrmCnbHs8RK4h_WoGpg"; // from Demo.Geocoding project
-        public const string OpenStreetMapsGraphHopperApiKey = "c2aa79b0-4ee1-4ca3-86e6-f6a013de26d2"; // from Demo.Geocoding project
 
         public static bool PingNetwork(string hostNameOrAddress)
         {

@@ -4,10 +4,10 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
 using GMap.NET;
-using GMap.NET.Blazor;
+using GMap.NET.WebBlazor;
 using GMap.NET.MapProviders;
 
-namespace Demo.Blazor.Components;
+namespace Demo.WebBlazor.Components;
 
 public partial class Home
 {

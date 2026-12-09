@@ -39,4 +39,5 @@
     <Resource Include="CustomMarkers\red-dot.png" />
   </ItemGroup>
 
+  <Import Project="..\Desktop\DesktopSettings.props" />
 </Project>

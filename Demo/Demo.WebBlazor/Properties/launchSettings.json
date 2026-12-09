@@ -1,6 +1,6 @@
 {
   "profiles": {
-    "Demo.Blazor": {
+    "Demo.WebBlazor": {
       "commandName": "Project",
       "applicationUrl": "http://localhost:5184",
       "environmentVariables": {

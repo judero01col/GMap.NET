@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -58,7 +58,7 @@ namespace Demo.WindowsPresentation
                     MessageBoxImage.Warning);
             }
 
-            GoogleMapProvider.Instance.ApiKey = Stuff.GoogleMapsApiKey;
+            DesktopSettings.ConfigureProviders();
 
             // config map
             MainMap.MapProvider = GMapProviders.OpenStreetMap;

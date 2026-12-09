@@ -1,7 +1,7 @@
 using System.Globalization;
-using GMap.NET.Blazor;
+using GMap.NET.WebBlazor;
 
-namespace Demo.Blazor;
+namespace Demo.WebBlazor;
 
 internal sealed class VilniusTransport(HttpClient client)
 {
