@@ -9,7 +9,8 @@
     <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackMetapackagePlaceholder</TargetsForTfmSpecificContentInPackage>
 
     <PackageReleaseNotes>
-- Updated the Windows metapackage to depend on GMap.NET.WinForms and GMap.NET.WinPresentation 2.2.2.
+- Updated the Windows metapackage to depend on GMap.NET.WinForms and GMap.NET.WinPresentation 2.2.3.
+- Added framework placeholders for the metapackage dependency groups.
     </PackageReleaseNotes>
 
   </PropertyGroup>  

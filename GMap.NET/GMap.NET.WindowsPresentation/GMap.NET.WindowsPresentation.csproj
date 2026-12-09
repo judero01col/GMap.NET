@@ -9,7 +9,7 @@
     <UseWPF>true</UseWPF>
     
     <PackageReleaseNotes>
-- Updated the GMap.NET.Core dependency to 2.2.2.
+- Updated the GMap.NET.Core dependency to 2.2.3, which fixes Google Satellite tile downloads.
     </PackageReleaseNotes>
   </PropertyGroup>
 

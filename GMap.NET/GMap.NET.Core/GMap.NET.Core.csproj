@@ -8,8 +8,7 @@
     <DefineConstants>MONO_disabled;SQLite;MySQL_disabled;PostgreSQL_disabled;$(DefineConstants)</DefineConstants>
     <TargetFrameworks>net46;net461;net462;net47;net471;net472;net48;net481;netstandard2.1;netcoreapp3.0;netcoreapp3.1;net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
     <PackageReleaseNotes>
-- Added raster providers for MapTiler Cloud Streets, Mapbox Streets and Satellite, Stadia Stamen styles, and TomTom Orbis Streets and Satellite.
-- Omitted URL query strings from tile diagnostics to protect API credentials.
+- Fixed Google Satellite tile downloads by moving the satellite layer to the raster tile endpoint.
     </PackageReleaseNotes>    
   </PropertyGroup>
 

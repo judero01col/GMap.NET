@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <Company>MainSoft Technology</Company>
-    <PackageVersion>2.2.2</PackageVersion>
+    <PackageVersion>2.2.3</PackageVersion>
     <AvaloniaPackageVersion>0.10.22</AvaloniaPackageVersion>
     <ApplicationVersion>$(PackageVersion).0</ApplicationVersion>
     <Version>$(PackageVersion).0</Version>

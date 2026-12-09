@@ -1,8 +1,8 @@
-# GMap.NET - Maps For Windows
+# GMap.NET - Maps For .Net
 
 ![GMap.Net](https://raw.githubusercontent.com/judero01col/GMap.NET/master/GMap.ico "this is the result")
 
-GMap.NET is an open-source .NET mapping library for Windows Forms, WPF, Avalonia, and Blazor. It includes raster map providers, tile caching, routing, directions, and geocoding with services such as Google Maps, Bing Maps, OpenStreetMap, and ArcGIS.
+Open-source .NET mapping for Windows Forms, WPF, Avalonia, and Blazor (Web and MAUI Hybrid). Map tiles, caching, routing, directions, and geocoding. Providers include Google Maps, OpenStreetMap, Bing Maps, ArcGIS, Azure Maps, Mapbox, MapTiler, Stadia Maps, and TomTom.
 
 # Installing
 
@@ -31,7 +31,7 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 # Release Notes
 
-## Unreleased
+## Version 2.2.3
 
 #### NuGet packages
 
