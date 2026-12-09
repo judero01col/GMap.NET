@@ -17,6 +17,10 @@
     [Parameter] public IReadOnlyList<MapMarker> Markers { get; set; } = Array.Empty<MapMarker>();
     [Parameter] public IReadOnlyList<MapPosition> Route { get; set; } = Array.Empty<MapPosition>();
     [Parameter] public EventCallback<MapPosition> MapClicked { get; set; }
+    [Parameter] public EventCallback<MapPosition> CurrentMarkerDragged { get; set; }
+    [Parameter] public EventCallback<MapViewport> ViewChanged { get; set; }
+    [Parameter] public EventCallback<int> LiveVehicleCountChanged { get; set; }
+    [Parameter] public MapInteraction Interaction { get; set; } = new();
     [Parameter] public string? CssClass { get; set; }
     [Parameter] public string ContainerStyle { get; set; } = "height: 400px";
     [Parameter] public string Label { get; set; } = "Interactive map";
@@ -45,7 +49,7 @@
             }
 
             _self ??= DotNetObjectReference.Create(this);
-            await module.InvokeVoidAsync("render", _element, _self, Center, Zoom, TileLayer, Markers, Route);
+            await module.InvokeVoidAsync("render", _element, _self, Center, Zoom, TileLayer, Markers, Route, Interaction);
         }
         catch (JSDisconnectedException)
         {
@@ -62,6 +66,22 @@
     {
         return MapClicked.InvokeAsync(new MapPosition(latitude, longitude));
     }
+
+    [JSInvokable]
+    public Task NotifyMarkerDrag(double latitude, double longitude) =>
+        CurrentMarkerDragged.InvokeAsync(new(latitude, longitude));
+
+    [JSInvokable]
+    public Task NotifyViewChange(double latitude, double longitude, int zoom) =>
+        ViewChanged.InvokeAsync(new(new(latitude, longitude), zoom));
+
+    [JSInvokable]
+    public Task NotifyLiveVehicleCount(int count) => LiveVehicleCountChanged.InvokeAsync(count);
+
+    public ValueTask<T> RunMapCommandAsync<T>(string command, object? argument = null) =>
+        !_disposed && !_initializationError && _moduleTask is { IsCompletedSuccessfully: true }
+            ? _moduleTask.Result.InvokeAsync<T>("command", _element, command, argument)
+            : ValueTask.FromResult(default(T)!);
 
     public async Task FitRouteAsync()
     {

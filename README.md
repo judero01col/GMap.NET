@@ -98,6 +98,10 @@ Routes API supplies endpoint coordinates. For address-based requests, `GDirectio
 - The legacy HERE providers require `MapTiles__HereAppId` and `MapTiles__HereAppCode`. CloudMade requires `MapTiles__CloudMadeApiKey`. The demo keeps the legacy Yahoo providers disabled because Core uses embedded credentials for their tile requests.
 - Verified tile downloads around Barranquilla without configuring API credentials for classic Google Maps (streets, terrain, satellite, and both hybrid layers), Bing Maps and Satellite, ArcGIS World Street and World Topo, OpenStreetMap, OpenStreetMap GraphHopper, OpenCycleMap, and WikiMapia. Some catalog entries use legacy tile services or cover only specific regions.
 - To supply the required display credits for a source, set `MapTiles:Providers:<provider-guid>:Attribution` and `MapTiles:Providers:<provider-guid>:AttributionUrl` on the server.
+- The demo includes coordinate navigation, place search and reverse geocoding, a draggable position pin, marker placement and editing, removal of individual overlays, routes with custom endpoints, tile reload and grid controls, and area selection. Routing and geocoding use the selected provider when it implements the corresponding service, with OpenStreetMap as the fallback for providers that do not implement it. The web map has a fixed north-up orientation.
+- Export and import markers, routes, and polygons as JSON, or save the current view as SVG. The SVG includes visible raster tiles that the browser can read. The animation panel includes a marker stress test, simulated transport, and live [Vilnius vehicle positions](https://judumas.vycius.lt/duomenys/dinaminiai-duomenys).
+- Local MBTiles layers support server-only, server-and-cache, and cache-only tile access. Select two corners to prefetch up to 64 tiles at the current zoom. The demo can clear, export, and import the browser tile cache. Cache-only tile access still uses a running Blazor server for the interactive controls.
+- Verified in Edge that the demo can edit overlays, calculate routes, find places, export an SVG, reimport map data and cached MBTiles, and display live Vilnius vehicles.
 
 #### GMap.NET.Core
 

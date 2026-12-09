@@ -9,15 +9,15 @@
     </header>
 
     <section class="overview">
-        <span class="location">COLOMBIA <span aria-hidden="true">/</span> ATLÁNTICO</span>
-        <h1>Barranquilla</h1>
+        <span class="location">MAP DEMO</span>
+        <h1>Explore the map</h1>
     </section>
 
     <div class="map-workspace">
         <aside class="sidebar" aria-label="Map controls">
             <section>
                 <label class="provider-label" for="map-provider">Map provider</label>
-                <select id="map-provider" @bind="_providerId">
+                <select id="map-provider" @bind="_providerId" @bind:after="ChangeProvider">
                     @foreach (var layer in Map.Layers)
                     {
                         <option value="@layer.Id" disabled="@(layer.Tiles is null)">
@@ -25,89 +25,127 @@
                         </option>
                     }
                 </select>
-                <h2>Layers</h2>
-                <label class="switch-row"><span><i class="dot" aria-hidden="true"></i> Landmarks</span><input type="checkbox" @bind="_showMarkers" /></label>
-                <label class="switch-row"><span><i class="line" aria-hidden="true"></i> Route</span><input type="checkbox" @bind="_showRoute" /></label>
+                <label class="switch-row">Markers <input type="checkbox" @bind="_showMarkers" /></label>
+                <label class="switch-row">Current position marker <input type="checkbox" @bind="_showCurrent" /></label>
+                <label class="switch-row">Routes <input type="checkbox" @bind="_showRoutes" /></label>
+                <label class="switch-row">Polygons <input type="checkbox" @bind="_showPolygons" /></label>
+                <label class="switch-row">Drag map <input type="checkbox" @bind="_canDrag" /></label>
+                <label class="switch-row">Tile grid <input type="checkbox" @bind="_showGrid" /></label>
             </section>
-            <section class="journey">
-                <h2>Route preview</h2>
-                <ol>
-                    <li><strong>Estadio Romelio Martínez</strong><small>Origin</small></li>
-                    <li><strong>Museo del Carnaval</strong><small>Destination</small></li>
-                </ol>
-                <button type="button" disabled="@(!_showRoute)" @onclick="FitRoute">Fit route to map</button>
-                <button class="secondary" type="button" disabled="@_loadingRoute" @onclick="LoadOsrmRoute">
-                    @(_loadingRoute ? "Calculating…" : "Calculate OSRM route")
-                </button>
-                <p class="status" role="status">@_routeStatus</p>
-            </section>
+            <details open>
+                <summary>Coordinates and search</summary>
+                <div class="form-fields">
+                    <div class="coordinate-fields">
+                        <label>Latitude <input inputmode="decimal" @bind="_latitude" /></label>
+                        <label>Longitude <input inputmode="decimal" @bind="_longitude" /></label>
+                    </div>
+                    <button @onclick="GoToCoordinates">Go to coordinates</button>
+                    <form @onsubmit="Search" @onsubmit:preventDefault>
+                        <label>Place <input type="search" maxlength="256" @bind="_query" /></label>
+                        <button disabled="@_busy">Search place</button>
+                    </form>
+                    <div class="button-pair">
+                        <button class="outline" @onclick="() => ChangeZoom(-1)">Zoom out</button>
+                        <button class="outline" @onclick="() => ChangeZoom(1)">Zoom in</button>
+                    </div>
+                    <button class="outline" @onclick='() => Command("reload")'>Reload tiles</button>
+                </div>
+            </details>
+            <details open>
+                <summary>Markers and polygons</summary>
+                <div class="form-fields">
+                    <label class="switch-row">Look up marker address <input type="checkbox" @bind="_placeInfo" /></label>
+                    <button disabled="@_busy" @onclick="AddMarker">Add marker</button>
+                    <button class="outline" disabled="@(_markers.Count == 0)" @onclick='() => Command("fitMarkers")'>Fit markers</button>
+                    <button class="outline" disabled="@(_markers.Count < 3)" @onclick="CreatePolygon">Create polygon from markers</button>
+                    <label>Overlay
+                        <select @bind="_overlay">
+                            <option value="">Choose an overlay</option>
+                            @for (var index = 0; index < _markers.Count; index++)
+                            {
+                                <option value="@($"marker:{index}")">Marker · @_markers[index].Label</option>
+                            }
+                            @for (var index = 0; index < _routes.Count; index++)
+                            {
+                                <option value="@($"route:{index}")">Route · @_routes[index].Label</option>
+                            }
+                            @for (var index = 0; index < _polygons.Count; index++)
+                            {
+                                <option value="@($"polygon:{index}")">Polygon · @_polygons[index].Label</option>
+                            }
+                        </select>
+                    </label>
+                    <button class="outline" disabled="@(!_overlay.StartsWith("marker:", StringComparison.Ordinal))" @onclick="MoveMarker">Move marker to current position</button>
+                    <button class="outline" disabled="@(_overlay.Length == 0)" @onclick="RemoveOverlay">Remove selected overlay</button>
+                    <button class="outline" @onclick="ClearOverlays">Clear overlays</button>
+                </div>
+            </details>
+            <details open>
+                <summary>Routes</summary>
+                <div class="form-fields">
+                    <small>Start @FormatPosition(_start)<br />End @FormatPosition(_end)</small>
+                    <div class="button-pair">
+                        <button class="outline" @onclick="() => _start = _position">Set start</button>
+                        <button class="outline" @onclick="() => _end = _position">Set end</button>
+                    </div>
+                    <button disabled="@_busy" @onclick="AddRoute">Calculate route</button>
+                    <button class="outline" disabled="@(_routes.Count == 0)" @onclick="FitLastRoute">Fit route to map</button>
+                </div>
+            </details>
+            <details>
+                <summary>Tile cache and area</summary>
+                <div class="form-fields">
+                    <button class="outline" @onclick="BeginArea">Select area</button>
+                    <button class="outline" disabled="@(_area is null && !_selectingArea)" @onclick="ClearArea">Clear area</button>
+                    <label>MBTiles tile access
+                        <select @bind="_cacheMode" disabled="@(!OfflineAvailable)">
+                            <option value="server">Server only</option>
+                            <option value="cache">Server and browser cache</option>
+                            <option value="offline">Browser cache only</option>
+                        </select>
+                    </label>
+                    <label class="switch-row">Cache routing results <input type="checkbox" @bind="_cacheRoutes" /></label>
+                    <label class="switch-row">Cache geocoding results <input type="checkbox" @bind="_cachePlaces" /></label>
+                    <button disabled="@(!OfflineAvailable || _area is null || _busy)" @onclick='() => Command("prefetch", _area)'>Prefetch selected area</button>
+                    <button class="outline" disabled="@_busy" @onclick='() => Command("clearCache")'>Clear browser tile cache</button>
+                    <button class="outline" disabled="@(!OfflineAvailable || _busy)" @onclick='() => Command("exportCache")'>Export tile cache</button>
+                    <label>Import tile cache file <input id="tile-import" type="file" accept=".json,application/json" disabled="@(!OfflineAvailable)" /></label>
+                    <button class="outline" disabled="@(!OfflineAvailable || _busy)" @onclick='() => Command("importCache", "tile-import")'>Import tile cache</button>
+                </div>
+            </details>
+            <details>
+                <summary>Export and animation</summary>
+                <div class="form-fields">
+                    <button class="outline" disabled="@_busy" @onclick='() => Command("save")'>Save map image</button>
+                    <button class="outline" @onclick="ExportOverlays">Export map data</button>
+                    <label>Import map data <InputFile OnChange="ImportOverlays" accept=".json,application/json" /></label>
+                    <label>Real-time demo
+                        <select @bind="_animation" @bind:after="ChangeAnimation">
+                            <option value="">None</option>
+                            <option value="performance">Performance test</option>
+                            <option value="transport">Simulated transport</option>
+                            <option value="vilnius">Live Vilnius transport</option>
+                        </select>
+                    </label>
+                    @if (_animation == "vilnius")
+                    {
+                        <small>Vehicle positions from <a href="https://www.stops.lt/vilnius/">Stops.lt</a>.</small>
+                    }
+                </div>
+            </details>
         </aside>
 
-        <section class="map-card" aria-label="Barranquilla map">
-            <GMapView @ref="_map" Center="SelectedLayer.Center" Zoom="SelectedLayer.Zoom" TileLayer="SelectedLayer.Tiles" CssClass="map-canvas" ContainerStyle=""
-                      Label="Interactive map of Barranquilla"
-                      Markers="@(_showMarkers ? Landmarks : Array.Empty<MapMarker>())"
-                      Route="@(_showRoute ? _route : Array.Empty<MapPosition>())" MapClicked="SelectPosition" />
-            <div class="map-footer"><span>@SelectedLayer.Name</span><span>@_coordinateLabel</span></div>
+        <section class="map-card" aria-label="Interactive map">
+            <GMapView @ref="_map" Center="MapCenter" Zoom="MapZoom" TileLayer="SelectedLayer.Tiles!"
+                      CssClass="map-canvas" ContainerStyle="" Markers="VisibleMarkers"
+                      Interaction="Interaction" MapClicked="SelectPosition" CurrentMarkerDragged="UpdatePosition"
+                      ViewChanged="UpdateView" LiveVehicleCountChanged="UpdateVehicleCount" />
+            <div class="map-footer"><span>@SelectedLayer.Name</span><span>Zoom @_viewport.Zoom · @FormatPosition(_position)</span></div>
+            <p class="map-status" role="status">@_status</p>
+            @if (_animation == "vilnius")
+            {
+                <p class="map-status" role="status">@_transportStatus</p>
+            }
         </section>
     </div>
 </main>
-
-@code {
-    private static readonly MapPosition Origin = new(10.99389, -74.80694);
-    private static readonly MapPosition Destination = new(10.99284, -74.78767);
-    private static readonly MapMarker[] Landmarks =
-    [
-        new(Origin, "Estadio Romelio Martínez"),
-        new(Destination, "Museo del Carnaval")
-    ];
-
-    private IReadOnlyList<MapPosition> _route =
-    [
-        Origin, new(10.9940, -74.8036), new(10.9963, -74.7998),
-        new(10.9953, -74.7966), new(10.9975, -74.7931), Destination
-    ];
-    private GMapView? _map;
-    private Guid _providerId;
-    private DemoMapLayer SelectedLayer =>
-        Map.Layers.FirstOrDefault(layer => layer.Id == _providerId && layer.Tiles is not null) ?? Map.DefaultLayer;
-    private bool _showMarkers = true;
-    private bool _showRoute = true;
-    private bool _loadingRoute;
-    private string _routeStatus = "Sample path for display.";
-    private string _coordinateLabel = "Click the map to read coordinates";
-
-    protected override void OnInitialized() => _providerId = Map.DefaultLayer.Id;
-
-    private Task FitRoute() => _map?.FitRouteAsync() ?? Task.CompletedTask;
-
-    private void SelectPosition(MapPosition point)
-    {
-        _coordinateLabel = FormattableString.Invariant($"{point.Latitude:F5}, {point.Longitude:F5}");
-    }
-
-    private async Task LoadOsrmRoute()
-    {
-        _loadingRoute = true;
-        try
-        {
-            var result = await Task.Run(() => GMapProviders.OpenStreetMap.GetRoute(
-                new PointLatLng(Origin.Latitude, Origin.Longitude),
-                new PointLatLng(Destination.Latitude, Destination.Longitude), false, false, 14));
-            if (result?.Status == RouteStatusCode.OK && result.Points.Count > 1)
-            {
-                _route = result.Points.Select(point => new MapPosition(point.Lat, point.Lng)).ToArray();
-                _showRoute = true;
-                _routeStatus = "Driving route from OSRM.";
-            }
-            else
-            {
-                _routeStatus = "OSRM could not calculate a route.";
-            }
-        }
-        finally
-        {
-            _loadingRoute = false;
-        }
-    }
-}

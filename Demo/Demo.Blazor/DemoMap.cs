@@ -1,5 +1,7 @@
 ﻿using System.Collections.Concurrent;
 using System.Net;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.RegularExpressions;
 using GMap.NET;
 using GMap.NET.Blazor;
@@ -54,7 +56,8 @@ public sealed class DemoMap
                 return Unavailable("Set MapTiles__MbTilesPath");
             }
 
-            if (!local.Open(Path.GetFullPath(path, environment.ContentRootPath))
+            var file = new FileInfo(Path.GetFullPath(path, environment.ContentRootPath));
+            if (!local.Open(file.FullName)
                 || local.Format.Trim().ToLowerInvariant() is not ("png" or "jpg" or "jpeg" or "webp")
                 || local.MinZoom < 0 || local.MaxZoom < local.MinZoom || local.MaxZoom > 30)
             {
@@ -65,8 +68,10 @@ public sealed class DemoMap
             var center = local.CenterLocation.IsEmpty ? Barranquilla :
                 new MapPosition(local.CenterLocation.Lat, local.CenterLocation.Lng);
             var attribution = settings["Attribution"] ?? PlainText(local.Attribution);
-            var tiles = new MapTileLayer(TileUrl(provider.Id, 0), attribution, local.MaxZoom,
-                settings["AttributionUrl"]) { MinZoom = local.MinZoom };
+            var revision = Convert.ToHexString(SHA256.HashData(
+                Encoding.UTF8.GetBytes($"{file.FullName}|{file.Length}|{file.LastWriteTimeUtc.Ticks}")));
+            var tiles = new MapTileLayer(TileUrl(provider.Id, 0) + "?revision=" + revision, attribution, local.MaxZoom,
+                settings["AttributionUrl"]) { MinZoom = local.MinZoom, AllowOffline = true };
             return new(provider.Id, local.DataName + " (MBTiles)", tiles, center, local.CenterZoom);
         }
 

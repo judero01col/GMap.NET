@@ -19,7 +19,7 @@ a { color: inherit; }
 .location span { margin: 0 6px; }
 h1 { font-family: Georgia, serif; font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.03; letter-spacing: -.045em; font-weight: 500; margin: 5px 0 0; }
 h2 { font-size: .9rem; margin: 0 0 16px; }
-.map-workspace { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 16px; }
+.map-workspace { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 16px; align-items: start; }
 .map-card, .sidebar { background: #fff; border: 1px solid #d3ddd6; border-radius: 12px; overflow: hidden; }
 .sidebar section { padding: 23px 20px; }
 .sidebar section + section { border-top: 1px solid #e1e8e3; }
@@ -39,9 +39,21 @@ button:disabled { opacity: .5; cursor: default; }
 .status { color: #526760; font-size: .78rem; margin: 12px 0 0; }
 .map-canvas { height: clamp(430px, 64vh, 720px); background: #dce7df; }
 .map-footer { padding: 11px 15px; display: flex; justify-content: space-between; gap: 12px; font-size: .76rem; color: #526760; font-variant-numeric: tabular-nums; }
+.map-card { position: sticky; top: 12px; }
+.sidebar details { border-top: 1px solid #e1e8e3; padding: 14px 20px; }
+.sidebar summary { cursor: pointer; font-weight: 700; font-size: .9rem; }
+.form-fields, .form-fields form { display: grid; gap: 8px; }
+.form-fields { margin-top: 12px; }
+.form-fields label { min-width: 0; font-size: .84rem; }
+.form-fields input:not([type="checkbox"]), .form-fields select { display: block; width: 100%; margin-top: 4px; }
+.form-fields input:not([type="checkbox"], [type="file"]), .form-fields select { padding: 6px; border: 1px solid #cfdad3; border-radius: 6px; color: inherit; background: #fff; }
+.coordinate-fields, .button-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+button.outline { color: #183e38; background: #fff; border-color: #cfdad3; }
+.map-status { margin: 0; padding: 9px 15px 12px; border-top: 1px solid #e1e8e3; color: #526760; font-size: .8rem; }
+.gmap-tile-label { position: absolute; inset: 2px auto auto 2px; background: #fff; color: #20322f; padding: 2px 4px; }
 @media (max-width: 740px) {
     .workspace { padding: 0 15px 24px; }
     .map-workspace { grid-template-columns: 1fr; }
-    .map-card { grid-row: 1; }
+    .map-card { grid-row: 1; position: static; }
     .map-canvas { height: clamp(330px, 58vh, 530px); }
 }
