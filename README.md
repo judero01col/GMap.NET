@@ -10,11 +10,11 @@ Install the NuGet package for your application from Visual Studio's Package Mana
 
 ```powershell
 Install-Package GMap.NET.Core
-Install-Package GMap.NET.WinForms
-Install-Package GMap.NET.Utils
-Install-Package GMap.NET.WinPresentation
 Install-Package GMap.NET.Avalonia
 Install-Package GMap.NET.Blazor
+Install-Package GMap.NET.WinForms
+Install-Package GMap.NET.WinPresentation
+Install-Package GMap.NET.Utils
 ```
 
 `GMap.NET.Blazor` targets .NET 10. See the [Blazor Guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide#install-from-nuget) for setup.
