@@ -12,6 +12,10 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         using var settings = FileSystem.OpenAppPackageFileAsync("appsettings.json").GetAwaiter().GetResult();
         builder.Configuration.AddJsonStream(settings);
+#if DEBUG
+        using var developmentSettings = FileSystem.OpenAppPackageFileAsync("appsettings.Development.json").GetAwaiter().GetResult();
+        builder.Configuration.AddJsonStream(developmentSettings);
+#endif
         var mapTiles = builder.Configuration.GetSection("MapTiles");
         foreach (var provider in new GMapProvider[]
         {

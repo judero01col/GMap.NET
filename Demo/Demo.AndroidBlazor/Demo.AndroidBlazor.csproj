@@ -31,6 +31,8 @@
   </ItemGroup>
   <ItemGroup>
     <MauiAsset Include="../Demo.WebBlazor/appsettings.json" LogicalName="appsettings.json" />
+    <MauiAsset Include="../Demo.WebBlazor/appsettings.Development.json" LogicalName="appsettings.Development.json"
+               Condition="'$(Configuration)' == 'Debug'" />
     <ProjectReference Include="../../GMap.NET/GMap.NET.Blazor/GMap.NET.Blazor.csproj" />
     <ProjectReference Include="../../GMap.NET/GMap.NET.Core/GMap.NET.Core.csproj" />
   </ItemGroup>
