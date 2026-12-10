@@ -36,6 +36,9 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 - Removed the `OpenStreet4UMap` and `OpenStreetMapQuest` providers and their public Core types because their tile services were discontinued.
 - Removed the retired MapQuest tab from the docking demo.
+- Removed `OpenStreetMapQuestSatellite` and `OpenStreetMapQuestHybrid` after MapQuest discontinued direct tile access. Removed `YahooMap` and its docking demo tab because the provider's legacy HERE tile endpoint returns HTTP 410. The original global Yahoo! Maps site closed at the end of June 2015.
+- Moved the Google China and Korea tile providers to `google.com` over HTTPS. China requests retain `gl=cn`, and Korea requests use `gl=kr` with the streets, satellite, and hybrid layers on `/maps/vt`.
+- Verified tile downloads for all seven Google China and Korea providers on .NET 10 using Beijing and Seoul at zoom 12. In a separate comparison that varied only `gl`, the Seoul samples were byte-for-byte identical with `gl=kr`, `gl=cn`, or no `gl`. The Beijing satellite sample returned different bytes with `gl=cn`.
 - Added a dedicated README to each NuGet package with installation and usage instructions for that package.
 
 ## Version 2.2.5

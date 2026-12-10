@@ -11,7 +11,6 @@ namespace GMap.NET.MapProviders
 
         GoogleChinaMapProvider()
         {
-            RefererUrl = string.Format("http://ditu.{0}/", ServerChina);
         }
 
         static GoogleChinaMapProvider()
@@ -59,12 +58,12 @@ namespace GMap.NET.MapProviders
                 pos.Y,
                 zoom,
                 sec2,
-                ServerChina);
+                Server);
         }
 
         static readonly string ChinaLanguage = "zh-CN";
         static readonly string UrlFormatServer = "mt";
         static readonly string UrlFormatRequest = "vt";
-        static readonly string UrlFormat = "http://{0}{1}.{10}/{2}/lyrs={3}&hl={4}&gl=cn&x={5}{6}&y={7}&z={8}&s={9}";
+        static readonly string UrlFormat = "https://{0}{1}.{10}/{2}/lyrs={3}&hl={4}&gl=cn&x={5}{6}&y={7}&z={8}&s={9}";
     }
 }

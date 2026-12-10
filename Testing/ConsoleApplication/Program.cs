@@ -191,7 +191,6 @@ namespace ConsoleApplication
 
             //GMapProvider.WebProxy = WebRequest.DefaultWebProxy;
 
-            //Debug.WriteLine("DbId: " + GMapProviders.YahooMap.DbId);
 
             if (false)
             {

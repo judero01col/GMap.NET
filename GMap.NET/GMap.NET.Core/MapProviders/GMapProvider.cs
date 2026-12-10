@@ -57,8 +57,6 @@ namespace GMap.NET.MapProviders
 
         public static readonly OpenStreetMapProvider OpenStreetMap = OpenStreetMapProvider.Instance;
         public static readonly OpenStreetMapGraphHopperProvider OpenStreetMapGraphHopper = OpenStreetMapGraphHopperProvider.Instance;
-        public static readonly OpenStreetMapQuestSatelliteProvider OpenStreetMapQuestSatellite = OpenStreetMapQuestSatelliteProvider.Instance;
-        public static readonly OpenStreetMapQuestHybridProvider OpenStreetMapQuestHybrid = OpenStreetMapQuestHybridProvider.Instance;
         public static readonly OpenSeaMapHybridProvider OpenSeaMapHybrid = OpenSeaMapHybridProvider.Instance;
 
     #if OpenStreetOsm
@@ -77,7 +75,6 @@ namespace GMap.NET.MapProviders
         public static readonly BingHybridMapProvider BingHybridMap = BingHybridMapProvider.Instance;
         public static readonly BingOSMapProvider BingOSMap = BingOSMapProvider.Instance;
 
-        public static readonly YahooMapProvider YahooMap = YahooMapProvider.Instance;
         public static readonly YahooSatelliteMapProvider YahooSatelliteMap = YahooSatelliteMapProvider.Instance;
         public static readonly YahooHybridMapProvider YahooHybridMap = YahooHybridMapProvider.Instance;
 
