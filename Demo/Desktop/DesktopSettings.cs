@@ -16,13 +16,12 @@ namespace Demo
 #else
             var development = new JObject();
 #endif
-            var local = ReadMapTiles("appsettings.Local.json");
             foreach (var provider in GMapProviders.List)
             {
                 ProviderCredentials.Configure(provider, ReadSetting);
             }
 
-            string ReadSetting(string name) => (string)(local[name] ?? development[name] ?? defaults[name]) ?? "";
+            string ReadSetting(string name) => (string)(development[name] ?? defaults[name]) ?? "";
         }
 
         private static JObject ReadMapTiles(string fileName)

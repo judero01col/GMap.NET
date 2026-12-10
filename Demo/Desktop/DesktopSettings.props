@@ -7,8 +7,5 @@
     <None Include="$(MSBuildThisFileDirectory)../Demo.WebBlazor/appsettings.Development.json" Link="appsettings.Development.json"
           CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never"
           Condition="'$(Configuration)' == 'Debug'" />
-    <None Include="$(MSBuildThisFileDirectory)appsettings.Local.json" Link="appsettings.Local.json"
-          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never"
-          Condition="Exists('$(MSBuildThisFileDirectory)appsettings.Local.json')" />
   </ItemGroup>
 </Project>
