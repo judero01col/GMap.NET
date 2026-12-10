@@ -34,7 +34,6 @@ namespace Sample3
 
             MapOpenStreet.MapProvider = GMapProviders.OpenStreetMap;
             MapOpenCycle.MapProvider = GMapProviders.OpenCycleMap;
-            MapOpenStreetSurfer.MapProvider = GMapProviders.OpenStreetMapQuest;
 
             WindowState = WindowState.Minimized;
         }

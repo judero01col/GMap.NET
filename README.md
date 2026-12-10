@@ -34,6 +34,8 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 ## Unreleased
 
+- Removed the `OpenStreet4UMap` and `OpenStreetMapQuest` providers and their public Core types because their tile services were discontinued.
+- Removed the retired MapQuest tab from the docking demo.
 - Added a dedicated README to each NuGet package with installation and usage instructions for that package.
 
 ## Version 2.2.5
