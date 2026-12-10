@@ -1,9 +1,9 @@
-name: Publish NuGet packages
+name: Publish NuGet packages to registries
 
 on:
   push:
     tags:
-      - 'GMap.NETv*'
+      - 'v*'
   workflow_dispatch:
 
 permissions:
@@ -33,8 +33,8 @@ jobs:
           path: ${{ runner.temp }}/nuget-packages/
           if-no-files-found: error
 
-  publish:
-    if: github.event_name == 'push' && github.ref_type == 'tag'
+  publish-nuget:
+    if: github.event_name == 'push'
     needs: pack
     runs-on: ubuntu-latest
     environment: nuget
@@ -65,6 +65,38 @@ jobs:
           foreach ($name in Get-Content -LiteralPath (Join-Path $directory 'publish-order.txt')) {
             $file = Join-Path $directory $name
             dotnet nuget push $file --source https://api.nuget.org/v3/index.json --api-key $env:NUGET_API_KEY --skip-duplicate
+            if ($LASTEXITCODE -ne 0) {
+              throw "Failed to publish '$name' (exit code $LASTEXITCODE)."
+            }
+          }
+
+  publish-github-packages:
+    if: github.event_name == 'push'
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    concurrency:
+      group: github-packages-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nuget-packages
+          path: nuget-packages
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Publish in dependency order
+        shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $source = "https://nuget.pkg.github.com/$env:GITHUB_REPOSITORY_OWNER/index.json"
+          $directory = 'nuget-packages'
+          foreach ($name in Get-Content -LiteralPath (Join-Path $directory 'publish-order.txt')) {
+            $file = Join-Path $directory $name
+            dotnet nuget push $file --source $source --api-key $env:NUGET_API_KEY --skip-duplicate
             if ($LASTEXITCODE -ne 0) {
               throw "Failed to publish '$name' (exit code $LASTEXITCODE)."
             }

@@ -53,7 +53,7 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 #### NuGet packages
 
-- Added a GitHub Packages publishing workflow for tags such as `github-packages-v2.2.6`. The NuGet feed is `https://nuget.pkg.github.com/judero01col/index.json`. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry#authenticating-to-github-packages)
+- Pushing a tag such as `v2.2.6` runs the [publishing workflow](.github/workflows/publish-nuget.yml) once and publishes the same packages to NuGet.org and GitHub Packages. The tag must match `PackageVersion` in `Directory.Build.props` with a leading `v`. A manual run builds and uploads the packages as a workflow artifact. The GitHub Packages feed is `https://nuget.pkg.github.com/judero01col/index.json`. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry#authenticating-to-github-packages)
 - Added a dedicated README to each NuGet package with installation and usage instructions for that package.
 
 ## Version 2.2.5

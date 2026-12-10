@@ -14,7 +14,7 @@ $version = [string]$props.Project.PropertyGroup[0].PackageVersion
 if ([string]::IsNullOrWhiteSpace($version)) {
     throw 'PackageVersion is missing from Directory.Build.props.'
 }
-if ($ExpectedTag -and $ExpectedTag -cne "GMap.NETv$version") {
+if ($ExpectedTag -and $ExpectedTag -cne "v$version") {
     throw "Tag '$ExpectedTag' does not match package version '$version'."
 }
 
