@@ -33,6 +33,8 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 ## Unreleased
 
+- Checked tile retrieval across the 97 Core provider entries on .NET 10 with default settings. Twenty-six returned a raster image over the network, and MBTiles returned a raster image from a local test file. Forty-four returned an error or no image for the sampled coordinates. Twenty-six entries were ineligible for the network probe because they require configuration or have no raster layer.
+
 - Added .NET 6, 7, 8, and 9 targets to `GMap.NET.Blazor` alongside .NET 10.
 - Consolidated the repository documentation into the root README and verified that all six NuGet packages embed one copy of it.
 
