@@ -1,3 +1,4 @@
+using GMap.NET.MapProviders;
 using Microsoft.AspNetCore.Components.WebView.Maui;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Maui.Storage;
@@ -11,7 +12,12 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         using var settings = FileSystem.OpenAppPackageFileAsync("appsettings.json").GetAwaiter().GetResult();
         builder.Configuration.AddJsonStream(settings);
-        AndroidTileProviders.Configure(builder.Configuration.GetSection("MapTiles"));
+        var bingClientKey = builder.Configuration["MapTiles:BingClientKey"]?.Trim();
+        if (!string.IsNullOrEmpty(bingClientKey))
+        {
+            GMapProviders.BingMap.ClientKey = bingClientKey;
+            GMapProviders.BingSatelliteMap.ClientKey = bingClientKey;
+        }
 
         builder.UseMauiApp<MapApplication>();
         builder.Services.AddMauiBlazorWebView();

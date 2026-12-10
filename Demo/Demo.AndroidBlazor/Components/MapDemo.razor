@@ -19,9 +19,9 @@
     <section class="controls" aria-label="Map controls">
         <label>Map provider
             <select value="@_providerIndex" @onchange="ChangeProvider">
-                @for (var i = 0; i < AndroidTileProviders.Options.Count; i++)
+                @for (var i = 0; i < Providers.Length; i++)
                 {
-                    <option value="@i">@AndroidTileProviders.Options[i].Name</option>
+                    <option value="@i">@Providers[i].Name</option>
                 }
             </select>
         </label>
@@ -40,6 +40,17 @@
 </main>
 
 @code {
+    private static readonly (string Name, GMapProvider? Provider)[] Providers =
+    {
+        ("OpenStreetMap", null),
+        ("Google Maps", GMapProviders.GoogleMap),
+        ("Google Satellite", GMapProviders.GoogleSatelliteMap),
+        ("Bing Maps", GMapProviders.BingMap),
+        ("Bing Satellite", GMapProviders.BingSatelliteMap),
+        ("ArcGIS World Street", GMapProviders.ArcGIS_World_Street_Map),
+        ("ArcGIS World Topo", GMapProviders.ArcGIS_World_Topo_Map)
+    };
+
     private static readonly PointLatLng Center = new(10.99337, -74.79731);
     private static readonly PointLatLng Stadium = new(10.99389, -74.80694);
     private static readonly PointLatLng Museum = new(10.99284, -74.78767);
@@ -53,8 +64,7 @@
     private static readonly GMapRoute[] Routes = { Route };
     private GMapControl? _map;
     private int _providerIndex;
-    private AndroidTileProviders.TileOption SelectedProvider =>
-        AndroidTileProviders.Options[_providerIndex];
+    private (string Name, GMapProvider? Provider) SelectedProvider => Providers[_providerIndex];
     private bool _showTiles = true;
     private bool _showLandmarks = true;
     private bool _showRoute = true;
@@ -65,7 +75,7 @@
 
     private void ChangeProvider(ChangeEventArgs args)
     {
-        if (int.TryParse(args.Value?.ToString(), out var index) && index >= 0 && index < AndroidTileProviders.Options.Count)
+        if (int.TryParse(args.Value?.ToString(), out var index) && index >= 0 && index < Providers.Length)
         {
             _providerIndex = index;
             _providerMessage = null;
