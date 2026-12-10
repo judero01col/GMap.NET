@@ -20,6 +20,7 @@ map.Zoom = 14;
 
 - [GMap.NET Github](https://github.com/judero01col/GMap.NET)
 - [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki)
+- [GMap.NET.Avalonia guide](https://github.com/judero01col/GMap.NET/wiki/Avalonia-Guide)
 - [Configuring Map Providers](https://github.com/judero01col/GMap.NET/wiki/Configuring-Map-Providers)
 - [Routing and Location Services](https://github.com/judero01col/GMap.NET/wiki/Routing-and-Location-Services)
 
