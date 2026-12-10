@@ -34,6 +34,9 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 ## Unreleased
 
+- Migrated `NearMap` to Nearmap Tile API v3 for vertical aerial imagery. Call `GMapProviders.NearMap.Configure(apiKey)` with a Nearmap account key before selecting the provider. [Nearmap Tile API](https://developer.nearmap.com/reference/tiles)
+- Verified the Nearmap v3 request for Sydney tile `15/30147/19663` on .NET 10. The endpoint returned HTTP 401 with an invalid key. Image retrieval still needs verification with a valid Nearmap key.
+- Verified that `MapTilerStreets` downloads a PNG for Paris tile `10/518/352` on .NET 10 with a MapTiler Cloud key.
 - Removed the `OpenStreet4UMap` and `OpenStreetMapQuest` providers and their public Core types because their tile services were discontinued.
 - Removed the retired MapQuest tab from the docking demo.
 - Removed `OpenStreetMapQuestSatellite` and `OpenStreetMapQuestHybrid` after MapQuest discontinued direct tile access. Removed `YahooMap` and its docking demo tab because the provider's legacy HERE tile endpoint returns HTTP 410. The original global Yahoo! Maps site closed at the end of June 2015.
