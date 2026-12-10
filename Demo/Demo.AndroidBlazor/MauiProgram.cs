@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Components.WebView.Maui;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Maui.Storage;
 
 namespace Demo.AndroidBlazor;
 
@@ -7,6 +9,10 @@ public static class MauiProgram
     public static MauiApp CreateMauiApp()
     {
         var builder = MauiApp.CreateBuilder();
+        using var settings = FileSystem.OpenAppPackageFileAsync("appsettings.json").GetAwaiter().GetResult();
+        builder.Configuration.AddJsonStream(settings);
+        AndroidTileProviders.Configure(builder.Configuration.GetSection("MapTiles"));
+
         builder.UseMauiApp<MapApplication>();
         builder.Services.AddMauiBlazorWebView();
 #if DEBUG

@@ -30,6 +30,7 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="7.0.1" />
   </ItemGroup>
   <ItemGroup>
+    <MauiAsset Include="../Demo.WebBlazor/appsettings.json" LogicalName="appsettings.json" />
     <ProjectReference Include="../../GMap.NET/GMap.NET.Blazor/GMap.NET.Blazor.csproj" />
     <ProjectReference Include="../../GMap.NET/GMap.NET.Core/GMap.NET.Core.csproj" />
   </ItemGroup>
