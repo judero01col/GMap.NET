@@ -32,7 +32,9 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 # Release Notes
 
-## Unreleased
+## Version 2.2.6
+
+- Added a GitHub Packages publishing workflow for tags such as `github-packages-v2.2.6`. The NuGet feed is `https://nuget.pkg.github.com/judero01col/index.json`. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry#authenticating-to-github-packages)
 
 - Configure each Stadia Stamen provider with `Configure(apiKey)` before use, or set `MapTiles__StadiaApiKey` for the Blazor demo. The key is sent in the authorization header. Verified authenticated downloads for Paris tile `10/518/352` on .NET 10. Toner and Terrain returned PNG, and Watercolor returned JPEG. [Stadia Maps authentication](https://docs.stadiamaps.com/authentication/)
 - Configure Mapbox Streets or Satellite with `GMapProviders.MapboxStreets.Configure(accessToken)` or `GMapProviders.MapboxSatellite.Configure(accessToken)` before selecting the provider. In the Blazor demo, set `MapTiles:MapboxAccessToken` (or the `MapTiles__MapboxAccessToken` environment variable). Both providers trim leading and trailing whitespace from the Mapbox token. Satellite also loads attribution and zoom limits from TileJSON.
