@@ -232,8 +232,8 @@ public class OfflineCoreTests
                 return provider == streets ? png : jpeg;
             };
 
-            streets.Configure("test&token");
-            satellite.Configure("test&token");
+            streets.Configure("  test&token\r\n");
+            satellite.Configure("  test&token\r\n");
             Assert.IsTrue(streets.BypassCache && satellite.BypassCache);
             Assert.AreNotEqual(streets.Id, satellite.Id);
             Assert.AreSame(streets, GMapProviders.TryGetProvider(streets.DbId));

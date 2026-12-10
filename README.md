@@ -34,6 +34,9 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 ## Unreleased
 
+- Configure each Stadia Stamen provider with `Configure(apiKey)` before use, or set `MapTiles__StadiaApiKey` for the Blazor demo. The key is sent in the authorization header. Verified authenticated downloads for Paris tile `10/518/352` on .NET 10. Toner and Terrain returned PNG, and Watercolor returned JPEG. [Stadia Maps authentication](https://docs.stadiamaps.com/authentication/)
+- Configure Mapbox Streets or Satellite with `GMapProviders.MapboxStreets.Configure(accessToken)` or `GMapProviders.MapboxSatellite.Configure(accessToken)` before selecting the provider. In the Blazor demo, set `MapTiles:MapboxAccessToken` (or the `MapTiles__MapboxAccessToken` environment variable). Both providers trim leading and trailing whitespace from the Mapbox token. Satellite also loads attribution and zoom limits from TileJSON.
+- Verified authenticated downloads for Paris tile `10/518/352` on .NET 10. Mapbox Streets returned PNG, and Mapbox Satellite returned JPEG.
 - Migrated `NearMap` to Nearmap Tile API v3 for vertical aerial imagery. Call `GMapProviders.NearMap.Configure(apiKey)` with a Nearmap account key before selecting the provider. [Nearmap Tile API](https://developer.nearmap.com/reference/tiles)
 - Verified the Nearmap v3 request for Sydney tile `15/30147/19663` on .NET 10. The endpoint returned HTTP 401 with an invalid key. Image retrieval still needs verification with a valid Nearmap key.
 - Verified that `MapTilerStreets` downloads a PNG for Paris tile `10/518/352` on .NET 10 with a MapTiler Cloud key.

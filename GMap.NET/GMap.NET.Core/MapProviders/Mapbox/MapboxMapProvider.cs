@@ -48,7 +48,7 @@ namespace GMap.NET.MapProviders
                 throw new ArgumentException("A Mapbox access token is required.", nameof(accessToken));
             }
 
-            var tokenQuery = "?access_token=" + Uri.EscapeDataString(accessToken);
+            var tokenQuery = "?access_token=" + Uri.EscapeDataString(accessToken.Trim());
             if (_metadataPath != null)
             {
                 var metadata = JObject.Parse(GetContentUsingHttp(ApiBase + _metadataPath + tokenQuery));
