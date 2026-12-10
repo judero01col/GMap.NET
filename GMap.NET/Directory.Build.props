@@ -4,7 +4,7 @@
   <PropertyGroup>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageIcon>GMap.png</PackageIcon>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReadmeFile Condition="'$(IsPackable)' != 'false' And '$(MSBuildProjectName)' != 'GMap.NET.Windows'">README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/judero01col/GMap.NET.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
@@ -12,6 +12,8 @@
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)../LICENSE" Pack="true" PackagePath="/" />
     <None Include="$(MSBuildThisFileDirectory)GMap.png" Pack="true" PackagePath="/" />
-    <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="/" />
+    <None Include="$(MSBuildThisFileDirectory)PackageReadmes/$(MSBuildProjectName).md"
+          Condition="'$(PackageReadmeFile)' == 'README.md'"
+          Pack="true" PackagePath="README.md" />
   </ItemGroup>
 </Project>

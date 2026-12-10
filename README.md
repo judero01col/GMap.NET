@@ -32,6 +32,10 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 # Release Notes
 
+## Unreleased
+
+- Added a dedicated README to each NuGet package with installation and usage instructions for that package.
+
 ## Version 2.2.5
 
 #### GMap.NET.Blazor
