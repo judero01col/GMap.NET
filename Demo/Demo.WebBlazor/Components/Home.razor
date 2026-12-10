@@ -1,5 +1,4 @@
 @page "/"
-@rendermode InteractiveServer
 @inject DemoMap Map
 
 <main class="workspace">
@@ -17,7 +16,7 @@
         <aside class="sidebar" aria-label="Map controls">
             <section>
                 <label class="provider-label" for="map-provider">Map provider</label>
-                <select id="map-provider" @bind="_providerId" @bind:after="ChangeProvider">
+                <select id="map-provider" value="@_providerId" @onchange="ChangeProvider">
                     @foreach (var layer in Map.Layers)
                     {
                         <option value="@layer.Id" disabled="@(layer.Tiles is null)">
@@ -120,7 +119,7 @@
                     <button class="outline" @onclick="ExportOverlays">Export map data</button>
                     <label>Import map data <InputFile OnChange="ImportOverlays" accept=".json,application/json" /></label>
                     <label>Real-time demo
-                        <select @bind="_animation" @bind:after="ChangeAnimation">
+                        <select value="@_animation" @onchange="ChangeAnimation">
                             <option value="">None</option>
                             <option value="performance">Performance test</option>
                             <option value="transport">Simulated transport</option>
@@ -136,10 +135,11 @@
         </aside>
 
         <section class="map-card" aria-label="Interactive map">
-            <GMapView @ref="_map" Center="MapCenter" Zoom="MapZoom" TileLayer="SelectedLayer.Tiles!"
-                      CssClass="map-canvas" ContainerStyle="" Markers="VisibleMarkers"
-                      Interaction="Interaction" MapClicked="SelectPosition" CurrentMarkerDragged="UpdatePosition"
-                      ViewChanged="UpdateView" LiveVehicleCountChanged="UpdateVehicleCount" />
+            <GMapControl @ref="_map" Position="MapCenter" Zoom="MapZoom" TileLayer="SelectedLayer.Tiles!"
+                         CssClass="map-canvas" ContainerStyle="" Markers="VisibleMarkers" Routes="VisibleRoutes"
+                         Polygons="VisiblePolygons" CanDragMap="_canDrag"
+                         Interaction="Interaction" MapClicked="SelectPosition" CurrentMarkerDragged="MoveCurrentMarker"
+                         ViewChanged="UpdateView" LiveVehicleCountChanged="UpdateVehicleCount" />
             <div class="map-footer"><span>@SelectedLayer.Name</span><span>Zoom @_viewport.Zoom · @FormatPosition(_position)</span></div>
             <p class="map-status" role="status">@_status</p>
             @if (_animation == "vilnius")

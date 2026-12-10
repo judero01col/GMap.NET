@@ -1,16 +1,15 @@
 using Demo.WebBlazor;
-using Demo.WebBlazor.Components;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+builder.Services.AddRazorPages();
+builder.Services.AddServerSideBlazor();
 builder.Services.AddSingleton<DemoMap>();
 builder.Services.AddHttpClient("VilniusTransport");
 builder.Services.AddSingleton(services => new VilniusTransport(
     services.GetRequiredService<IHttpClientFactory>().CreateClient("VilniusTransport")));
 
 var app = builder.Build();
-app.UseAntiforgery();
-app.MapStaticAssets();
+app.UseStaticFiles();
 app.Services.GetRequiredService<DemoMap>().MapTiles(app);
 app.MapGet("/demo/vilnius-vehicles", async (VilniusTransport transport, CancellationToken cancellationToken) =>
 {
@@ -25,5 +24,6 @@ app.MapGet("/demo/vilnius-vehicles", async (VilniusTransport transport, Cancella
         return Results.StatusCode(StatusCodes.Status502BadGateway);
     }
 });
-app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
+app.MapBlazorHub();
+app.MapFallbackToPage("/_Host");
 app.Run();

@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
     <TargetFrameworks>net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(AndroidDemoFramework)' != ''">$(AndroidDemoFramework)</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PackageId>GMap.NET.Blazor</PackageId>
@@ -11,6 +12,7 @@
     <PackageReleaseNotes>Added targets for .NET 6, 7, 8, and 9.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../GMap.NET.Core/GMap.NET.Core.csproj" />
     <PackageReference Include="Microsoft.AspNetCore.Components.Web">
       <Version Condition="'$(TargetFramework)' == 'net6.0'">6.0.36</Version>
       <Version Condition="'$(TargetFramework)' == 'net7.0'">7.0.20</Version>

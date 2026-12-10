@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
-    <TargetFramework>net10.0-android</TargetFramework>
+    <TargetFramework Condition="'$(AndroidDemoFramework)' == ''">net10.0-android</TargetFramework>
+    <TargetFramework Condition="'$(AndroidDemoFramework)' != ''">$(AndroidDemoFramework)-android</TargetFramework>
     <OutputType>Exe</OutputType>
     <UseMaui>true</UseMaui>
     <SingleProject>true</SingleProject>
@@ -15,9 +16,20 @@
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
   </PropertyGroup>
+  <PropertyGroup>
+    <MauiVersion Condition="'$(TargetFramework)' == 'net8.0-android'">8.0.80</MauiVersion>
+    <MauiVersion Condition="'$(TargetFramework)' == 'net9.0-android'">9.0.120</MauiVersion>
+    <MauiVersion Condition="'$(TargetFramework)' == 'net10.0-android'">10.0.130</MauiVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' != 'net6.0-android' And '$(TargetFramework)' != 'net7.0-android'">
+    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="$(MauiVersion)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net7.0-android'">
+    <!-- Blazor 7.0.20 requires a newer patch than the implicit MAUI reference. -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="7.0.1" />
+  </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="10.0.130" />
     <ProjectReference Include="../../GMap.NET/GMap.NET.Blazor/GMap.NET.Blazor.csproj" />
     <ProjectReference Include="../../GMap.NET/GMap.NET.Core/GMap.NET.Core.csproj" />
   </ItemGroup>

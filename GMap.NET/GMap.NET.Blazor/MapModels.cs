@@ -6,6 +6,8 @@ public sealed record MapMarker(MapPosition Position, string Label);
 
 public sealed record MapPath(string Label, IReadOnlyList<MapPosition> Points);
 
+internal sealed record MapImageOverlay(string Url, MapPosition SouthWest, MapPosition NorthEast, double Opacity, string Label);
+
 public sealed record MapArea(MapPosition First, MapPosition Second);
 
 public sealed record MapViewport(MapPosition Center, int Zoom);
@@ -34,6 +36,9 @@ public sealed record MapTileLayer(string UrlTemplate, string Attribution, int Ma
     public IReadOnlyList<string> OverlayUrlTemplates { get; init; } = Array.Empty<string>();
     public bool AllowOffline { get; init; }
     public string? TileSourceId { get; init; }
+    public IReadOnlyList<string> OverlayTileSourceIds { get; init; } = Array.Empty<string>();
+
+    internal bool HasTileSource(string id) => id == TileSourceId || OverlayTileSourceIds.Contains(id);
 
     public static MapTileLayer OpenStreetMap { get; } = new(
         "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "© OpenStreetMap contributors",

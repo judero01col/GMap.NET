@@ -28,7 +28,7 @@ public partial class Home
     private readonly Dictionary<(Guid Provider, MapPosition Point), string> _addresses = [];
     private readonly Dictionary<(Guid Provider, MapPosition Start, MapPosition End, int Zoom), MapPath> _routeCache = [];
 
-    private GMapView? _map;
+    private GMapControl? _map;
     private Guid _providerId;
     private DemoMapLayer SelectedLayer => Map.Layers.FirstOrDefault(layer => layer.Id == _providerId && layer.Tiles is not null)
         ?? Map.DefaultLayer;
@@ -59,18 +59,19 @@ public partial class Home
     private string _animation = "";
     private string _overlay = "";
     private string _transportStatus = "";
-    private MapPosition MapCenter => _animation == "vilnius" ? new(54.6872, 25.2797) : SelectedLayer.Center;
+    private PointLatLng MapCenter => _animation == "vilnius" ? new(54.6872, 25.2797) : ToCore(SelectedLayer.Center);
     private int MapZoom => _animation == "vilnius" ? 12 : SelectedLayer.Zoom;
 
-    private IReadOnlyList<MapMarker> VisibleMarkers => _showMarkers ? _markers : [];
+    private IReadOnlyList<GMapMarker> VisibleMarkers => _showMarkers
+        ? _markers.Select(marker => new GMapMarker(ToCore(marker.Position), marker.Label)).ToArray() : [];
+    private IReadOnlyList<GMapRoute> VisibleRoutes => _showRoutes ? _routes.Select(ToRoute).ToArray() : [];
+    private IReadOnlyList<GMapPolygon> VisiblePolygons => _showPolygons
+        ? _polygons.Select(path => new GMapPolygon(path.Points.Select(ToCore).ToArray(), path.Label)).ToArray() : [];
     private MapInteraction Interaction => new()
     {
         CurrentMarker = _showCurrent ? _position : null,
-        CanDrag = _canDrag,
         ShowGrid = _showGrid,
         SelectedArea = _area,
-        Routes = _showRoutes ? _routes : [],
-        Polygons = _showPolygons ? _polygons : [],
         CacheMode = _cacheMode,
         Animation = _animation,
         AnimationPath = _routes.LastOrDefault()?.Points ?? SamplePath,
@@ -84,13 +85,17 @@ public partial class Home
         UpdatePosition(Map.DefaultLayer.Center);
     }
 
-    private void ChangeProvider()
+    private void ChangeProvider(ChangeEventArgs args)
     {
+        if (!Guid.TryParse(args.Value?.ToString(), out _providerId))
+            _providerId = Map.DefaultLayer.Id;
+
         _status = "Selected " + SelectedLayer.Name + ".";
     }
 
-    private void ChangeAnimation()
+    private void ChangeAnimation(ChangeEventArgs args)
     {
+        _animation = args.Value?.ToString() ?? "";
         if (_animation != "vilnius") return;
         _providerId = GMapProviders.OpenStreetMap.Id;
         _transportStatus = "Loading live vehicle positions…";
@@ -121,9 +126,13 @@ public partial class Home
     private static double WrapLongitude(double value) =>
         value is >= -180 and <= 180 ? value : ((value + 180) % 360 + 360) % 360 - 180;
 
-    private void SelectPosition(MapPosition point)
+    private static GMapRoute ToRoute(MapPath path) => new(path.Points.Select(ToCore).ToArray(), path.Label);
+
+    private void MoveCurrentMarker(PointLatLng point) => UpdatePosition(new(point.Lat, point.Lng));
+
+    private void SelectPosition(PointLatLng point)
     {
-        UpdatePosition(point);
+        MoveCurrentMarker(point);
         if (!_selectingArea) return;
 
         if (_firstCorner is null)
@@ -280,7 +289,7 @@ public partial class Home
     private async Task FitLastRoute()
     {
         if (_routes.LastOrDefault() is { } route && _map is not null)
-            await _map.RunMapCommandAsync<bool>("fitPath", route.Points);
+            await _map.FitRouteAsync(ToRoute(route));
     }
 
     private void ClearOverlays()

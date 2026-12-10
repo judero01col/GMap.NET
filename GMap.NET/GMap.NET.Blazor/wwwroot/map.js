@@ -16,7 +16,7 @@ function attribution(layer) {
     return link.outerHTML;
 }
 
-export function render(element, receiver, center, zoom, layer, markers, route, interaction) {
+export function render(element, receiver, center, zoom, layer, markers, route, interaction, images = []) {
     if (!element.isConnected) return;
     const leaflet = globalThis.L;
     if (!leaflet) throw new Error("Include Leaflet before Blazor starts.");
@@ -58,14 +58,15 @@ export function render(element, receiver, center, zoom, layer, markers, route, i
             attribution: index === 0 ? attribution(layer) : "",
             minZoom: layer.minZoom, maxZoom: layer.maxZoom
         }, layer.allowOffline, interaction.cacheMode, interaction.showGrid && index === urls.length - 1).addTo(state.map));
-        if (layer.tileSourceId) {
+        const sourceIds = [layer.tileSourceId, ...(layer.overlayTileSourceIds ?? [])].filter(Boolean);
+        sourceIds.forEach((sourceId, index) => {
             const tileSource = leaflet.GridLayer.extend({
                 createTile(coords, done) {
                     const image = document.createElement("img");
                     image.alt = "";
                     image.onload = () => done(null, image);
                     image.onerror = () => done(new Error("Invalid raster tile"), image);
-                    receiver.invokeMethodAsync("RequestRasterTile", layer.tileSourceId, coords.z, coords.x, coords.y)
+                    receiver.invokeMethodAsync("RequestRasterTile", sourceId, coords.z, coords.x, coords.y)
                         .then(source => {
                             if (!source?.startsWith("data:image/")) throw new Error("Raster tile unavailable");
                             image.src = source;
@@ -73,7 +74,7 @@ export function render(element, receiver, center, zoom, layer, markers, route, i
                     return image;
                 }
             });
-            const nativeLayer = new tileSource({ attribution: attribution(layer), minZoom: layer.minZoom,
+            const nativeLayer = new tileSource({ attribution: index === 0 ? attribution(layer) : "", minZoom: layer.minZoom,
                 maxZoom: layer.maxZoom });
             let loadedTile = false;
             let failedTile = false;
@@ -81,11 +82,11 @@ export function render(element, receiver, center, zoom, layer, markers, route, i
             nativeLayer.on("tileerror", () => { failedTile = true; });
             nativeLayer.once("load", () => {
                 if (failedTile && !loadedTile && state.map.hasLayer(nativeLayer)) {
-                    receiver.invokeMethodAsync("NotifyTileSourceUnavailable", layer.tileSourceId).catch(() => {});
+                    receiver.invokeMethodAsync("NotifyTileSourceUnavailable", sourceId).catch(() => {});
                 }
             });
             state.tiles.push(nativeLayer.addTo(state.map));
-        }
+        });
         state.layerKey = layerKey;
     }
     state.layer = layer;
@@ -99,9 +100,17 @@ export function render(element, receiver, center, zoom, layer, markers, route, i
     }
 
     const overlayKey = JSON.stringify([markers, route, interaction.currentMarker,
-        interaction.selectedArea, interaction.routes, interaction.polygons]);
+        interaction.selectedArea, interaction.routes, interaction.polygons, images]);
     if (state.overlayKey !== overlayKey) {
         state.overlays.clearLayers();
+        for (const image of images) {
+            let url;
+            try { url = new URL(image.url, document.baseURI); } catch { continue; }
+            if (!["http:", "https:", "blob:"].includes(url.protocol)
+                && !/^data:image\/(png|jpeg|gif|webp);base64,/i.test(image.url)) continue;
+            leaflet.imageOverlay(url.href, [coordinates(image.southWest), coordinates(image.northEast)],
+                { opacity: image.opacity, alt: image.label }).addTo(state.overlays);
+        }
         for (const marker of markers) {
             const label = document.createElement("span");
             label.textContent = marker.label;

@@ -23,16 +23,16 @@ internal sealed class VilniusTransport(HttpClient client)
             await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
             using var reader = new StreamReader(stream);
             var vehicles = new List<MapMarker>();
-            var header = await reader.ReadLineAsync(cancellationToken);
+            var header = await ReadLineAsync();
             if (header is null || !header.StartsWith("Transportas,Marsrutas,", StringComparison.Ordinal))
                 throw new InvalidDataException("Unexpected Vilnius transport feed format.");
 
-            while (vehicles.Count < VehicleLimit && await reader.ReadLineAsync(cancellationToken) is { } row)
+            while (vehicles.Count < VehicleLimit && await ReadLineAsync() is { } row)
             {
                 var fields = row.Split(',', 7);
                 if (fields.Length < 7
-                    || !int.TryParse(fields[4], CultureInfo.InvariantCulture, out var longitude)
-                    || !int.TryParse(fields[5], CultureInfo.InvariantCulture, out var latitude)
+                    || !int.TryParse(fields[4], NumberStyles.Integer, CultureInfo.InvariantCulture, out var longitude)
+                    || !int.TryParse(fields[5], NumberStyles.Integer, CultureInfo.InvariantCulture, out var latitude)
                     || longitude is < 24_000_000 or > 27_000_000 || latitude is < 53_000_000 or > 56_000_000)
                     continue;
 
@@ -42,6 +42,15 @@ internal sealed class VilniusTransport(HttpClient client)
 
             _snapshot = vehicles;
             return _snapshot;
+
+            ValueTask<string?> ReadLineAsync()
+            {
+#if NET6_0
+                return new(reader.ReadLineAsync().WaitAsync(cancellationToken));
+#else
+                return reader.ReadLineAsync(cancellationToken);
+#endif
+            }
         }
         catch
         {

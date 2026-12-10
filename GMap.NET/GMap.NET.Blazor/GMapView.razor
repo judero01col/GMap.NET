@@ -23,6 +23,7 @@
     [Parameter] public EventCallback<MapViewport> ViewChanged { get; set; }
     [Parameter] public EventCallback<int> LiveVehicleCountChanged { get; set; }
     [Parameter] public MapInteraction Interaction { get; set; } = new();
+    [Parameter] public IReadOnlyList<GMapImage> Images { get; set; } = Array.Empty<GMapImage>();
     [Parameter] public string? CssClass { get; set; }
     [Parameter] public string ContainerStyle { get; set; } = "height: 400px";
     [Parameter] public string Label { get; set; } = "Interactive map";
@@ -51,7 +52,11 @@
             }
 
             _self ??= DotNetObjectReference.Create(this);
-            await module.InvokeVoidAsync("render", _element, _self, Center, Zoom, TileLayer, Markers, Route, Interaction);
+            var images = Images.Where(image => !image.Bounds.IsEmpty && double.IsFinite(image.Opacity))
+                .Select(image => new MapImageOverlay(image.Url,
+                    new(image.Bounds.Bottom, image.Bounds.Left),
+                    new(image.Bounds.Top, image.Bounds.Right), Math.Clamp(image.Opacity, 0, 1), image.Label));
+            await module.InvokeVoidAsync("render", _element, _self, Center, Zoom, TileLayer, Markers, Route, Interaction, images);
         }
         catch (JSDisconnectedException)
         {
@@ -82,13 +87,13 @@
 
     [JSInvokable]
     public Task<string?> RequestRasterTile(string sourceId, int zoom, int x, int y) =>
-        TileRequested is { } request && !_disposed && sourceId == TileLayer.TileSourceId
+        TileRequested is { } request && !_disposed && TileLayer.HasTileSource(sourceId)
             ? request(new(sourceId, zoom, x, y))
             : Task.FromResult<string?>(null);
 
     [JSInvokable]
     public Task NotifyTileSourceUnavailable(string sourceId) =>
-        !_disposed && sourceId == TileLayer.TileSourceId
+        !_disposed && TileLayer.HasTileSource(sourceId)
             ? TileSourceUnavailable.InvokeAsync(sourceId)
             : Task.CompletedTask;
 

@@ -1,0 +1,149 @@
+@using Microsoft.AspNetCore.Components
+@using GMap.NET.MapProviders
+@using GMap.NET.Projections
+@implements IDisposable
+
+<GMapView @ref="_view" Center="ToPosition(Position)" Zoom="Zoom" TileLayer="_layer"
+          TileRequested="LoadTileAsync" TileSourceUnavailable="TileSourceUnavailable"
+          Markers="_markers" Interaction="_interaction" Images="Images"
+          MapClicked="OnMapClick" CurrentMarkerDragged="OnCurrentMarkerDragged" ViewChanged="ViewChanged"
+          LiveVehicleCountChanged="LiveVehicleCountChanged" CssClass="@CssClass"
+          ContainerStyle="@ContainerStyle" Label="@Label" />
+
+@code {
+    [Parameter] public PointLatLng Position { get; set; }
+    [Parameter] public int Zoom { get; set; } = 2;
+    [Parameter] public GMapProvider? MapProvider { get; set; }
+    [Parameter] public MapTileLayer TileLayer { get; set; } = MapTileLayer.OpenStreetMap;
+    [Parameter] public IReadOnlyList<GMapMarker> Markers { get; set; } = Array.Empty<GMapMarker>();
+    [Parameter] public IReadOnlyList<GMapRoute> Routes { get; set; } = Array.Empty<GMapRoute>();
+    [Parameter] public IReadOnlyList<GMapPolygon> Polygons { get; set; } = Array.Empty<GMapPolygon>();
+    [Parameter] public IReadOnlyList<GMapImage> Images { get; set; } = Array.Empty<GMapImage>();
+    [Parameter] public MapInteraction? Interaction { get; set; }
+    [Parameter] public EventCallback<PointLatLng> CurrentMarkerDragged { get; set; }
+    [Parameter] public EventCallback<int> LiveVehicleCountChanged { get; set; }
+    [Parameter] public EventCallback<PointLatLng> MapClicked { get; set; }
+    [Parameter] public EventCallback<MapViewport> ViewChanged { get; set; }
+    [Parameter] public EventCallback<string> TileSourceUnavailable { get; set; }
+    [Parameter] public bool CanDragMap { get; set; } = true;
+    [Parameter] public string? CssClass { get; set; }
+    [Parameter] public string ContainerStyle { get; set; } = "height: 400px";
+    [Parameter] public string Label { get; set; } = "Interactive map";
+
+    private static readonly SemaphoreSlim TileSlots = new(8);
+    private CancellationTokenSource? _requests = new();
+    private Dictionary<string, GMapProvider> _sources = new();
+    private MapTileLayer _layer = MapTileLayer.OpenStreetMap;
+    private MapMarker[] _markers = Array.Empty<MapMarker>();
+    private MapInteraction _interaction = new();
+    private GMapProvider? _previousProvider;
+    private GMapView? _view;
+
+    protected override void OnParametersSet()
+    {
+        if (!ReferenceEquals(_previousProvider, MapProvider))
+        {
+            Dispose();
+            _requests = new();
+            _previousProvider = MapProvider;
+        }
+
+        _sources = new();
+        _layer = TileLayer;
+        if (MapProvider is { } provider)
+        {
+            var overlays = provider is EmptyProvider ? Array.Empty<GMapProvider>() : provider.Overlays;
+            if (overlays.Any(source => source.Projection is not MercatorProjection))
+            {
+                throw new NotSupportedException("GMapControl requires raster providers using Web Mercator.");
+            }
+
+            var ids = overlays.Select(source => source.Id.ToString()).ToArray();
+            foreach (var source in overlays)
+            {
+                _sources[source.Id.ToString()] = source;
+            }
+
+            var minZoom = provider is MBTilesMapProvider mbTiles ? mbTiles.MinZoom : provider.MinZoom;
+            var maxZoom = provider is MBTilesMapProvider localTiles ? localTiles.MaxZoom : provider.MaxZoom ?? 19;
+            var attribution = string.Join(" · ", overlays.Select(source =>
+                source is MBTilesMapProvider tiles ? tiles.Attribution : source.Copyright)
+                .Where(value => !string.IsNullOrWhiteSpace(value)).Distinct());
+            _layer = new MapTileLayer("", attribution, Math.Clamp(maxZoom, 0, 30))
+            {
+                MinZoom = Math.Clamp(minZoom, 0, Math.Clamp(maxZoom, 0, 30)),
+                TileSourceId = ids.FirstOrDefault(),
+                OverlayTileSourceIds = ids.Skip(1).ToArray()
+            };
+        }
+
+        _markers = Markers.Select(marker => new MapMarker(ToPosition(marker.Position), marker.Label)).ToArray();
+        _interaction = (Interaction ?? new MapInteraction()) with
+        {
+            CanDrag = CanDragMap,
+            Routes = Routes.Where(route => route.Points.Count >= 2)
+                .Select(route => new MapPath(route.Name, route.Points.Select(ToPosition).ToArray())).ToArray(),
+            Polygons = Polygons.Where(polygon => polygon.Points.Count >= 3)
+                .Select(polygon => new MapPath(polygon.Name, polygon.Points.Select(ToPosition).ToArray())).ToArray()
+        };
+    }
+
+    public ValueTask<T> RunMapCommandAsync<T>(string command, object? argument = null) =>
+        _view is null ? ValueTask.FromResult(default(T)!) : _view.RunMapCommandAsync<T>(command, argument);
+
+    public async Task FitMarkersAsync()
+    {
+        if (_view is not null)
+            await _view.RunMapCommandAsync<bool>("fitMarkers");
+    }
+
+    public async Task FitRouteAsync(GMapRoute route)
+    {
+        if (_view is not null)
+            await _view.RunMapCommandAsync<bool>("fitPath", route.Points.Select(ToPosition).ToArray());
+    }
+
+    private async Task<string?> LoadTileAsync(MapTileRequest request)
+    {
+        if (_requests is not { } requests || !_sources.TryGetValue(request.SourceId, out var source)
+            || request.Zoom < _layer.MinZoom || request.Zoom > _layer.MaxZoom
+            || request.X < 0 || request.Y < 0 || request.X >= (1L << request.Zoom) || request.Y >= (1L << request.Zoom))
+        {
+            return null;
+        }
+
+        var cancellation = requests.Token;
+        try
+        {
+            await TileSlots.WaitAsync(cancellation);
+            try
+            {
+                return await Task.Run(() => CoreRasterTiles.Read(source, request), cancellation);
+            }
+            finally
+            {
+                TileSlots.Release();
+            }
+        }
+        catch (Exception error) when (error is OperationCanceledException or System.Net.WebException or
+            HttpRequestException or IOException or InvalidOperationException or NotSupportedException)
+        {
+            return null;
+        }
+    }
+
+    private static MapPosition ToPosition(PointLatLng point) => new(point.Lat, point.Lng);
+
+    private Task OnMapClick(MapPosition point) => MapClicked.InvokeAsync(new PointLatLng(point.Latitude, point.Longitude));
+
+    private Task OnCurrentMarkerDragged(MapPosition point) =>
+        CurrentMarkerDragged.InvokeAsync(new PointLatLng(point.Latitude, point.Longitude));
+
+    public void Dispose()
+    {
+        var requests = _requests;
+        _requests = null;
+        requests?.Cancel();
+        requests?.Dispose();
+    }
+}

@@ -1,6 +1,7 @@
+@using GMap.NET
 @using GMap.NET.Blazor
+@using GMap.NET.MapProviders
 @using Microsoft.AspNetCore.Components.Web
-@implements IDisposable
 
 <main>
     <header>
@@ -8,16 +9,16 @@
         <p>GMap.NET · Android</p>
     </header>
     <section class="map-panel" aria-label="Barranquilla map">
-        <GMapView @ref="_map" Center="Center" Zoom="14"
-                  TileLayer="@(_showTiles ? SelectedProvider.Layer : BlankLayer)" TileRequested="LoadTile"
-                  TileSourceUnavailable="UseFallback"
-                  Markers="@(_showLandmarks ? Landmarks : [])"
-                  Route="@(_showRoute ? Route : [])"
-                  MapClicked="SelectPoint" CssClass="map" ContainerStyle="" />
+        <GMapControl @ref="_map" Position="Center" Zoom="14"
+                     MapProvider="@(_showTiles ? SelectedProvider.Provider : GMapProviders.EmptyProvider)"
+                     TileSourceUnavailable="UseFallback"
+                     Markers="@(_showLandmarks ? Landmarks : Array.Empty<GMapMarker>())"
+                     Routes="@(_showRoute ? Routes : Array.Empty<GMapRoute>())"
+                     MapClicked="SelectPoint" CssClass="map" ContainerStyle="" />
     </section>
     <section class="controls" aria-label="Map controls">
         <label>Map provider
-            <select @bind="_providerIndex" @bind:after="ChangeProvider">
+            <select value="@_providerIndex" @onchange="ChangeProvider">
                 @for (var i = 0; i < AndroidTileProviders.Options.Count; i++)
                 {
                     <option value="@i">@AndroidTileProviders.Options[i].Name</option>
@@ -25,7 +26,7 @@
             </select>
         </label>
         <div class="layers">
-            <label><input type="checkbox" @bind="_showTiles" @bind:after="ResetRequests" /> Base map</label>
+            <label><input type="checkbox" @bind="_showTiles" /> Base map</label>
             <label><input type="checkbox" @bind="_showLandmarks" /> Landmarks</label>
             <label><input type="checkbox" @bind="_showRoute" /> Route</label>
         </div>
@@ -39,21 +40,18 @@
 </main>
 
 @code {
-    private static readonly MapPosition Center = new(10.99337, -74.79731);
-    private static readonly MapPosition Stadium = new(10.99389, -74.80694);
-    private static readonly MapPosition Museum = new(10.99284, -74.78767);
-    private static readonly MapMarker[] Landmarks =
-    [
+    private static readonly PointLatLng Center = new(10.99337, -74.79731);
+    private static readonly PointLatLng Stadium = new(10.99389, -74.80694);
+    private static readonly PointLatLng Museum = new(10.99284, -74.78767);
+    private static readonly GMapMarker[] Landmarks =
+    {
         new(Stadium, "Estadio Romelio Martínez"), new(Museum, "Museo del Carnaval")
-    ];
-    private static readonly MapPosition[] Route =
-    [
-        Stadium, new(10.9940, -74.8036), new(10.9963, -74.7998),
-        new(10.9975, -74.7931), Museum
-    ];
-    private static readonly MapTileLayer BlankLayer = new("", "");
-    private GMapView? _map;
-    private CancellationTokenSource? _tileRequests = new();
+    };
+    private static readonly GMapRoute Route = new(
+        new PointLatLng[] { Stadium, new(10.9940, -74.8036), new(10.9963, -74.7998), new(10.9975, -74.7931), Museum },
+        "Landmark route");
+    private static readonly GMapRoute[] Routes = { Route };
+    private GMapControl? _map;
     private int _providerIndex;
     private AndroidTileProviders.TileOption SelectedProvider =>
         AndroidTileProviders.Options[_providerIndex];
@@ -63,45 +61,28 @@
     private string _coordinates = "Tap the map to see coordinates.";
     private string? _providerMessage;
 
-    private Task FitRoute() => _map?.FitRouteAsync() ?? Task.CompletedTask;
+    private Task FitRoute() => _map?.FitRouteAsync(Route) ?? Task.CompletedTask;
 
-    private Task<string?> LoadTile(MapTileRequest request) =>
-        _tileRequests is { } requests
-            ? AndroidTileProviders.LoadAsync(SelectedProvider, request, requests.Token)
-            : Task.FromResult<string?>(null);
-
-    private void ChangeProvider()
+    private void ChangeProvider(ChangeEventArgs args)
     {
-        _providerMessage = null;
-        ResetRequests();
+        if (int.TryParse(args.Value?.ToString(), out var index) && index >= 0 && index < AndroidTileProviders.Options.Count)
+        {
+            _providerIndex = index;
+            _providerMessage = null;
+        }
     }
 
     private void UseFallback(string sourceId)
     {
-        if (!_showTiles || sourceId != SelectedProvider.Layer.TileSourceId)
+        if (!_showTiles || sourceId != SelectedProvider.Provider?.Id.ToString())
         {
             return;
         }
 
         _providerMessage = $"No tiles from {SelectedProvider.Name}. Showing OpenStreetMap.";
         _providerIndex = 0;
-        ResetRequests();
     }
 
-    private void ResetRequests()
-    {
-        Dispose();
-        _tileRequests = new();
-    }
-
-    public void Dispose()
-    {
-        var requests = _tileRequests;
-        _tileRequests = null;
-        requests?.Cancel();
-        requests?.Dispose();
-    }
-
-    private void SelectPoint(MapPosition point) =>
-        _coordinates = FormattableString.Invariant($"{point.Latitude:F5}, {point.Longitude:F5}");
+    private void SelectPoint(PointLatLng point) =>
+        _coordinates = FormattableString.Invariant($"{point.Lat:F5}, {point.Lng:F5}");
 }
