@@ -34,7 +34,7 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 ## Version 2.2.6
 
-- Added a GitHub Packages publishing workflow for tags such as `github-packages-v2.2.6`. The NuGet feed is `https://nuget.pkg.github.com/judero01col/index.json`. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry#authenticating-to-github-packages)
+#### GMap.NET.Core
 
 - Configure each Stadia Stamen provider with `Configure(apiKey)` before use, or set `MapTiles__StadiaApiKey` for the Blazor demo. The key is sent in the authorization header. Verified authenticated downloads for Paris tile `10/518/352` on .NET 10. Toner and Terrain returned PNG, and Watercolor returned JPEG. [Stadia Maps authentication](https://docs.stadiamaps.com/authentication/)
 - Configure Mapbox Streets or Satellite with `GMapProviders.MapboxStreets.Configure(accessToken)` or `GMapProviders.MapboxSatellite.Configure(accessToken)` before selecting the provider. In the Blazor demo, set `MapTiles:MapboxAccessToken` (or the `MapTiles__MapboxAccessToken` environment variable). Both providers trim leading and trailing whitespace from the Mapbox token. Satellite also loads attribution and zoom limits from TileJSON.
@@ -43,13 +43,24 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - Verified the Nearmap v3 request for Sydney tile `15/30147/19663` on .NET 10. The endpoint returned HTTP 401 with an invalid key. Image retrieval still needs verification with a valid Nearmap key.
 - Verified that `MapTilerStreets` downloads a PNG for Paris tile `10/518/352` on .NET 10 with a MapTiler Cloud key.
 - Removed the `OpenStreet4UMap` and `OpenStreetMapQuest` providers and their public Core types because their tile services were discontinued.
-- Removed the retired MapQuest tab from the docking demo.
 - Removed `OpenStreetMapQuestSatellite` and `OpenStreetMapQuestHybrid` after MapQuest discontinued direct tile access. Removed `YahooMap` and its docking demo tab because the provider's legacy HERE tile endpoint returns HTTP 410. The original global Yahoo! Maps site closed at the end of June 2015.
 - Moved the Google China and Korea tile providers to `google.com` over HTTPS. China requests retain `gl=cn`, and Korea requests use `gl=kr` with the streets, satellite, and hybrid layers on `/maps/vt`.
 - Verified tile downloads for all seven Google China and Korea providers on .NET 10 using Beijing and Seoul at zoom 12. In a separate comparison that varied only `gl`, the Seoul samples were byte-for-byte identical with `gl=kr`, `gl=cn`, or no `gl`. The Beijing satellite sample returned different bytes with `gl=cn`.
+
+#### Docking demo
+
+- Removed the retired MapQuest tab from the docking demo.
+
+#### NuGet packages
+
+- Added a GitHub Packages publishing workflow for tags such as `github-packages-v2.2.6`. The NuGet feed is `https://nuget.pkg.github.com/judero01col/index.json`. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry#authenticating-to-github-packages)
 - Added a dedicated README to each NuGet package with installation and usage instructions for that package.
 
 ## Version 2.2.5
+
+#### GMap.NET.Core
+
+- Checked tile retrieval across the 97 Core provider entries on .NET 10 with default settings. Twenty-six returned a raster image over the network, and MBTiles returned a raster image from a local test file. Forty-four returned an error or no image for the sampled coordinates. Twenty-six entries were ineligible for the network probe because they require configuration or have no raster layer.
 
 #### GMap.NET.Blazor
 
@@ -64,19 +75,11 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - Split the web demo controls into panels on either side of the map on wide screens. On smaller screens, the controls appear below the map.
 - Verified web startup and signed debug APK builds for .NET 6 through .NET 10. Tested the web controls and MBTiles cache in Edge on .NET 6.
 
-#### GMap.NET.Core
-
-- Checked tile retrieval across the 97 Core provider entries on .NET 10 with default settings. Twenty-six returned a raster image over the network, and MBTiles returned a raster image from a local test file. Forty-four returned an error or no image for the sampled coordinates. Twenty-six entries were ineligible for the network probe because they require configuration or have no raster layer.
-
 #### NuGet packages
 
 - Consolidated the repository documentation into the root README and verified that all six NuGet packages embed one copy of it.
 
 ## Version 2.2.4
-
-#### GMap.NET.Utils
-
-- Renamed the utilities project and NuGet package to `GMap.NET.Utils`. Update package references from `GMap.NET.WinForms.Utils`.
 
 #### GMap.NET.Avalonia
 
@@ -86,11 +89,15 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 - Retired the metapackage from the release workflow. Use `GMap.NET.WinForms` for Windows Forms or `GMap.NET.WinPresentation` for WPF.
 
+#### GMap.NET.Utils
+
+- Renamed the utilities project and NuGet package to `GMap.NET.Utils`. Update package references from `GMap.NET.WinForms.Utils`.
+
 ## Version 2.2.3
 
-#### NuGet packages
+#### GMap.NET.Core
 
-- Embedded the project license, a PNG icon, and a readme in each NuGet package. Added framework placeholders to the Windows metapackage to match its dependency groups.
+- Fixed Google Satellite tile downloads by moving the satellite layer from the legacy imagery endpoint to the raster tile endpoint.
 
 #### GMap.NET.Blazor
 
@@ -99,9 +106,9 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - Added a provider selector to the Android demo. Google, Bing, and ArcGIS layers fetch raster tiles through GMap.NET.Core on the device.
 - The Android demo switches back to OpenStreetMap and keeps overlays visible if the selected Core provider returns no usable tiles on the initial load.
 
-#### GMap.NET.Core
+#### NuGet packages
 
-- Fixed Google Satellite tile downloads by moving the satellite layer from the legacy imagery endpoint to the raster tile endpoint.
+- Embedded the project license, a PNG icon, and a readme in each NuGet package. Added framework placeholders to the Windows metapackage to match its dependency groups.
 
 #### Validation
 
@@ -110,7 +117,19 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 ## Version 2.2.2
 
-#### GMap.NET.WebBlazor
+#### GMap.NET.Core
+
+- Added MapTiler Cloud Streets raster tiles with TileJSON configuration and attribution.
+- Added Mapbox Streets and Satellite raster tiles, including TileJSON attribution for Satellite.
+- Added Stadia Maps raster tiles for Stamen Toner, Terrain, and Watercolor with header-based API key authentication.
+- Added TomTom Orbis Streets and Satellite raster tiles through Map Display API v2.
+- Omitted URL query strings from tile diagnostics so API keys and access tokens are kept out of those messages.
+
+#### GMap.NET.Avalonia
+
+- The library and demo share the Avalonia package version from `Directory.Build.props`.
+
+#### GMap.NET.Blazor
 
 - Renamed the library, namespace, and NuGet package from `GMap.NET.Blazor` to `GMap.NET.WebBlazor`. Renamed the sample to `Demo.WebBlazor` and updated its static asset paths.
 - Included `GMap.NET.WebBlazor` in the NuGet release workflow with package-specific metadata, an embedded license, and a NuGet readme.
@@ -121,21 +140,9 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - Verified tile downloads around Barranquilla without configuring API credentials for classic Google Maps, Bing, ArcGIS World Street and World Topo, OpenStreetMap, OpenStreetMap GraphHopper, OpenCycleMap, and WikiMapia.
 - Verified overlay editing, routing, geocoding, export and reimport, and live transport in Edge. See the [Blazor Guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide).
 
-#### GMap.NET.Core
-
-- Added MapTiler Cloud Streets raster tiles with TileJSON configuration and attribution.
-- Added Mapbox Streets and Satellite raster tiles, including TileJSON attribution for Satellite.
-- Added Stadia Maps raster tiles for Stamen Toner, Terrain, and Watercolor with header-based API key authentication.
-- Added TomTom Orbis Streets and Satellite raster tiles through Map Display API v2.
-- Omitted URL query strings from tile diagnostics so API keys and access tokens are kept out of those messages.
-
-#### GMap.NET.WinForms.Utils
+#### GMap.NET.Utils
 
 - The encoded-polyline overload of `DumpRoute` uses the Core decoder. WinForms.Utils no longer requires the external `Polylines` package.
-
-#### GMap.NET.Avalonia
-
-- The library and demo share the Avalonia package version from `Directory.Build.props`.
 
 #### Demo configuration
 
@@ -155,26 +162,26 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - Updated `Newtonsoft.Json` to 13.0.4 and `SourceGear.sqlite3` to 3.53.4.
 - Updated `System.Data.SqlClient` to 4.9.1 for .NET 6 and later. .NET Core 3.x and .NET Standard 2.1 use 4.8.6 for runtime compatibility.
 
-#### GMap.NET.WinForms
-
-- Updated the Core dependency to 2.2.1, which provides the new Google Places and Routes integrations.
-
-#### GMap.NET.WinForms.Utils
-
-- Updated the Core and WinForms dependencies to 2.2.1.
-
-#### GMap.NET.WinPresentation
-
-- Updated the Core dependency to 2.2.1, which provides the new Google Places and Routes integrations.
-
 #### GMap.NET.Avalonia
 
 - Updated Avalonia to 0.10.22 in the library and demo, and updated `Tmds.DBus` to 0.95.2 in the library.
 - Updated the Core dependency to 2.2.1, which provides the new Google Places and Routes integrations.
 
+#### GMap.NET.WinForms
+
+- Updated the Core dependency to 2.2.1, which provides the new Google Places and Routes integrations.
+
+#### GMap.NET.WinPresentation
+
+- Updated the Core dependency to 2.2.1, which provides the new Google Places and Routes integrations.
+
 #### GMap.NET.Windows
 
 - Updated the Windows metapackage to depend on WinForms and WinPresentation 2.2.1.
+
+#### GMap.NET.Utils
+
+- Updated the Core and WinForms dependencies to 2.2.1.
 
 #### Integration tests
 
@@ -191,15 +198,16 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - Bing requests that carry credentials now use HTTPS. The bundled Bing key fallback is disabled by default. Supply your own key, or set `TryGetDefaultKey` to opt in to the fallback.
 - Replaced obsolete cryptographic provider constructors with `SHA1.Create()` and `TripleDES.Create()`, preserving provider IDs, cache hashes, and compatibility with existing encrypted data.
 
+#### GMap.NET.Avalonia
+
+- Added `OnEndDrag`, which fires once when an active map drag ends.
+- Updated tile rendering to display fallback imagery outside provider zoom ranges.
+
 #### GMap.NET.WinForms
 
 - Added `OnEndDrag`, which fires once when an active map drag ends.
 - Updated tile rendering to display fallback imagery outside provider zoom ranges.
 - Declared the intentional hiding of `DefaultStroke` in `GMapBaloonToolTip` to resolve compiler warning `CS0108`.
-
-#### GMap.NET.WinForms.Utils
-
-- Updated the Core and WinForms dependencies to 2.2.0.
 
 #### GMap.NET.WinPresentation
 
@@ -207,14 +215,13 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - Updated tile rendering to display fallback imagery outside provider zoom ranges.
 - Fixed long routes disappearing at high zoom by clipping route geometry to the visible area.
 
-#### GMap.NET.Avalonia
-
-- Added `OnEndDrag`, which fires once when an active map drag ends.
-- Updated tile rendering to display fallback imagery outside provider zoom ranges.
-
 #### GMap.NET.Windows
 
 - Updated the Windows metapackage to depend on WinForms and WinPresentation 2.2.0.
+
+#### GMap.NET.Utils
+
+- Updated the Core and WinForms dependencies to 2.2.0.
 
 ## Version 2.1.9
 
@@ -226,21 +233,21 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - OpenStreetMap and GraphHopper geocoding encode reserved characters in search terms. SQLite tile cache writes report failure when the cache is uninitialized.
 - Google and GraphHopper integration tests read API keys from `GMAP_TEST_GOOGLE_API_KEY` and `GMAP_TEST_GRAPHHOPPER_API_KEY`, respectively.
 
+#### GMap.NET.Avalonia
+
+- Updated `SkiaSharp` and its native assets to 2.88.9, `System.Drawing.Common` to 4.7.3, and `Tmds.DBus` to 0.92.0 to address known security advisories.
+
 #### GMap.NET.WinForms
 
 - The Windows Forms demo now inherits the correct SQLite version for each target from GMap.NET.Core. It explicitly uses the Windows Forms `MethodInvoker` delegate and removes the startup diagnostics that cloned overlays with `BinaryFormatter`.
 
-#### GMap.NET.WinForms.Utils
+#### GMap.NET.Utils
 
 ##### LINQPad 5 compatibility
 
 - Verified that `DumpMarkers` and the coordinate overload of `DumpRoute` share a named map panel in LINQPad 5 with the .NET Framework 4.8 build. The test used the local tile cache.
 - See [Getting Started](https://github.com/judero01col/GMap.NET/wiki/Getting-Started#use-the-map-in-linqpad-5) for direct DLL setup.
 - In 2.1.9, the encoded-polyline overload of `DumpRoute` throws `FileLoadException` (`0x80131044`) on .NET Framework because `Polylines.dll` lacks a strong name.
-
-#### GMap.NET.Avalonia
-
-- Updated `SkiaSharp` and its native assets to 2.88.9, `System.Drawing.Common` to 4.7.3, and `Tmds.DBus` to 0.92.0 to address known security advisories.
 
 #### Build notes
 
@@ -255,27 +262,27 @@ See [Building and Testing](https://github.com/judero01col/GMap.NET/wiki/Building
 - Updated to `System.Data.SQLite` 2.0.4 and `SourceGear.sqlite3` 3.53.3 for .NET Standard, .NET Core, and .NET 6–10. The .NET Framework targets use SQLite 1.0.117 to preserve Any CPU deployment.
 - Verified tile cache writes and reads and MBTiles metadata and tile reads on Windows x64 with .NET Core 3.1 and .NET 10.
 
+#### GMap.NET.Avalonia
+
+- Added Windows targets for .NET 8, 9, and 10, including the previously missing .NET 8 and .NET 9 targets.
+
 #### GMap.NET.WinForms
 
 - Added Windows targets for .NET 8, 9, and 10.
 - Declared designer serialization explicitly for the affected `GMapControl` properties, resolving `WFO1000` on .NET 9 and .NET 10 while preserving the existing designer behavior.
 
-#### GMap.NET.WinForms.Utils
-
-- Added Windows targets for .NET 8, 9, and 10.
-
 #### GMap.NET.WinPresentation
 
 - Added Windows targets for .NET 8, 9, and 10.
-
-#### GMap.NET.Avalonia
-
-- Added Windows targets for .NET 8, 9, and 10, including the previously missing .NET 8 and .NET 9 targets.
 
 #### GMap.NET.Windows
 
 - Added Windows targets for .NET 8, 9, and 10.
 - Updated the Windows metapackage to depend on WinForms and WinPresentation 2.1.8.
+
+#### GMap.NET.Utils
+
+- Added Windows targets for .NET 8, 9, and 10.
 
 #### Build notes
 
@@ -287,19 +294,15 @@ See [Building and Testing](https://github.com/judero01col/GMap.NET/wiki/Building
 
 - Added support for .NET 5, 6, and 7.
 
+#### GMap.NET.Avalonia
+
+- Added modern .NET support through .NET 7.
+
 #### GMap.NET.WinForms
 
 - Added modern .NET support through .NET 7.
 
-#### GMap.NET.WinForms.Utils
-
-- Added modern .NET support through .NET 7.
-
 #### GMap.NET.WinPresentation
-
-- Added modern .NET support through .NET 7.
-
-#### GMap.NET.Avalonia
 
 - Added modern .NET support through .NET 7.
 
@@ -307,130 +310,164 @@ See [Building and Testing](https://github.com/judero01col/GMap.NET/wiki/Building
 
 - Updated the Windows metapackage to depend on WinForms and WinPresentation 2.1.7.
 
+#### GMap.NET.Utils
+
+- Added modern .NET support through .NET 7.
+
 ## Version 2.1.6
 
 #### GMap.NET.Core
+
 - New Provider OpenStreetMapGraphHopper
 - Fix OpenStreetMap GetRoute
 - .Net Framework 4.6, 4.7, 4.8 support added
 - .Net Core 3.1, 5.0, 6.0 support added
 
-#### GMap.NET.WinForms
-- Insert and IndexOf are implemented in ObservableCollection
-- .Net Framework 4.6, 4.7, 4.8 support added
-- .Net Core 3.1, 5.0, 6.0 support added
-
-#### GMap.NET.Windows Forms Utils 
-- Added `DumpMarkers` and `DumpRoute` extensions for LINQPad result panes.
-
-#### GMap.NET.WinPresentation
-- .Net Framework 4.6, 4.7, 4.8 support added
-- .Net Core 3.1, 5.0, 6.0 support added
-
 #### GMap.NET.Avalonia
+
 - .Net Framework 4.7, 4.8 support added
 - .Net Core 3.1, 5.0, 6.0 support added
 - New GMap.NET.WinAvalonia library
 
+#### GMap.NET.WinForms
+
+- Insert and IndexOf are implemented in ObservableCollection
+- .Net Framework 4.6, 4.7, 4.8 support added
+- .Net Core 3.1, 5.0, 6.0 support added
+
+#### GMap.NET.WinPresentation
+
+- .Net Framework 4.6, 4.7, 4.8 support added
+- .Net Core 3.1, 5.0, 6.0 support added
+
+#### GMap.NET.Utils
+
+- Added `DumpMarkers` and `DumpRoute` extensions for LINQPad result panes.
+
 ## Version 2.1.1
 
 #### GMap.NET.Core
-- .Net 6.0 support added
 
-#### GMap.NET.WinForms
-- .Net 6.0 support added
-
-#### GMap.NET.WinPresentation
 - .Net 6.0 support added
 
 #### GMap.NET.Avalonia
+
 - .Net 6.0 support added
 - New GMap.NET.WinAvalonia library
+
+#### GMap.NET.WinForms
+
+- .Net 6.0 support added
+
+#### GMap.NET.WinPresentation
+
+- .Net 6.0 support added
 
 ## Version 2.0.3
 
 #### GMap.NET.Core
+
 - .Net 5.0 support added
 
 #### GMap.NET.WinForms
+
 - .Net 5.0 support added
 
 #### GMap.NET.WinPresentation
+
 - .Net 5.0 support added
 
 ## Version 2.0.2
 
 #### GMap.NET.Core
+
 - .Net Core 3.0 support added
 
 #### GMap.NET.WinForms
+
 - Fixes, improvements and optimization
 
 #### GMap.NET.WinPresentation
+
 - Fixes, improvements and optimization
 
 ## Version 2.0.2
 
 #### GMap.NET.Core
+
 - Fixes, improvements and optimization
 
 #### GMap.NET.WinForms
+
 - Fixes, improvements and optimization
 
 #### GMap.NET.WinPresentation
+
 - Fixes, improvements and optimization
 
 ## Version 2.0.1
 
 #### GMap.NET.Core
+
 - New Lantmateriet Map Provider (SwedenMapAlternative) : Pseudo Mercator (EPSG:3857) instead of SWEREF99 (EPSG:3006) (Contributed by @jokubokla)
 - Support sending X-Yours-Client header via OSMProvider (Contributed by @shrayasr)
 
 #### GMap.NET.WinForms
+
 - None
 
 #### GMap.NET.WinPresentation
+
 - None
 
 ## Version 2.0.0
 
 #### GMap.NET.Core
+
 -  Pocket PC support removed (Contributed by @zgabi)
 
 #### GMap.NET.WinForms
+
 -  Pocket PC support removed (Contributed by @zgabi)
 
 #### GMap.NET.WinPresentation
+
 -  Pocket PC support removed (Contributed by @zgabi)
 
 ## Version 1.9.9.5
 
 #### GMap.NET.Core
+
 - None
 
 #### GMap.NET.WinForms
+
 - Add event OnMapClick
 - Add event OnMapDoubleClick
 
 #### GMap.NET.WinPresentation
+
 - None
 
 ## Version 1.9.9
 
-#### GMap.NET
-Project converted to .NET Core 3.0 (Contributed by @zgabi)
-
 #### GMap.NET.Core
+
 - Add default image proxy class. (Contributed by @zgabi)
 - Added decode and encode polyline methods in the PureProjection class
 - Code organization
 
 #### GMap.NET.WinForms
+
 - Add event OnMapClick
 
 #### GMap.NET.WinPresentation
+
 - Adding an additional check if any Mouse button is being pressed on OnMouseMove event on GMapControl before calling BeginDrag
 code formatting. (Contributed by @zgabi)
+
+#### GMap.NET
+Project converted to .NET Core 3.0 (Contributed by @zgabi)
 
 ## Version 1.9.7.2
 
@@ -441,15 +478,19 @@ Library migrated to .Net Core and published new Nuget packages.
 
 ## Version 1.9.7
 
-#### GMap.NET.WindowsCore
+#### GMap.NET.Core
+
 - Correct spelling 'Sattelite' to 'Satellite' throughout. (Contributed by @zgabi)
 - Updated Sweden Map Url. (Contributed by @zgabi)
 - Google Maps: Change HTTP to HTTPS. (Contributed by @zgabi)
 - Change Czech/CzechTuristMapProvider URL to a working one. (Contributed by @zgabi)
 
-#### GMap.NET.WindowsForms
+#### GMap.NET.WinForms
 
-#### GMap.NET.WindowsPresentation
+
+
+#### GMap.NET.WinPresentation
+
 - Adding an additional check if any Mouse button is being pressed on OnMouseMove event on GMapControl before calling BeginDrag
 code formatting. (Contributed by @zgabi)
 
@@ -467,30 +508,42 @@ code formatting. (Contributed by @zgabi)
 
 ## Version 1.9.4
 
-#### GMap.NET.Windows Forms
+#### GMap.NET.WinForms
+
 - A bit nicer representationof the map scale info. (Contributed by @DrSeuthberg)
 
 ## Version 1.9.3
 
-### GMap.NET.Windows Core
+#### GMap.NET.Core
+
 - Connection error correction with OpenStreetMap provider. (Contributed by @jbavay)
 - Brings distance rounding in line with the Overpass Ways length OSM. (Contributed by @rododevr)
 - Event was added for notification of exceptions and errors. (Contributed by @DrSeuthberg)
-#### GMap.NET.Windows Forms
+
+#### GMap.NET.WinForms
+
 - GMapOverlay - ensure tooltip is on top of all objects of all overlays (Contributed by @DrSeuthberg)
-#### GMap.NET.WindowsPresentation
+
+#### GMap.NET.WinPresentation
+
 - Added methods that allow for background rendering of WPF map controls. (Contributed by @chrisg32)
 
 ## Version 1.9.2
-### GMap.NET.Windows Core
+
+#### GMap.NET.Core
+
 - Fix Minor
 
 ## Version 1.9.1
-### GMap.NET.Windows Core
+
+#### GMap.NET.Core
+
 Custom MapProvider Add
 
 ## Version 1.9.0
-### GMap.NET.Windows Core
+
+#### GMap.NET.Core
+
 - Compatibility with Framework 4.0
 - New Constructor GMapRoute(MapRoute oRoute)
 - New UMP-pcPL Map Provided Added (Contributed by lukaszkn)
@@ -498,40 +551,56 @@ Custom MapProvider Add
 - Routing instructions for OpenStreetMap
 - Added TTL cache in GMapProvider, GeocodingProvider, RoutingProvider, DirectionsProvider, RoadsProvider
 - Reimplement multi-touch method (Contributed by bymindzz)
-### GMap.NET.Windows Forms
+
+#### GMap.NET.WinForms
+
 - Added IsZoomSignificant and IsHitTestVisible to overlay
-### GMap.NET.WindowsPresentation
+
+#### GMap.NET.WinPresentation
+
 - Moved CreateRoutePath, CreatePolygonPath
 - Regenerate Shape fix
 
 ## Version 1.8.8
-### GMap.NET.Windows Core
+
+#### GMap.NET.Core
+
 - RoadsProvider Implementation
 - Fixed GetDirections of DirectionsProvider
 - Message return and error code of the GetRote method of DirectionsProvider
 - Call Interface GeocodingProvider, DirectionsProvider, RoutingProvider from GMapControl
 - Primary cache error correction of RoutingProvider, DirectionsProvider, GeocodingProvider
 - Correction of duration field of the OpenStreetMap provider
-### GMap.NET.Windows Forms
+
+#### GMap.NET.WinForms
+
 - Correction of error event double click  the GMapControl
 
 ## Version 1.8.7
-### GMap.NET.Windows Core
+
+#### GMap.NET.Core
+
 - Call Interface GeocodingProvider, DirectionsProvider, RoutingProvider from GMapControl
 - Primary cache error correction of RoutingProvider, DirectionsProvider, GeocodingProvider
 - Correction of duration field of the OpenStreetMap provider
-### GMap.NET.Windows Forms
+
+#### GMap.NET.WinForms
+
 - Correction of error event double click  the GMapControl
 
 ## Version 1.8.5
-### GMap.NET.Windows Core
+
+#### GMap.NET.Core
+
 - Added time to live cache (BingMapProvider and GoogleMapProvider).
 - Added Mouse double click event on Marker Polygon and Route
 - Added Provider Bing Ordnance Survey (UK) 
 - Added Methods to calculate distances from routes
 - Set virtual keyword to RoutingProvider methods
 - Check if a given point is within the given point based map boundary
-### GMap.NET.Windows Presentation
+
+#### GMap.NET.WinPresentation
+
 - Wpf control for binding
 - Adding CenterPosition Dependency Property which allows us to easily update map position based on position
 - Adding an additional check if any Mouse button is being pressed on OnMouseMove event on GMapControl.cs before calling BeginDrag
@@ -541,4 +610,3 @@ Custom MapProvider Add
 - Added multi touch code via manipulation events to handle any number of touch events. 
 - Panning via single touch and pinch/zoom effect handled for greater than or equal to 2 points. 
 - Created dependency propertiy for MultiTouchEnabled so it can be configured via xaml
-
