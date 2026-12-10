@@ -12,7 +12,7 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         using var settings = FileSystem.OpenAppPackageFileAsync("appsettings.json").GetAwaiter().GetResult();
         builder.Configuration.AddJsonStream(settings);
-#if DEBUG
+#if HAS_DEVELOPMENT_SETTINGS
         using var developmentSettings = FileSystem.OpenAppPackageFileAsync("appsettings.Development.json").GetAwaiter().GetResult();
         builder.Configuration.AddJsonStream(developmentSettings);
 #endif

@@ -6,6 +6,6 @@
           CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="$(MSBuildThisFileDirectory)../Demo.WebBlazor/appsettings.Development.json" Link="appsettings.Development.json"
           CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never"
-          Condition="'$(Configuration)' == 'Debug'" />
+          Condition="'$(Configuration)' == 'Debug' And Exists('$(MSBuildThisFileDirectory)../Demo.WebBlazor/appsettings.Development.json')" />
   </ItemGroup>
 </Project>

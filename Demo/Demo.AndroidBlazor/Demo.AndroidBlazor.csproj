@@ -16,6 +16,10 @@
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug' And Exists('../Demo.WebBlazor/appsettings.Development.json')">
+    <DevelopmentSettingsAsset>../Demo.WebBlazor/appsettings.Development.json</DevelopmentSettingsAsset>
+    <DefineConstants>$(DefineConstants);HAS_DEVELOPMENT_SETTINGS</DefineConstants>
+  </PropertyGroup>
   <PropertyGroup>
     <MauiVersion Condition="'$(TargetFramework)' == 'net8.0-android'">8.0.80</MauiVersion>
     <MauiVersion Condition="'$(TargetFramework)' == 'net9.0-android'">9.0.120</MauiVersion>
@@ -31,8 +35,8 @@
   </ItemGroup>
   <ItemGroup>
     <MauiAsset Include="../Demo.WebBlazor/appsettings.json" LogicalName="appsettings.json" />
-    <MauiAsset Include="../Demo.WebBlazor/appsettings.Development.json" LogicalName="appsettings.Development.json"
-               Condition="'$(Configuration)' == 'Debug'" />
+    <MauiAsset Include="$(DevelopmentSettingsAsset)" LogicalName="appsettings.Development.json"
+               Condition="'$(DevelopmentSettingsAsset)' != ''" />
     <ProjectReference Include="../../GMap.NET/GMap.NET.Blazor/GMap.NET.Blazor.csproj" />
     <ProjectReference Include="../../GMap.NET/GMap.NET.Core/GMap.NET.Core.csproj" />
   </ItemGroup>
