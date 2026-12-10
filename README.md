@@ -27,21 +27,8 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - [Configuring Map Providers](https://github.com/judero01col/GMap.NET/wiki/Configuring-Map-Providers)
 - [Routing and Location Services](https://github.com/judero01col/GMap.NET/wiki/Routing-and-Location-Services)
 - [Blazor Guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide)
+- [Running the Blazor demos](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide#running-the-blazor-demos)
 - [Building and Testing](https://github.com/judero01col/GMap.NET/wiki/Building-and-Testing)
-
-## Running the Blazor demos
-
-Build the web demo with the .NET 10 SDK or later. Install the ASP.NET Core runtime for the target you want to run, then choose `net6.0`, `net7.0`, `net8.0`, `net9.0`, or `net10.0`.
-
-```powershell
-dotnet run --project Demo/Demo.WebBlazor --framework net8.0
-```
-
-The Android demo defaults to .NET 10. To build for an earlier target, select a .NET SDK with the corresponding MAUI Android workload, verify the SDK with `dotnet --version`, and pass `AndroidDemoFramework`. This also selects the matching target for the Core and Blazor project references. The .NET 7 SDK with its MAUI Android workload and JDK 11 can build the .NET 6 and 7 targets.
-
-```powershell
-dotnet build Demo/Demo.AndroidBlazor -p:AndroidDemoFramework=net8.0
-```
 
 # Release Notes
 
