@@ -45,18 +45,27 @@ dotnet build Demo/Demo.AndroidBlazor -p:AndroidDemoFramework=net8.0
 
 # Release Notes
 
-## Unreleased
+## Version 2.2.5
+
+#### GMap.NET.Blazor
 
 - Added `GMapControl`, `GMapImage`, `GMapMarker`, `GMapPolygon`, and `GMapRoute` for Blazor. The control accepts Core coordinates and Web Mercator providers, and can display geographic image overlays, markers, polygons, and routes.
-- Migrated the Android and web demos to `GMapControl`. The Android demo loads Core provider tiles through the control, and the web demo retains its offline cache and map data format.
-- Added .NET 6, 7, 8, and 9 targets to both Blazor demos alongside .NET 10. The web demo uses Blazor Server across these targets.
-- Verified that the web demo starts on .NET 6 through .NET 10 and that the Android demo produces a signed debug APK for each target. On .NET 6, verified the web map controls and the MBTiles cache in Edge.
 - Added a package dependency from `GMap.NET.Blazor` to `GMap.NET.Core`.
+- Added .NET 6, 7, 8, and 9 targets alongside .NET 10.
 - For a Blazor Web App, set the interactive render mode on the page that contains `GMapControl`. Resolve the Core provider within that page so its instance and credentials stay on the host.
+
+#### Blazor demos
+
+- Migrated both demos to `GMapControl` and added .NET 6, 7, 8, and 9 targets alongside .NET 10. The Android demo loads Core provider tiles through the control. The web demo uses Blazor Server and retains its offline cache and map data format.
+- Split the web demo controls into panels on either side of the map on wide screens. On smaller screens, the controls appear below the map.
+- Verified web startup and signed debug APK builds for .NET 6 through .NET 10. Tested the web controls and MBTiles cache in Edge on .NET 6.
+
+#### GMap.NET.Core
 
 - Checked tile retrieval across the 97 Core provider entries on .NET 10 with default settings. Twenty-six returned a raster image over the network, and MBTiles returned a raster image from a local test file. Forty-four returned an error or no image for the sampled coordinates. Twenty-six entries were ineligible for the network probe because they require configuration or have no raster layer.
 
-- Added .NET 6, 7, 8, and 9 targets to `GMap.NET.Blazor` alongside .NET 10.
+#### NuGet packages
+
 - Consolidated the repository documentation into the root README and verified that all six NuGet packages embed one copy of it.
 
 ## Version 2.2.4

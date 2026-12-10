@@ -9,7 +9,7 @@
     <Title>GMap.NET.Blazor</Title>
     <Description>Interactive Leaflet maps for Blazor on .NET 6 through .NET 10, including .NET MAUI Blazor Hybrid. Supports raster tile layers, markers, routes, polygons, and map events.</Description>
     <PackageTags>blazor;aspnetcore;leaflet;maps;gis;raster-tiles</PackageTags>
-    <PackageReleaseNotes>Added targets for .NET 6, 7, 8, and 9.</PackageReleaseNotes>
+    <PackageReleaseNotes>Added GMapControl and geographic image, marker, polygon, and route overlays. Uses GMap.NET.Core providers and supports .NET 6 through .NET 10.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../GMap.NET.Core/GMap.NET.Core.csproj" />

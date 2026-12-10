@@ -7,7 +7,7 @@
         <Nullable>enable</Nullable>
         <LangVersion>default</LangVersion>
         <TargetFrameworks>net461;net462;net47;net471;net472;net48;net481;netcoreapp3.0;netcoreapp3.1;net6.0-windows;net7.0-windows;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>
-        <PackageReleaseNotes>Renamed the NuGet package from GMap.NET.WinAvalonia to GMap.NET.Avalonia. Updated the Core dependency to 2.2.4.</PackageReleaseNotes>
+        <PackageReleaseNotes>Updated the GMap.NET.Core dependency to 2.2.5.</PackageReleaseNotes>
     </PropertyGroup>
 
   <ItemGroup>

@@ -9,7 +9,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <DefineConstants>ContinuesMapNo;$(DefineConstants)</DefineConstants>
     
-    <PackageReleaseNotes>Updated the GMap.NET.Core dependency to 2.2.4.</PackageReleaseNotes>
+    <PackageReleaseNotes>Updated the GMap.NET.Core dependency to 2.2.5.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
