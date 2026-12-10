@@ -23,7 +23,6 @@ namespace Sample3
             MapGoogleHybrid.MapProvider = GMapProviders.GoogleHybridMap;
             MapGoogleTerrain.MapProvider = GMapProviders.GoogleTerrainMap;
 
-            MapYahooHybrid.MapProvider = GMapProviders.YahooHybridMap;
 
             MapYandexMapRuHybrid.MapProvider = GMapProviders.YandexHybridMap;
             MapYandexRu.MapProvider = GMapProviders.YandexMap;

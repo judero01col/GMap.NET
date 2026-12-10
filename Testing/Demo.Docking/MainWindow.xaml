@@ -24,13 +24,6 @@
                         </ad:DocumentContent>
                     </ad:DocumentPane>
                     <ad:DocumentPane SelectedIndex="0">
-                        <ad:DocumentContent Title="   Yahoo! Hybrid   ">
-                            <map:GMapControl x:Name="MapYahooHybrid" Loaded="GMapControl_Loaded" MinZoom="1"
-                                             MaxZoom="17" Zoom="3" OnMapDrag="OnMapDrag"
-                                             OnMapZoomChanged="OnMapZoomChanged" />
-                        </ad:DocumentContent>
-                    </ad:DocumentPane>
-                    <ad:DocumentPane SelectedIndex="0">
                         <ad:DocumentContent Title="   OpenStreetMap   ">
                             <map:GMapControl x:Name="MapOpenStreet" Loaded="GMapControl_Loaded" MinZoom="1"
                                              MaxZoom="17" Zoom="3" OnMapDrag="OnMapDrag"

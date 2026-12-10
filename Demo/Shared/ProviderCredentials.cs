@@ -30,8 +30,6 @@ namespace Demo
                         break;
                     case AzureMapProviderBase azure:
                         return Required("AzureSubscriptionKey", key => azure.SubscriptionKey = key);
-                    case CloudMadeMapProvider cloudMade:
-                        return Required("CloudMadeApiKey", key => cloudMade.Key = key);
                     case MapboxMapProvider mapbox:
                         return Required("MapboxAccessToken", mapbox.Configure);
                     case MapTilerStreetsMapProvider mapTiler:

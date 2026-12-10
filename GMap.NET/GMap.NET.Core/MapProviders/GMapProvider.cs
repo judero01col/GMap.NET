@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -59,14 +59,6 @@ namespace GMap.NET.MapProviders
         public static readonly OpenStreetMapGraphHopperProvider OpenStreetMapGraphHopper = OpenStreetMapGraphHopperProvider.Instance;
         public static readonly OpenSeaMapHybridProvider OpenSeaMapHybrid = OpenSeaMapHybridProvider.Instance;
 
-    #if OpenStreetOsm
-        public static readonly OpenStreetOsmProvider OpenStreetOsm = OpenStreetOsmProvider.Instance;
-    #endif
-
-    #if OpenStreetMapSurfer
-        public static readonly OpenStreetMapSurferProvider OpenStreetMapSurfer = OpenStreetMapSurferProvider.Instance;
-        public static readonly OpenStreetMapSurferTerrainProvider OpenStreetMapSurferTerrain = OpenStreetMapSurferTerrainProvider.Instance;
-    #endif
 
         public static readonly WikiMapiaMapProvider WikiMapiaMap = WikiMapiaMapProvider.Instance;
 
@@ -74,9 +66,6 @@ namespace GMap.NET.MapProviders
         public static readonly BingSatelliteMapProvider BingSatelliteMap = BingSatelliteMapProvider.Instance;
         public static readonly BingHybridMapProvider BingHybridMap = BingHybridMapProvider.Instance;
         public static readonly BingOSMapProvider BingOSMap = BingOSMapProvider.Instance;
-
-        public static readonly YahooSatelliteMapProvider YahooSatelliteMap = YahooSatelliteMapProvider.Instance;
-        public static readonly YahooHybridMapProvider YahooHybridMap = YahooHybridMapProvider.Instance;
 
         public static readonly GoogleMapProvider GoogleMap = GoogleMapProvider.Instance;
         public static readonly GoogleSatelliteMapProvider GoogleSatelliteMap = GoogleSatelliteMapProvider.Instance;
@@ -103,13 +92,17 @@ namespace GMap.NET.MapProviders
 
         public static readonly NearMapProvider NearMap = NearMapProvider.Instance;
         public static readonly MapTilerStreetsMapProvider MapTilerStreets = MapTilerStreetsMapProvider.Instance;
+
         public static readonly MapboxMapProvider MapboxStreets = MapboxMapProvider.Streets;
         public static readonly MapboxMapProvider MapboxSatellite = MapboxMapProvider.Satellite;
+
         public static readonly StadiaMapProvider StadiaStamenToner = StadiaMapProvider.StamenToner;
         public static readonly StadiaMapProvider StadiaStamenTerrain = StadiaMapProvider.StamenTerrain;
         public static readonly StadiaMapProvider StadiaStamenWatercolor = StadiaMapProvider.StamenWatercolor;
+
         public static readonly TomTomMapProvider TomTomStreets = TomTomMapProvider.Streets;
         public static readonly TomTomMapProvider TomTomSatellite = TomTomMapProvider.Satellite;
+
         public static readonly NearSatelliteMapProvider NearSatelliteMap = NearSatelliteMapProvider.Instance;
         public static readonly NearHybridMapProvider NearHybridMap = NearHybridMapProvider.Instance;
 
@@ -136,8 +129,6 @@ namespace GMap.NET.MapProviders
         public static readonly MapBenderWMSProvider MapBenderWMSdemoMap = MapBenderWMSProvider.Instance;
 
         public static readonly TurkeyMapProvider TurkeyMap = TurkeyMapProvider.Instance;
-
-        public static readonly CloudMadeMapProvider CloudMadeMap = CloudMadeMapProvider.Instance;
 
         public static readonly SpainMapProvider SpainMap = SpainMapProvider.Instance;
 
@@ -187,8 +178,6 @@ namespace GMap.NET.MapProviders
         {
             get;
         }
-
-        //public static OpenStreetMapGraphHopperProvider OpenStreetMapGraphHopperProvider => openStreetMapGraphHopperProvider;
 
         static Dictionary<Guid, GMapProvider> Hash;
 

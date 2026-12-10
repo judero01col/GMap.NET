@@ -79,11 +79,6 @@ public sealed class DemoMap
             return Unavailable("Requires a different map projection");
         }
 
-        if (provider is YahooMapProviderBase)
-        {
-            return Unavailable("Uses legacy embedded tile credentials");
-        }
-
         var credentialIssue = ProviderCredentials.Configure(provider, name => settings[name] ?? "");
         if (credentialIssue.Length != 0)
         {
