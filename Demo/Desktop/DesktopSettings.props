@@ -1,7 +1,7 @@
 <Project>
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)DesktopSettings.cs" Link="DesktopSettings.cs" />
-    <None Include="$(MSBuildThisFileDirectory)appsettings.json" Link="appsettings.json"
+    <None Include="$(MSBuildThisFileDirectory)../Demo.WebBlazor/appsettings.json" Link="appsettings.json"
           CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="$(MSBuildThisFileDirectory)appsettings.Local.json" Link="appsettings.Local.json"
           CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never"

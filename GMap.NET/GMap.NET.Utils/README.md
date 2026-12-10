@@ -16,6 +16,7 @@ stops.DumpRoute(stop => stop, panel: "Barranquilla");
 
 - [GMap.NET Github](https://github.com/judero01col/GMap.NET)
 - [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki)
+- [GMap.NET.Utils LINQPad guide](https://github.com/judero01col/GMap.NET/wiki/Utils-Guide)
 - [Configuring Map Providers](https://github.com/judero01col/GMap.NET/wiki/Configuring-Map-Providers)
 - [Routing and Location Services](https://github.com/judero01col/GMap.NET/wiki/Routing-and-Location-Services)
 
