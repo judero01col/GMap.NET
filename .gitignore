@@ -239,5 +239,3 @@ ModelManifest.xml
 .fake/
 /Testing/MvcMapFusion/Views/Shared/LeafletJS
 packages/
-/Demo/Demo.WebBlazor/appsettings.Development.json
-/Demo/Desktop/appsettings.Local.json
