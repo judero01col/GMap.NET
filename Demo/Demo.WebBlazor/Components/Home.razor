@@ -13,7 +13,7 @@
     </section>
 
     <div class="map-workspace">
-        <aside class="sidebar" aria-label="Map controls">
+        <aside class="sidebar sidebar-left" aria-label="Map display and search">
             <section>
                 <label class="provider-label" for="map-provider">Map provider</label>
                 <select id="map-provider" value="@_providerId" @onchange="ChangeProvider">
@@ -50,6 +50,44 @@
                     <button class="outline" @onclick='() => Command("reload")'>Reload tiles</button>
                 </div>
             </details>
+            <details>
+                <summary>Tile cache and area</summary>
+                <div class="form-fields">
+                    <button class="outline" @onclick="BeginArea">Select area</button>
+                    <button class="outline" disabled="@(_area is null && !_selectingArea)" @onclick="ClearArea">Clear area</button>
+                    <label>MBTiles tile access
+                        <select @bind="_cacheMode" disabled="@(!OfflineAvailable)">
+                            <option value="server">Server only</option>
+                            <option value="cache">Server and browser cache</option>
+                            <option value="offline">Browser cache only</option>
+                        </select>
+                    </label>
+                    <label class="switch-row">Cache routing results <input type="checkbox" @bind="_cacheRoutes" /></label>
+                    <label class="switch-row">Cache geocoding results <input type="checkbox" @bind="_cachePlaces" /></label>
+                    <button disabled="@(!OfflineAvailable || _area is null || _busy)" @onclick='() => Command("prefetch", _area)'>Prefetch selected area</button>
+                    <button class="outline" disabled="@_busy" @onclick='() => Command("clearCache")'>Clear browser tile cache</button>
+                    <button class="outline" disabled="@(!OfflineAvailable || _busy)" @onclick='() => Command("exportCache")'>Export tile cache</button>
+                    <label>Import tile cache file <input id="tile-import" type="file" accept=".json,application/json" disabled="@(!OfflineAvailable)" /></label>
+                    <button class="outline" disabled="@(!OfflineAvailable || _busy)" @onclick='() => Command("importCache", "tile-import")'>Import tile cache</button>
+                </div>
+            </details>
+        </aside>
+
+        <section class="map-card" aria-label="Interactive map">
+            <GMapControl @ref="_map" Position="MapCenter" Zoom="MapZoom" TileLayer="SelectedLayer.Tiles!"
+                         CssClass="map-canvas" ContainerStyle="" Markers="VisibleMarkers" Routes="VisibleRoutes"
+                         Polygons="VisiblePolygons" CanDragMap="_canDrag"
+                         Interaction="Interaction" MapClicked="SelectPosition" CurrentMarkerDragged="MoveCurrentMarker"
+                         ViewChanged="UpdateView" LiveVehicleCountChanged="UpdateVehicleCount" />
+            <div class="map-footer"><span>@SelectedLayer.Name</span><span>Zoom @_viewport.Zoom · @FormatPosition(_position)</span></div>
+            <p class="map-status" role="status">@_status</p>
+            @if (_animation == "vilnius")
+            {
+                <p class="map-status" role="status">@_transportStatus</p>
+            }
+        </section>
+
+        <aside class="sidebar sidebar-right" aria-label="Overlays, routes and export">
             <details open>
                 <summary>Markers and polygons</summary>
                 <div class="form-fields">
@@ -92,27 +130,6 @@
                 </div>
             </details>
             <details>
-                <summary>Tile cache and area</summary>
-                <div class="form-fields">
-                    <button class="outline" @onclick="BeginArea">Select area</button>
-                    <button class="outline" disabled="@(_area is null && !_selectingArea)" @onclick="ClearArea">Clear area</button>
-                    <label>MBTiles tile access
-                        <select @bind="_cacheMode" disabled="@(!OfflineAvailable)">
-                            <option value="server">Server only</option>
-                            <option value="cache">Server and browser cache</option>
-                            <option value="offline">Browser cache only</option>
-                        </select>
-                    </label>
-                    <label class="switch-row">Cache routing results <input type="checkbox" @bind="_cacheRoutes" /></label>
-                    <label class="switch-row">Cache geocoding results <input type="checkbox" @bind="_cachePlaces" /></label>
-                    <button disabled="@(!OfflineAvailable || _area is null || _busy)" @onclick='() => Command("prefetch", _area)'>Prefetch selected area</button>
-                    <button class="outline" disabled="@_busy" @onclick='() => Command("clearCache")'>Clear browser tile cache</button>
-                    <button class="outline" disabled="@(!OfflineAvailable || _busy)" @onclick='() => Command("exportCache")'>Export tile cache</button>
-                    <label>Import tile cache file <input id="tile-import" type="file" accept=".json,application/json" disabled="@(!OfflineAvailable)" /></label>
-                    <button class="outline" disabled="@(!OfflineAvailable || _busy)" @onclick='() => Command("importCache", "tile-import")'>Import tile cache</button>
-                </div>
-            </details>
-            <details>
                 <summary>Export and animation</summary>
                 <div class="form-fields">
                     <button class="outline" disabled="@_busy" @onclick='() => Command("save")'>Save map image</button>
@@ -133,19 +150,5 @@
                 </div>
             </details>
         </aside>
-
-        <section class="map-card" aria-label="Interactive map">
-            <GMapControl @ref="_map" Position="MapCenter" Zoom="MapZoom" TileLayer="SelectedLayer.Tiles!"
-                         CssClass="map-canvas" ContainerStyle="" Markers="VisibleMarkers" Routes="VisibleRoutes"
-                         Polygons="VisiblePolygons" CanDragMap="_canDrag"
-                         Interaction="Interaction" MapClicked="SelectPosition" CurrentMarkerDragged="MoveCurrentMarker"
-                         ViewChanged="UpdateView" LiveVehicleCountChanged="UpdateVehicleCount" />
-            <div class="map-footer"><span>@SelectedLayer.Name</span><span>Zoom @_viewport.Zoom · @FormatPosition(_position)</span></div>
-            <p class="map-status" role="status">@_status</p>
-            @if (_animation == "vilnius")
-            {
-                <p class="map-status" role="status">@_transportStatus</p>
-            }
-        </section>
     </div>
 </main>
