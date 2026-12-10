@@ -17,11 +17,9 @@ public sealed class DemoMap
     private readonly Dictionary<Guid, GMapProvider[]> _tileSources = [];
     private readonly ConcurrentDictionary<Guid, Lazy<bool>> _initializations = new();
     private readonly object _mbTilesLock = new();
-    private readonly ILogger<DemoMap> _logger;
 
-    public DemoMap(IConfiguration configuration, IWebHostEnvironment environment, ILogger<DemoMap> logger)
+    public DemoMap(IConfiguration configuration, IWebHostEnvironment environment)
     {
-        _logger = logger;
         var settings = configuration.GetSection("MapTiles");
         var layers = GMapProviders.List.OrderBy(provider => provider.Name, StringComparer.OrdinalIgnoreCase)
             .Select(provider => CreateLayer(provider, settings, environment)).ToArray();
@@ -81,53 +79,23 @@ public sealed class DemoMap
             return Unavailable("Requires a different map projection");
         }
 
-        try
+        if (provider is YahooMapProviderBase)
         {
-            switch (provider)
-            {
-                case TomTomMapProvider tomTom:
-                    if (Configure("TomTomApiKey", tomTom.Configure) is { } tomTomReason) return Unavailable(tomTomReason);
-                    break;
-                case MapTilerStreetsMapProvider mapTiler:
-                    if (Configure("MapTilerApiKey", mapTiler.Configure) is { } mapTilerReason) return Unavailable(mapTilerReason);
-                    break;
-                case MapboxMapProvider mapbox:
-                    if (Configure("MapboxAccessToken", mapbox.Configure) is { } mapboxReason) return Unavailable(mapboxReason);
-                    break;
-                case StadiaMapProvider stadia:
-                    if (Configure("StadiaApiKey", stadia.Configure) is { } stadiaReason) return Unavailable(stadiaReason);
-                    break;
-                case AzureMapProviderBase azure:
-                    if (Configure("AzureSubscriptionKey", key => azure.SubscriptionKey = key) is { } azureReason)
-                        return Unavailable(azureReason);
-                    break;
-                case HereMapProviderBase here:
-                    var appId = settings["HereAppId"];
-                    var appCode = settings["HereAppCode"];
-                    if (string.IsNullOrWhiteSpace(appId) || string.IsNullOrWhiteSpace(appCode))
-                        return Unavailable("Set MapTiles:HereAppId and MapTiles:HereAppCode in appsettings.json");
-                    here.AppId = appId;
-                    here.AppCode = appCode;
-                    break;
-                case CloudMadeMapProvider cloudMade:
-                    if (Configure("CloudMadeApiKey", key => cloudMade.Key = key) is { } cloudMadeReason)
-                        return Unavailable(cloudMadeReason);
-                    break;
-                case YahooMapProviderBase:
-                    return Unavailable("Uses legacy embedded tile credentials");
-                case CustomMapProvider custom:
-                    var url = settings["CustomTileUrl"];
-                    if (string.IsNullOrWhiteSpace(url)) return Unavailable("Set MapTiles:CustomTileUrl in appsettings.json");
-                    if (!IsTileTemplate(url)) return Unavailable("Requires an HTTPS XYZ tile template");
-                    custom.CustomServerUrl = url;
-                    break;
-            }
+            return Unavailable("Uses legacy embedded tile credentials");
         }
-        catch (Exception exception) when (exception is WebException or FormatException
-            or InvalidOperationException or Newtonsoft.Json.JsonException)
+
+        var credentialIssue = ProviderCredentials.Configure(provider, name => settings[name] ?? "");
+        if (credentialIssue.Length != 0)
         {
-            _logger.LogWarning("Configuration failed for map provider {Provider}", provider.Name);
-            return Unavailable("Provider configuration could not be loaded");
+            return Unavailable(credentialIssue);
+        }
+
+        if (provider is CustomMapProvider custom)
+        {
+            var url = settings["CustomTileUrl"];
+            if (string.IsNullOrWhiteSpace(url)) return Unavailable("Set MapTiles:CustomTileUrl in appsettings.json");
+            if (!IsTileTemplate(url)) return Unavailable("Requires an HTTPS XYZ tile template");
+            custom.CustomServerUrl = url;
         }
 
         var overlays = provider.Overlays;
@@ -149,18 +117,6 @@ public sealed class DemoMap
             OverlayUrlTemplates = overlays.Skip(1).Select((_, index) => TileUrl(provider.Id, index + 1)).ToArray()
         };
         return new(provider.Id, provider.Name, layer, Barranquilla, 14);
-
-        string? Configure(string name, Action<string> configure)
-        {
-            var value = settings[name];
-            if (string.IsNullOrWhiteSpace(value))
-            {
-                return $"Set MapTiles:{name} in appsettings.json";
-            }
-
-            configure(value);
-            return null;
-        }
     }
 
     public void MapTiles(WebApplication app) =>

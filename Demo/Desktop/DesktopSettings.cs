@@ -12,10 +12,12 @@ namespace Demo
         {
             var defaults = ReadMapTiles("appsettings.json");
             var local = ReadMapTiles("appsettings.Local.json");
-            GMapProviders.GoogleMap.ApiKey = ReadKey("GoogleApiKey");
-            GMapProviders.OpenStreetMapGraphHopper.ApiKey = ReadKey("GraphHopperApiKey");
+            foreach (var provider in GMapProviders.List)
+            {
+                ProviderCredentials.Configure(provider, ReadSetting);
+            }
 
-            string ReadKey(string name) => ((string)(local[name] ?? defaults[name]) ?? "").Trim();
+            string ReadSetting(string name) => (string)(local[name] ?? defaults[name]) ?? "";
         }
 
         private static JObject ReadMapTiles(string fileName)

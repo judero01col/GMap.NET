@@ -12,11 +12,14 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         using var settings = FileSystem.OpenAppPackageFileAsync("appsettings.json").GetAwaiter().GetResult();
         builder.Configuration.AddJsonStream(settings);
-        var bingClientKey = builder.Configuration["MapTiles:BingClientKey"]?.Trim();
-        if (!string.IsNullOrEmpty(bingClientKey))
+        var mapTiles = builder.Configuration.GetSection("MapTiles");
+        foreach (var provider in new GMapProvider[]
         {
-            GMapProviders.BingMap.ClientKey = bingClientKey;
-            GMapProviders.BingSatelliteMap.ClientKey = bingClientKey;
+            GMapProviders.GoogleMap, GMapProviders.GoogleSatelliteMap,
+            GMapProviders.BingMap, GMapProviders.BingSatelliteMap
+        })
+        {
+            ProviderCredentials.Configure(provider, name => mapTiles[name] ?? "");
         }
 
         builder.UseMauiApp<MapApplication>();

@@ -11,4 +11,5 @@
     <ProjectReference Include="..\..\GMap.NET\GMap.NET.Blazor\GMap.NET.Blazor.csproj" />
     <ProjectReference Include="..\..\GMap.NET\GMap.NET.Core\GMap.NET.Core.csproj" />
   </ItemGroup>
+  <Import Project="../Shared/ProviderCredentials.props" />
 </Project>

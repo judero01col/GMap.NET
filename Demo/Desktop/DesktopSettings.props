@@ -1,4 +1,5 @@
 <Project>
+  <Import Project="../Shared/ProviderCredentials.props" />
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)DesktopSettings.cs" Link="DesktopSettings.cs" />
     <None Include="$(MSBuildThisFileDirectory)../Demo.WebBlazor/appsettings.json" Link="appsettings.json"
