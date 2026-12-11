@@ -34,6 +34,24 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 ## Unreleased
 
+#### GMap.NET.Core
+
+- Added `GMapProvider.Capabilities` and `Supports` to discover which services a provider implements. Added shared contracts for place search, traffic incidents, and traffic flow. Traffic tile layers are advertised separately from traffic data services.
+- **Azure Maps** added route calculation, turn-by-turn directions, forward and reverse geocoding, POI search, and traffic incidents. The existing raster and traffic tile layers remain available. These integrations use `AzureSubscriptionKey`. [Azure Maps REST API](https://learn.microsoft.com/en-us/azure/azure-maps/rest-api-azure-maps)
+- **ArcGIS** added routing, directions, geocoding, road snapping, and place search to the World layers. Added `GMapProviders.ArcGIS_World_Imagery_Map` and removed five legacy layers: DarbAE, Imagery World 2D, Shaded Relief World 2D, StreetMap World 2D, and Topo US 2D.
+- **HERE and TomTom** added routing, directions, geocoding, road snapping, place search, traffic incidents, and traffic flow. HERE directions decode the Flexible Polyline format.
+- **Mapbox** added routing, directions, geocoding, road snapping, and place search. **Bing Maps** extended its existing routing and geocoding with directions, road snapping, place search, and traffic incidents.
+- **OpenStreetMap** added directions, road snapping, and place search. **Yandex** added routing, directions, geocoding, and place search. **Google Maps** exposes its existing place search through the shared interface.
+- Extended the offline suite with sample service responses and provider capability checks.
+
+#### GMap.NET.Avalonia, GMap.NET.WinForms, and GMap.NET.WinPresentation
+
+- The map controls now expose `Capabilities` and service interfaces for the selected provider. An unavailable interface returns `null`. Applications that need to use a different provider for an operation can select that provider explicitly.
+
+#### GMap.NET.Blazor
+
+- `GMapControl.Capabilities` exposes the capabilities of the selected provider.
+
 #### GMap.NET.Utils
 
 - Fixed NuGet warning `NU1701` on modern .NET by switching to the compile-time `LINQPad.Reference` package. Utils uses the panel API supplied by LINQPad at runtime.

@@ -12,7 +12,7 @@ using GMap.NET.Projections;
 
 namespace GMap.NET.MapProviders
 {
-    public abstract class BingMapProviderBase : GMapProvider, RoutingProvider, GeocodingProvider
+    public abstract partial class BingMapProviderBase : GMapProvider, RoutingProvider, GeocodingProvider
     {
         public BingMapProviderBase()
         {

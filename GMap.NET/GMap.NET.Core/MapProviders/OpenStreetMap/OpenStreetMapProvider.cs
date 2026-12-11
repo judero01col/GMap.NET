@@ -11,7 +11,8 @@ using Newtonsoft.Json;
 
 namespace GMap.NET.MapProviders
 {
-    public abstract class OpenStreetMapProviderBase : GMapProvider, RoutingProvider, GeocodingProvider
+    public abstract partial class OpenStreetMapProviderBase : GMapProvider, RoutingProvider, GeocodingProvider,
+        DirectionsProvider, PlacesProvider<OsmPlace>
     {
         public OpenStreetMapProviderBase()
         {
@@ -84,10 +85,41 @@ namespace GMap.NET.MapProviders
         /// <returns></returns>
         public virtual MapRoute GetRoute(string start, string end, bool avoidHighways, bool walkingMode, int zoom)
         {
-            return GetRoute(MakeRoutingUrl(start, end, walkingMode ? TravelTypeFoot : TravelTypeMotorCar));
+            var startPoint = GetPoint(start, out var startStatus);
+            var endPoint = GetPoint(end, out var endStatus);
+            if (!startPoint.HasValue || !endPoint.HasValue)
+            {
+                return new MapRoute("Route")
+                {
+                    Status = MapRouteStatus(startStatus != GeoCoderStatusCode.OK ? startStatus : endStatus)
+                };
+            }
+
+            return GetRoute(startPoint.Value, endPoint.Value, avoidHighways, walkingMode, zoom);
         }
 
         #region -- internals --
+
+        static RouteStatusCode MapRouteStatus(GeoCoderStatusCode status)
+        {
+            switch (status)
+            {
+                case GeoCoderStatusCode.OK:
+                    return RouteStatusCode.OK;
+                case GeoCoderStatusCode.ZERO_RESULTS:
+                    return RouteStatusCode.ZERO_RESULTS;
+                case GeoCoderStatusCode.INVALID_REQUEST:
+                    return RouteStatusCode.INVALID_REQUEST;
+                case GeoCoderStatusCode.OVER_QUERY_LIMIT:
+                    return RouteStatusCode.OVER_QUERY_LIMIT;
+                case GeoCoderStatusCode.REQUEST_DENIED:
+                    return RouteStatusCode.REQUEST_DENIED;
+                case GeoCoderStatusCode.NOT_SUPPORTED:
+                    return RouteStatusCode.NOT_SUPPORTED;
+                default:
+                    return RouteStatusCode.EXCEPTION_IN_CODE;
+            }
+        }
 
         string MakeRoutingUrl(PointLatLng start, PointLatLng end, string travelType)
         {

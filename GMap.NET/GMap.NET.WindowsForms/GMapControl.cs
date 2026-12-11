@@ -2555,7 +2555,7 @@ namespace GMap.NET.WindowsForms
             var gp = MapProvider as GeocodingProvider;
 
             if (gp == null)
-                gp = GMapProviders.OpenStreetMap as GeocodingProvider;
+                return GeoCoderStatusCode.NOT_SUPPORTED;
 
             if (gp != null)
             {
@@ -2582,7 +2582,7 @@ namespace GMap.NET.WindowsForms
             var gp = MapProvider as GeocodingProvider;
 
             if (gp == null)
-                gp = GMapProviders.OpenStreetMap as GeocodingProvider;
+                return GeoCoderStatusCode.NOT_SUPPORTED;
 
             if (gp != null)
             {
@@ -3051,68 +3051,36 @@ namespace GMap.NET.WindowsForms
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         [Browsable(false)]
-        public RoutingProvider RoutingProvider
-        {
-            get
-            {
-                var dp = MapProvider as RoutingProvider;
-
-                if (dp == null)
-                    dp = GMapProviders
-                        .OpenStreetMap as RoutingProvider; // use OpenStreetMap if provider does not implement routing
-
-                return dp;
-            }
-        }
+        public MapProviderCapabilities Capabilities =>
+            MapProvider != null ? MapProvider.Capabilities : MapProviderCapabilities.None;
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         [Browsable(false)]
-        public DirectionsProvider DirectionsProvider
-        {
-            get
-            {
-                var dp = MapProvider as DirectionsProvider;
-
-                if (dp == null)
-                    dp = GMapProviders
-                            .OpenStreetMap as
-                        DirectionsProvider; // use OpenStreetMap if provider does not implement routing
-
-                return dp;
-            }
-        }
+        public RoutingProvider RoutingProvider => MapProvider as RoutingProvider;
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         [Browsable(false)]
-        public GeocodingProvider GeocodingProvider
-        {
-            get
-            {
-                var dp = MapProvider as GeocodingProvider;
-
-                if (dp == null)
-                    dp = GMapProviders
-                        .OpenStreetMap as GeocodingProvider; // use OpenStreetMap if provider does not implement routing
-
-                return dp;
-            }
-        }
+        public DirectionsProvider DirectionsProvider => MapProvider as DirectionsProvider;
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         [Browsable(false)]
-        public RoadsProvider RoadsProvider
-        {
-            get
-            {
-                var dp = MapProvider as RoadsProvider;
+        public GeocodingProvider GeocodingProvider => MapProvider as GeocodingProvider;
 
-                if (dp == null)
-                    dp = GMapProviders
-                        .GoogleMap as RoadsProvider; // use GoogleMap if provider does not implement routing
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Browsable(false)]
+        public RoadsProvider RoadsProvider => MapProvider as RoadsProvider;
 
-                return dp;
-            }
-        }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Browsable(false)]
+        public TrafficProvider TrafficProvider => MapProvider as TrafficProvider;
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Browsable(false)]
+        public TrafficFlowProvider TrafficFlowProvider => MapProvider as TrafficFlowProvider;
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Browsable(false)]
+        public PlacesProvider<IMapPlace> PlacesProvider => MapProvider as PlacesProvider<IMapPlace>;
 
         /// <summary>
         ///     is routes enabled

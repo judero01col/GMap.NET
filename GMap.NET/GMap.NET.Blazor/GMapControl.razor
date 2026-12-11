@@ -13,6 +13,8 @@
     [Parameter] public PointLatLng Position { get; set; }
     [Parameter] public int Zoom { get; set; } = 2;
     [Parameter] public GMapProvider? MapProvider { get; set; }
+public MapProviderCapabilities Capabilities =>
+    MapProvider?.Capabilities ?? MapProviderCapabilities.None;
     [Parameter] public MapTileLayer TileLayer { get; set; } = MapTileLayer.OpenStreetMap;
     [Parameter] public IReadOnlyList<GMapMarker> Markers { get; set; } = Array.Empty<GMapMarker>();
     [Parameter] public IReadOnlyList<GMapRoute> Routes { get; set; } = Array.Empty<GMapRoute>();

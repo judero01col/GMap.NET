@@ -8,7 +8,7 @@ namespace GMap.NET.MapProviders
     /// <summary>
     ///     TomTom Orbis Map Display API raster tiles.
     /// </summary>
-    public abstract class TomTomMapProvider : GMapProvider
+    public abstract partial class TomTomMapProvider : GMapProvider
     {
         private const string TileBase = "https://api.tomtom.com/maps/orbis/display/";
 

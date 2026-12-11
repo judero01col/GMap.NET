@@ -70,7 +70,7 @@ namespace GMap.NET.MapProviders
     /// <summary>
     ///     YenduxMap provider
     /// </summary>
-    public class YandexMapProvider : YandexMapProviderBase
+    public partial class YandexMapProvider : YandexMapProviderBase
     {
         public static readonly YandexMapProvider Instance;
         private string _apiKey = string.Empty;

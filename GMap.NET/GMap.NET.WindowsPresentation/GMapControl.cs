@@ -37,6 +37,31 @@ namespace GMap.NET.WindowsPresentation
             set { SetValue(MapProviderProperty, value); }
         }
 
+        [Browsable(false)]
+        public MapProviderCapabilities Capabilities =>
+            MapProvider != null ? MapProvider.Capabilities : MapProviderCapabilities.None;
+
+        [Browsable(false)]
+        public RoutingProvider RoutingProvider => MapProvider as RoutingProvider;
+
+        [Browsable(false)]
+        public DirectionsProvider DirectionsProvider => MapProvider as DirectionsProvider;
+
+        [Browsable(false)]
+        public GeocodingProvider GeocodingProvider => MapProvider as GeocodingProvider;
+
+        [Browsable(false)]
+        public RoadsProvider RoadsProvider => MapProvider as RoadsProvider;
+
+        [Browsable(false)]
+        public TrafficProvider TrafficProvider => MapProvider as TrafficProvider;
+
+        [Browsable(false)]
+        public TrafficFlowProvider TrafficFlowProvider => MapProvider as TrafficFlowProvider;
+
+        [Browsable(false)]
+        public PlacesProvider<IMapPlace> PlacesProvider => MapProvider as PlacesProvider<IMapPlace>;
+
         public Point MapPoint
         {
             get { return (Point)GetValue(MapPointProperty); }
@@ -3024,7 +3049,7 @@ namespace GMap.NET.WindowsPresentation
             var gp = MapProvider as GeocodingProvider;
             if (gp == null)
             {
-                gp = GMapProviders.OpenStreetMap as GeocodingProvider;
+                return GeoCoderStatusCode.NOT_SUPPORTED;
             }
 
             if (gp != null)
@@ -3051,7 +3076,7 @@ namespace GMap.NET.WindowsPresentation
             var gp = MapProvider as GeocodingProvider;
             if (gp == null)
             {
-                gp = GMapProviders.OpenStreetMap as GeocodingProvider;
+                return new PointLatLng();
             }
 
             if (gp != null)

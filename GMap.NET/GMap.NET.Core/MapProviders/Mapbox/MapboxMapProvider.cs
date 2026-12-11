@@ -10,7 +10,7 @@ namespace GMap.NET.MapProviders
     /// <summary>
     ///     Mapbox raster tiles for streets or satellite imagery.
     /// </summary>
-    public abstract class MapboxMapProvider : GMapProvider
+    public abstract partial class MapboxMapProvider : GMapProvider
     {
         private const string ApiBase = "https://api.mapbox.com";
         private const string SatelliteTileset = "/v4/mapbox.satellite";
@@ -22,6 +22,7 @@ namespace GMap.NET.MapProviders
         private readonly string _tilePath;
         private readonly string _metadataPath;
         private volatile string _tokenQuery;
+        private volatile string _accessToken;
 
         private MapboxMapProvider(string name, string tilePath, string attribution, string metadataPath = null)
         {
@@ -66,6 +67,7 @@ namespace GMap.NET.MapProviders
                 MaxZoom = maxZoom;
             }
 
+            _accessToken = accessToken.Trim();
             _tokenQuery = tokenQuery;
         }
 

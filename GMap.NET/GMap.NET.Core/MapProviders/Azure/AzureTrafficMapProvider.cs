@@ -7,6 +7,8 @@ namespace GMap.NET.MapProviders
     /// </summary>
     public class AzureTrafficMapProvider : AzureMapProviderBase
     {
+        public override MapProviderCapabilities Capabilities => base.Capabilities | MapProviderCapabilities.TrafficTiles;
+
         public static readonly AzureTrafficMapProvider Instance;
 
         static AzureTrafficMapProvider()

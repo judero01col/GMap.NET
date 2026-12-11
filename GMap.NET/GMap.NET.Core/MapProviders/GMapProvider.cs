@@ -143,16 +143,12 @@ namespace GMap.NET.MapProviders
         public static readonly CzechHistoryMapProvider CzechHistoryMap = CzechHistoryMapProvider.Instance;
         public static readonly CzechGeographicMapProvider CzechGeographicMap = CzechGeographicMapProvider.Instance;
 
-        public static readonly ArcGIS_Imagery_World_2D_MapProvider ArcGIS_Imagery_World_2D_Map = ArcGIS_Imagery_World_2D_MapProvider.Instance;
-        public static readonly ArcGIS_ShadedRelief_World_2D_MapProvider ArcGIS_ShadedRelief_World_2D_Map = ArcGIS_ShadedRelief_World_2D_MapProvider.Instance;
-        public static readonly ArcGIS_StreetMap_World_2D_MapProvider ArcGIS_StreetMap_World_2D_Map = ArcGIS_StreetMap_World_2D_MapProvider.Instance;
-        public static readonly ArcGIS_Topo_US_2D_MapProvider ArcGIS_Topo_US_2D_Map = ArcGIS_Topo_US_2D_MapProvider.Instance;
+        public static readonly ArcGIS_World_Imagery_MapProvider ArcGIS_World_Imagery_Map = ArcGIS_World_Imagery_MapProvider.Instance;
         public static readonly ArcGIS_World_Physical_MapProvider ArcGIS_World_Physical_Map = ArcGIS_World_Physical_MapProvider.Instance;
         public static readonly ArcGIS_World_Shaded_Relief_MapProvider ArcGIS_World_Shaded_Relief_Map = ArcGIS_World_Shaded_Relief_MapProvider.Instance;
         public static readonly ArcGIS_World_Street_MapProvider ArcGIS_World_Street_Map = ArcGIS_World_Street_MapProvider.Instance;
         public static readonly ArcGIS_World_Terrain_Base_MapProvider ArcGIS_World_Terrain_Base_Map = ArcGIS_World_Terrain_Base_MapProvider.Instance;
         public static readonly ArcGIS_World_Topo_MapProvider ArcGIS_World_Topo_Map = ArcGIS_World_Topo_MapProvider.Instance;
-        public static readonly ArcGIS_DarbAE_Q2_2011_NAVTQ_Eng_V5_MapProvider ArcGIS_DarbAE_Q2_2011_NAVTQ_Eng_V5_Map = ArcGIS_DarbAE_Q2_2011_NAVTQ_Eng_V5_MapProvider.Instance;
 
         public static readonly SwissTopoProvider SwissMap = SwissTopoProvider.Instance;
 
@@ -258,6 +254,34 @@ namespace GMap.NET.MapProviders
         /// <param name="zoom"></param>
         /// <returns></returns>
         public abstract PureImage GetTileImage(GPoint pos, int zoom);
+
+        /// <summary>
+        ///     Gets the operations implemented by this provider before checking credentials or service availability.
+        /// </summary>
+        public virtual MapProviderCapabilities Capabilities
+        {
+            get
+            {
+                var capabilities = MapProviderCapabilities.Tiles;
+                if (this is DirectionsProvider) capabilities |= MapProviderCapabilities.Directions;
+                if (this is GeocodingProvider) capabilities |= MapProviderCapabilities.Geocoding;
+                if (this is RoutingProvider) capabilities |= MapProviderCapabilities.Routing;
+                if (this is RoadsProvider) capabilities |= MapProviderCapabilities.SnapToRoads;
+                if (this is PlacesProvider<IMapPlace>) capabilities |= MapProviderCapabilities.PlacesSearch;
+                if (this is TrafficProvider) capabilities |= MapProviderCapabilities.TrafficIncidents;
+                if (this is TrafficFlowProvider) capabilities |= MapProviderCapabilities.TrafficFlow;
+                return capabilities;
+            }
+        }
+
+        /// <summary>
+        ///     Returns true when this provider advertises every requested capability. Capabilities describe the
+        ///     operations implemented in Core; credentials, coverage, and upstream availability still apply per request.
+        /// </summary>
+        public bool Supports(MapProviderCapabilities capabilities)
+        {
+            return (Capabilities & capabilities) == capabilities;
+        }
 
         static readonly List<GMapProvider> MapProviders = new List<GMapProvider>();
 
@@ -640,6 +664,156 @@ namespace GMap.NET.MapProviders
         }
 
         /// <summary>
+        ///     Executes a provider request and returns the HTTP status code together with the response body.
+        ///     Unlike <see cref="GetContentUsingHttp(string)" />, this method never throws for HTTP or transport errors
+        ///     and lets service implementations map the upstream status to a library status code.
+        /// </summary>
+        protected ProviderHttpResponse GetProviderResponse(string url, string jsonBody = null,
+            Action<WebRequest> configureRequest = null)
+        {
+            var result = new ProviderHttpResponse();
+
+            var request = IsSocksProxy ? SocksHttpWebRequest.Create(url) :
+                WebRequestFactory != null ? WebRequestFactory(this, url) : WebRequest.Create(url);
+
+            if (WebProxy != null)
+            {
+                request.Proxy = WebProxy;
+            }
+
+            if (Credential != null)
+            {
+                request.PreAuthenticate = true;
+                request.Credentials = Credential;
+            }
+
+            if (!string.IsNullOrEmpty(_authorization))
+            {
+                request.Headers.Set("Authorization", _authorization);
+            }
+
+            if (request is HttpWebRequest httpRequest)
+            {
+                if (string.IsNullOrEmpty(httpRequest.UserAgent))
+                {
+                    httpRequest.UserAgent = UserAgent;
+                }
+
+                httpRequest.ReadWriteTimeout = TimeoutMs * 6;
+                httpRequest.Accept = requestAccept;
+                if (!string.IsNullOrEmpty(RefererUrl))
+                {
+                    httpRequest.Referer = RefererUrl;
+                }
+
+                httpRequest.Timeout = TimeoutMs;
+            }
+            else
+            {
+                if (!string.IsNullOrEmpty(UserAgent) && string.IsNullOrEmpty(request.Headers["User-Agent"]))
+                {
+                    request.Headers.Set("User-Agent", UserAgent);
+                }
+
+                if (!string.IsNullOrEmpty(requestAccept))
+                {
+                    request.Headers.Add("Accept", requestAccept);
+                }
+
+                if (!string.IsNullOrEmpty(RefererUrl))
+                {
+                    request.Headers.Add("Referer", RefererUrl);
+                }
+            }
+
+            InitializeWebRequest(request);
+            configureRequest?.Invoke(request);
+
+            WebResponse response = null;
+
+            try
+            {
+                if (jsonBody != null)
+                {
+                    var body = Encoding.UTF8.GetBytes(jsonBody);
+                    request.Method = "POST";
+                    request.ContentType = "application/json; charset=utf-8";
+                    request.ContentLength = body.Length;
+                    using (var stream = request.GetRequestStream())
+                    {
+                        stream.Write(body, 0, body.Length);
+                    }
+                }
+
+                response = request.GetResponse();
+            }
+            catch (WebException exception)
+            {
+                response = exception.Response;
+                result.Error = exception.Message;
+            }
+            catch (Exception exception)
+            {
+                result.Error = exception.Message;
+                return result;
+            }
+
+            if (response != null)
+            {
+                try
+                {
+                    if (response is HttpWebResponse httpResponse)
+                    {
+                        result.StatusCode = (int)httpResponse.StatusCode;
+                        result.ContentType = httpResponse.ContentType;
+                    }
+                    else if (string.IsNullOrEmpty(result.Error))
+                    {
+                        // Custom transports may not expose an HTTP status; a completed response is a success.
+                        result.StatusCode = 200;
+                    }
+
+                    using (var responseStream = response.GetResponseStream())
+                    {
+                        if (responseStream != null)
+                        {
+                            using (var reader = new StreamReader(responseStream, Encoding.UTF8))
+                            {
+                                result.Content = reader.ReadToEnd();
+                            }
+                        }
+                    }
+                }
+                catch (Exception exception)
+                {
+                    result.Error = exception.Message;
+                }
+                finally
+                {
+                    response.Close();
+                }
+            }
+
+            return result;
+        }
+
+        protected sealed class ProviderHttpResponse
+        {
+            public int StatusCode { get; set; }
+            public string Content { get; set; } = string.Empty;
+            public string ContentType { get; set; }
+            public string Error { get; set; }
+
+            public bool IsSuccess
+            {
+                get
+                {
+                    return StatusCode >= 200 && StatusCode < 300;
+                }
+            }
+        }
+
+        /// <summary>
         ///     use at your own risk, storing tiles in files is slow and hard on the file system
         /// </summary>
         /// <param name="fileName"></param>
@@ -685,6 +859,8 @@ namespace GMap.NET.MapProviders
     /// </summary>
     public class EmptyProvider : GMapProvider
     {
+        public override MapProviderCapabilities Capabilities => MapProviderCapabilities.None;
+
         public static readonly EmptyProvider Instance;
 
         EmptyProvider()

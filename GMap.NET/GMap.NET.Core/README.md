@@ -12,6 +12,10 @@ dotnet add package GMap.NET.Core
 
 Use `GMapProviders` to select a provider and `PointLatLng` for geographic coordinates. Provider capabilities and credentials vary by service. To display an interactive map, install the GMap.NET package for your UI framework.
 
+Check `GMapProvider.Capabilities` before offering an operation in your application. `TrafficTiles` indicates a map layer that displays traffic. A flag indicates that Core implements the operation. Credentials, coverage, and upstream availability still affect individual requests.
+
+Google Maps and Azure Maps also expose text search for places through `PlacesProvider<IMapPlace>`. Configure the provider's credentials before calling `SearchPlaces`.
+
 - [GMap.NET Github](https://github.com/judero01col/GMap.NET)
 - [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki)
 - [Configuring Map Providers](https://github.com/judero01col/GMap.NET/wiki/Configuring-Map-Providers)

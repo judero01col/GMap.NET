@@ -13,6 +13,7 @@
         INVALID_REQUEST,
         ERROR,
         EXCEPTION_IN_CODE,
+        NOT_SUPPORTED,
     }
 
     /// <summary>
@@ -29,6 +30,7 @@
         OVER_QUERY_LIMIT,
         REQUEST_DENIED,
         EXCEPTION_IN_CODE,
+        NOT_SUPPORTED,
     }
 
     /// <summary>
@@ -46,5 +48,6 @@
         PERMISSION_DENIED,
         ERROR,
         EXCEPTION_IN_CODE,
+        NOT_SUPPORTED,
     }
 }

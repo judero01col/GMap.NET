@@ -4,7 +4,7 @@ using Newtonsoft.Json.Linq;
 
 namespace GMap.NET.MapProviders
 {
-    public abstract partial class GoogleMapProviderBase
+    public abstract partial class GoogleMapProviderBase : PlacesProvider<GooglePlace>
     {
         /// <summary>
         ///     Searches Google Places API (New) and returns the first page of matching places.
@@ -52,7 +52,7 @@ namespace GMap.NET.MapProviders
     /// <summary>
     ///     A place returned by Google Places Text Search.
     /// </summary>
-    public sealed class GooglePlace
+    public sealed class GooglePlace : IMapPlace
     {
         internal GooglePlace(string id, string displayName, string formattedAddress, PointLatLng? location)
         {

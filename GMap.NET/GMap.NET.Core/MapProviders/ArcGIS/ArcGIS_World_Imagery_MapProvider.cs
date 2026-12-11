@@ -3,19 +3,19 @@
 namespace GMap.NET.MapProviders
 {
     /// <summary>
-    ///     ArcGIS_Topo_US_2D_Map provider, http://server.arcgisonline.com
+    ///     ArcGIS_World_Imagery_Map provider, http://server.arcgisonline.com
     /// </summary>
-    public class ArcGIS_Topo_US_2D_MapProvider : ArcGISMapPlateCarreeProviderBase
+    public class ArcGIS_World_Imagery_MapProvider : ArcGISMapMercatorProviderBase
     {
-        public static readonly ArcGIS_Topo_US_2D_MapProvider Instance;
+        public static readonly ArcGIS_World_Imagery_MapProvider Instance;
 
-        ArcGIS_Topo_US_2D_MapProvider()
+        ArcGIS_World_Imagery_MapProvider()
         {
         }
 
-        static ArcGIS_Topo_US_2D_MapProvider()
+        static ArcGIS_World_Imagery_MapProvider()
         {
-            Instance = new ArcGIS_Topo_US_2D_MapProvider();
+            Instance = new ArcGIS_World_Imagery_MapProvider();
         }
 
         #region GMapProvider Members
@@ -23,12 +23,12 @@ namespace GMap.NET.MapProviders
         public override Guid Id
         {
             get;
-        } = new Guid("7652CC72-5C92-40F5-B572-B8FEAA728F6D");
+        } = new Guid("FF7ADDAD-F155-41DB-BC42-CC6FD97C8B9D");
 
         public override string Name
         {
             get;
-        } = "ArcGIS_Topo_US_2D_Map";
+        } = "ArcGIS_World_Imagery_Map";
 
         public override PureImage GetTileImage(GPoint pos, int zoom)
         {
@@ -41,12 +41,12 @@ namespace GMap.NET.MapProviders
 
         string MakeTileImageUrl(GPoint pos, int zoom, string language)
         {
-            // http://server.arcgisonline.com/ArcGIS/rest/services/NGS_Topo_US_2D/MapServer/tile/4/3/15
+            // https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/1/0/1.jpg
 
             return string.Format(UrlFormat, zoom, pos.Y, pos.X);
         }
 
         static readonly string UrlFormat =
-            "http://server.arcgisonline.com/ArcGIS/rest/services/NGS_Topo_US_2D/MapServer/tile/{0}/{1}/{2}";
+            "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{0}/{1}/{2}";
     }
 }

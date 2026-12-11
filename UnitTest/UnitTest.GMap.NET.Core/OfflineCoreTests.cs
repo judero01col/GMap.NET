@@ -345,6 +345,276 @@ public class OfflineCoreTests
         }
     }
 
+    [TestMethod]
+    public void ProvidersAdvertiseImplementedCapabilities()
+    {
+        Assert.IsTrue(GMapProviders.HereMap.Supports(MapProviderCapabilities.Directions |
+            MapProviderCapabilities.Geocoding | MapProviderCapabilities.Routing |
+            MapProviderCapabilities.SnapToRoads | MapProviderCapabilities.PlacesSearch |
+            MapProviderCapabilities.TrafficIncidents | MapProviderCapabilities.TrafficFlow));
+        Assert.IsTrue(GMapProviders.TomTomStreets.Supports(MapProviderCapabilities.Routing));
+        Assert.IsTrue(GMapProviders.MapboxStreets.Supports(MapProviderCapabilities.SnapToRoads));
+        Assert.IsTrue(GMapProviders.BingMap.Supports(MapProviderCapabilities.TrafficIncidents));
+        Assert.IsTrue(GMapProviders.AzureMap.Supports(MapProviderCapabilities.Directions));
+        Assert.IsTrue(GMapProviders.AzureMap.Supports(MapProviderCapabilities.TrafficIncidents));
+        Assert.IsTrue(GMapProviders.ArcGIS_StreetMap_World_2D_Map.Supports(MapProviderCapabilities.SnapToRoads));
+        Assert.IsFalse(GMapProviders.MapboxStreets.Supports(MapProviderCapabilities.Traffic));
+        Assert.IsFalse(GMapProviders.GoogleMap.Supports(MapProviderCapabilities.Traffic));
+    }
+
+    [TestMethod]
+    public void HereDirectionsDecodeFlexiblePolyline()
+    {
+        using var request = new FakeWebRequest(
+            "{\"routes\":[{\"sections\":[{\"polyline\":\"BFoz5xJ67i1B1B7PzIhaxL7Y\"," +
+            "\"summary\":{\"length\":1234,\"duration\":321},\"transport\":{\"mode\":\"car\"}," +
+            "\"actions\":[{\"instruction\":\"Turn left\",\"duration\":100,\"length\":500}]}]}]}");
+        var provider = GMapProviders.HereMap;
+        var previousKey = provider.ApiKey;
+        try
+        {
+            provider.ApiKey = "here-key";
+            WithRequest("https://router.hereapi.com/v8/routes?", request, () =>
+            {
+                var status = provider.GetDirections(out GDirections direction, new PointLatLng(50.1, 8.69),
+                    new PointLatLng(50.09, 8.68), false, false, false, false, true);
+                Assert.AreEqual(DirectionsStatusCode.OK, status);
+                Assert.IsNotNull(direction);
+                Assert.AreEqual(4, direction.Route.Count);
+                Assert.AreEqual(50.10228, direction.Route[0].Lat, 1e-5);
+                Assert.AreEqual(8.69821, direction.Route[0].Lng, 1e-5);
+                Assert.AreEqual("Turn left", direction.Steps.Single().HtmlInstructions);
+            });
+        }
+        finally
+        {
+            provider.ApiKey = previousKey;
+            GMapProvider.WebRequestFactory = null;
+        }
+    }
+
+    [TestMethod]
+    public void HereTrafficReadsIncidentsAndFlow()
+    {
+        var provider = GMapProviders.HereMap;
+        var previousKey = provider.ApiKey;
+        try
+        {
+            provider.ApiKey = "here-key";
+            using var incidentRequest = new FakeWebRequest(
+                "{\"results\":[{\"incidentDetails\":{\"id\":\"inc1\",\"type\":\"accident\"," +
+                "\"severity\":\"major\",\"description\":{\"value\":\"Crash\"}," +
+                "\"startTime\":\"2026-01-01T00:00:00Z\",\"roadClosed\":true}," +
+                "\"location\":{\"description\":\"A1\",\"shape\":{\"links\":[{\"points\":[" +
+                "{\"lat\":4.7,\"lng\":-74.0},{\"lat\":4.71,\"lng\":-74.01}]}]}}}]}");
+            WithRequest("https://data.traffic.hereapi.com/v7/incidents?", incidentRequest, () =>
+            {
+                var bounds = new RectLatLng(4.6, -74.2, 0.3, 0.3);
+                var incidents = provider.GetTrafficIncidents(bounds, out TrafficStatusCode status);
+                Assert.AreEqual(TrafficStatusCode.OK, status);
+                var incident = incidents.Single();
+                Assert.AreEqual("inc1", incident.Id);
+                Assert.AreEqual("accident", incident.Type);
+                Assert.AreEqual("Crash", incident.Description);
+                Assert.AreEqual(new PointLatLng(4.7, -74.0), incident.Location);
+                Assert.IsTrue(incident.IsRoadClosed);
+            });
+
+            using var flowRequest = new FakeWebRequest(
+                "{\"results\":[{\"currentFlow\":{\"speed\":42,\"freeFlow\":60,\"confidence\":0.8}," +
+                "\"location\":{\"description\":\"A1\",\"shape\":{\"links\":[{\"points\":[" +
+                "{\"lat\":4.7,\"lng\":-74.0}]}]}}}]}");
+            WithRequest("https://data.traffic.hereapi.com/v7/flow?", flowRequest, () =>
+            {
+                var bounds = new RectLatLng(4.6, -74.2, 0.3, 0.3);
+                var segments = provider.GetTrafficFlow(bounds, out TrafficStatusCode status);
+                Assert.AreEqual(TrafficStatusCode.OK, status);
+                var segment = segments.Single();
+                Assert.AreEqual(42, segment.SpeedKph);
+                Assert.AreEqual(60, segment.FreeFlowSpeedKph);
+            });
+        }
+        finally
+        {
+            provider.ApiKey = previousKey;
+            GMapProvider.WebRequestFactory = null;
+        }
+    }
+
+    [TestMethod]
+    public void TomTomDirectionsReadsRoutePoints()
+    {
+        using var request = new FakeWebRequest(
+            "{\"routes\":[{\"summary\":{\"lengthInMeters\":1500,\"travelTimeInSeconds\":120}," +
+            "\"legs\":[{\"points\":[{\"latitude\":10,\"longitude\":20},{\"latitude\":11,\"longitude\":21}]}]," +
+            "\"guidance\":{\"instructions\":[{\"message\":\"Head north\",\"travelTimeInSeconds\":120," +
+            "\"routeOffsetInMeters\":1500,\"point\":{\"latitude\":10,\"longitude\":20}}]}}]}");
+        var provider = GMapProviders.TomTomStreets;
+        provider.Configure("tomtom-key");
+        WithRequest("https://api.tomtom.com/routing/1/calculateRoute/10,20:11,21/json", request, () =>
+        {
+            var status = provider.GetDirections(out GDirections direction, new PointLatLng(10, 20),
+                new PointLatLng(11, 21), false, false, false, false, true);
+            Assert.AreEqual(DirectionsStatusCode.OK, status);
+            Assert.AreEqual(2, direction.Route.Count);
+            Assert.AreEqual("Head north", direction.Steps.Single().HtmlInstructions);
+        });
+    }
+
+    [TestMethod]
+    public void MapboxGeocodingReadsCoordinates()
+    {
+        using var request = new FakeWebRequest(
+            "{\"features\":[{\"geometry\":{\"coordinates\":[-74.0721,4.711]}," +
+            "\"properties\":{\"full_address\":\"Bogota\"}}]}");
+        var provider = GMapProviders.MapboxStreets;
+        provider.Configure("mapbox-token");
+        WithRequest("https://api.mapbox.com/search/geocode/v6/forward?", request, () =>
+        {
+            var status = provider.GetPoints("Bogota", out var points);
+            Assert.AreEqual(GeoCoderStatusCode.OK, status);
+            Assert.AreEqual(new PointLatLng(4.711, -74.0721), points.Single());
+        });
+    }
+
+    [TestMethod]
+    public void YandexGeocoderReadsLongitudeLatitudePairs()
+    {
+        using var request = new FakeWebRequest(
+            "{\"response\":{\"GeoObjectCollection\":{\"featureMember\":[{\"GeoObject\":" +
+            "{\"Point\":{\"pos\":\"-74.0721 4.711\"}}}]}}}");
+        var provider = GMapProviders.YandexMap;
+        provider.Configure("yandex-key");
+        WithRequest("https://geocode-maps.yandex.ru/v1?", request, () =>
+        {
+            var status = provider.GetPoints("Bogota", out var points);
+            Assert.AreEqual(GeoCoderStatusCode.OK, status);
+            Assert.AreEqual(new PointLatLng(4.711, -74.0721), points.Single());
+        });
+    }
+
+    [TestMethod]
+    public void BingLocalSearchReadsPlaces()
+    {
+        using var request = new FakeWebRequest(
+            "{\"resourceSets\":[{\"resources\":[{\"name\":\"Cafe\",\"entityType\":\"Business\"," +
+            "\"Address\":{\"formattedAddress\":\"Calle 1\"},\"point\":{\"coordinates\":[4.71,-74.07]}," +
+            "\"PhoneNumber\":\"123\",\"Website\":\"https://example.test\"}]}]}");
+        var provider = GMapProviders.BingMap;
+        var previousKey = provider.ClientKey;
+        try
+        {
+            provider.ClientKey = "bing-key";
+            WithRequest("https://dev.virtualearth.net/REST/v1/LocalSearch/?query=", request, () =>
+            {
+                var place = provider.SearchPlaces("cafe").Single();
+                Assert.AreEqual("Cafe", place.DisplayName);
+                Assert.AreEqual("Calle 1", place.FormattedAddress);
+                Assert.AreEqual(new PointLatLng(4.71, -74.07), place.Location);
+            });
+        }
+        finally
+        {
+            provider.ClientKey = previousKey;
+            GMapProvider.WebRequestFactory = null;
+        }
+    }
+
+    [TestMethod]
+    public void ArcGISGeocodingReadsCandidates()
+    {
+        using var request = new FakeWebRequest(
+            "{\"candidates\":[{\"address\":\"Bogota\",\"location\":{\"x\":-74.0721,\"y\":4.711}," +
+            "\"attributes\":{\"ResultID\":\"1\",\"PlaceName\":\"Bogota\",\"Addr_type\":\"Locality\"}}]}");
+        var provider = (ArcGISProviderBase)GMapProviders.ArcGIS_StreetMap_World_2D_Map;
+        var previousKey = provider.ApiKey;
+        try
+        {
+            provider.ApiKey = "arcgis-key";
+            WithRequest("https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?",
+                request, () =>
+                {
+                    var status = provider.GetPoints("Bogota", out var points);
+                    Assert.AreEqual(GeoCoderStatusCode.OK, status);
+                    Assert.AreEqual(new PointLatLng(4.711, -74.0721), points.Single());
+                });
+        }
+        finally
+        {
+            provider.ApiKey = previousKey;
+            GMapProvider.WebRequestFactory = null;
+        }
+    }
+
+    [TestMethod]
+    public void AzureDirectionsAndTrafficReadResponses()
+    {
+        var provider = GMapProviders.AzureMap;
+        var previousKey = provider.SubscriptionKey;
+        try
+        {
+            provider.SubscriptionKey = "azure-key";
+            using var directionsRequest = new FakeWebRequest(
+                "{\"routes\":[{\"summary\":{\"lengthInMeters\":1500,\"travelTimeInSeconds\":120}," +
+                "\"legs\":[{\"points\":[{\"latitude\":10,\"longitude\":20},{\"latitude\":11,\"longitude\":21}]}]," +
+                "\"guidance\":{\"instructions\":[{\"message\":\"Head north\",\"routeOffsetInMeters\":1500," +
+                "\"travelTimeInSeconds\":120,\"point\":{\"latitude\":10,\"longitude\":20}}]}}]}");
+            WithRequest("https://atlas.microsoft.com/route/directions/json?", directionsRequest, () =>
+            {
+                var status = provider.GetDirections(out GDirections direction, new PointLatLng(10, 20),
+                    new PointLatLng(11, 21), false, false, false, false, true);
+                Assert.AreEqual(DirectionsStatusCode.OK, status);
+                Assert.AreEqual(2, direction.Route.Count);
+                Assert.AreEqual("Head north", direction.Steps.Single().HtmlInstructions);
+            });
+
+            using var trafficRequest = new FakeWebRequest(
+                "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"id\":123," +
+                "\"geometry\":{\"type\":\"Point\",\"coordinates\":[-74.07,4.71]},\"properties\":{" +
+                "\"incidentType\":\"Accident\",\"severity\":4,\"description\":\"Crash\",\"title\":\"A1\"," +
+                "\"startTime\":\"2026-01-01T00:00:00Z\",\"isRoadClosed\":true," +
+                "\"endPoint\":{\"type\":\"Point\",\"coordinates\":[-74.06,4.72]}}}]}");
+            WithRequest("https://atlas.microsoft.com/traffic/incident?", trafficRequest, () =>
+            {
+                var bounds = new RectLatLng(4.6, -74.2, 0.3, 0.3);
+                var incidents = provider.GetTrafficIncidents(bounds, out TrafficStatusCode status);
+                Assert.AreEqual(TrafficStatusCode.OK, status);
+                var incident = incidents.Single();
+                Assert.AreEqual("Accident", incident.Type);
+                Assert.AreEqual("Crash", incident.Description);
+                Assert.AreEqual(new PointLatLng(4.71, -74.07), incident.Location);
+                Assert.IsTrue(incident.IsRoadClosed);
+            });
+        }
+        finally
+        {
+            provider.SubscriptionKey = previousKey;
+            GMapProvider.WebRequestFactory = null;
+        }
+    }
+
+    private static void WithRequest(string expectedUrlPrefix, FakeWebRequest request, Action action)
+    {
+        var previousFactory = GMapProvider.WebRequestFactory;
+        try
+        {
+            string? requestedUrl = null;
+            GMapProvider.WebRequestFactory = (_, url) =>
+            {
+                requestedUrl = url;
+                return request;
+            };
+
+            action();
+            Assert.IsNotNull(requestedUrl);
+            StringAssert.StartsWith(requestedUrl, expectedUrlPrefix);
+        }
+        finally
+        {
+            GMapProvider.WebRequestFactory = previousFactory;
+        }
+    }
+
 #pragma warning disable SYSLIB0014 // Fake the provider's WebRequest transport without network access.
     private sealed class FakeWebRequest : WebRequest, IDisposable
     {

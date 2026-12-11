@@ -11,7 +11,7 @@ namespace GMap.NET.MapProviders
     /// <summary>
     /// Base class for Azure Map providers
     /// </summary>
-    public abstract class AzureMapProviderBase : GMapProvider
+    public abstract partial class AzureMapProviderBase : GMapProvider
     {
         private string _subscriptionKey;
 
