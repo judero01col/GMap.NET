@@ -158,7 +158,6 @@ namespace GMap.NET.MapProviders
 
         public static readonly SwissTopoProvider SwissMap = SwissTopoProvider.Instance;
 
-        public static readonly SwedenMapProviderAlt SwedenMapAlternative = SwedenMapProviderAlt.Instance;
 
         public static readonly UMPMapProvider UMPMap = UMPMapProvider.Instance;
 

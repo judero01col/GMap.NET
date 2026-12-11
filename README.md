@@ -40,7 +40,7 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - `YandexMap` uses the authenticated Tiles API with Web Mercator. [Yandex Tiles API](https://yandex.com/maps-api/docs/tiles-api/index.html)
 - Removed `YandexSatelliteMapProvider` and `YandexHybridMapProvider` and their entries from the provider catalog and demos.
 - Migrated `SpainMapProvider` to the IGN raster TMS service over HTTPS. [IGN map services](https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign)
-- Removed the legacy `SwedenMapProvider` and its catalog entry. Simplified `SwedenMapProviderAlt` by removing its intermediate base class.
+- Removed `SwedenMapProvider` and `SwedenMapProviderAlt` and their entries from the provider catalog.
 
 #### GMap.NET.Avalonia
 

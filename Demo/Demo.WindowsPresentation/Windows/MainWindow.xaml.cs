@@ -68,7 +68,6 @@ namespace Demo.WindowsPresentation
             MainMap.MultiTouchEnabled = true;
             
             //// 20200313 (jokubokla): Demo of the new Sweden Map with Mercator instead of SWEREF99
-            //MainMap.MapProvider = GMapProviders.SwedenMapAlternative;
             //MainMap.Position = new PointLatLng(58.406298501604, 15.5825614929199); // Linköping
             //MainMap.MinZoom = 1;
             //MainMap.MaxZoom = 15;
