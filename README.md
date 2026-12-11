@@ -41,6 +41,7 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - Removed `YandexSatelliteMapProvider` and `YandexHybridMapProvider` and their entries from the provider catalog and demos.
 - Migrated `SpainMapProvider` to the IGN raster TMS service over HTTPS. [IGN map services](https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign)
 - Removed `SwedenMapProvider` and `SwedenMapProviderAlt` and their entries from the provider catalog.
+- Removed `TurkeyMapProvider` and its entry from the provider catalog.
 
 #### GMap.NET.Avalonia
 

@@ -126,8 +126,6 @@ namespace GMap.NET.MapProviders
 
         public static readonly MapBenderWMSProvider MapBenderWMSdemoMap = MapBenderWMSProvider.Instance;
 
-        public static readonly TurkeyMapProvider TurkeyMap = TurkeyMapProvider.Instance;
-
         public static readonly SpainMapProvider SpainMap = SpainMapProvider.Instance;
 
         public static readonly CzechMapProviderOld CzechOldMap = CzechMapProviderOld.Instance;

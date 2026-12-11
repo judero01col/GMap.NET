@@ -23,7 +23,6 @@ namespace GMap.NET.WindowsPresentation
         int _all;
         public bool ShowCompleteMessage = false;
         RectLatLng _area;
-        GSize _maxOfTiles;
 
         public TilePrefetcher()
         {
@@ -153,18 +152,7 @@ namespace GMap.NET.WindowsPresentation
         {
             foreach (var type in _provider.Overlays)
             {
-                Exception ex;
-                PureImage img;
-
-                // tile number inversion(BottomLeft -> TopLeft) for pergo maps
-                if (type is TurkeyMapProvider)
-                {
-                    img = GMaps.Instance.GetImageFrom(type, new GPoint(p.X, _maxOfTiles.Height - p.Y), zoom, out ex);
-                }
-                else // ok
-                {
-                    img = GMaps.Instance.GetImageFrom(type, p, zoom, out ex);
-                }
+                var img = GMaps.Instance.GetImageFrom(type, p, zoom, out _);
 
                 if (img != null)
                 {
@@ -189,7 +177,6 @@ namespace GMap.NET.WindowsPresentation
             }
 
             _list = _provider.Projection.GetAreaTileList(_area, _zoom, 0);
-            _maxOfTiles = _provider.Projection.GetTileMatrixMaxXY(_zoom);
             _all = _list.Count;
 
             int countOk = 0;
