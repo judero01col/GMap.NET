@@ -36,19 +36,18 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 #### GMap.NET.Core
 
-- Removed CloudMade, the remaining Yahoo layers, Osmarender (Tiles@home), and both OpenMapSurfer layers. The cleanup passed 9 offline tests and 19 integration tests. All 11 sampled Paris tiles from OpenStreetMap, Google, MapTiler, Mapbox, Stadia and TomTom returned raster images. [Removal commit](https://github.com/judero01col/GMap.NET/commit/5a67bd2) · [Test results](https://github.com/judero01col/GMap.NET/wiki/Configuring-Map-Providers#provider-test-results)
-- `LithuaniaMap` returned PNGs for three Vilnius samples at zooms 6, 8 and 10. Of the 16 other providers checked for Blazor projection compatibility, SwissTopo returned a JPEG. The other samples had DNS failures, timeouts, HTTP errors or no image. A sample from the official SwissTopo Web Mercator endpoint also returned a JPEG. [SwissTopo XYZ documentation](https://docs.geo.admin.ch/visualize-data/xyz.html)
-- `YandexMap` uses the authenticated Tiles API with Web Mercator. The direct sample returned HTTP 403 with the configured key. [Yandex Tiles API](https://yandex.com/maps-api/docs/tiles-api/index.html)
+- Removed CloudMade, the remaining Yahoo layers, Osmarender (Tiles@home), and both OpenMapSurfer layers. [Removal commit](https://github.com/judero01col/GMap.NET/commit/5a67bd2)
+- `YandexMap` uses the authenticated Tiles API with Web Mercator. [Yandex Tiles API](https://yandex.com/maps-api/docs/tiles-api/index.html)
 
 #### GMap.NET.Avalonia
 
-- Added a XAML and C# guide covering markers, polygons and routes. The example compiled with the published package and reported one dependency warning about legacy Windows runtime identifiers. [Avalonia guide](https://github.com/judero01col/GMap.NET/wiki/Avalonia-Guide)
+- Added a XAML and C# guide covering markers, polygons and routes. [Avalonia guide](https://github.com/judero01col/GMap.NET/wiki/Avalonia-Guide)
 
 #### GMap.NET.Blazor
 
-- The Web and Android demos use the shared settings and `ProviderCredentials`. The Android selector uses `GMapProviders` directly. MAUI loads the packaged JSON and configures the Google and Bing entries used by the demo. Startup was verified on a Pixel 7 API 36 emulator with software rendering, and the packaged base JSON matched the shared file. [Blazor guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide)
-- Added support for LKS94 and its relief grid. Both Lithuania layers appeared in the selector. The demo served a valid Vilnius PNG, rejected an out-of-grid request, and produced tile indices matching Core. Visual verification and a live relief tile remain pending.
-- The Web demo enables Yandex streets with `MapTiles:YandexApiKey` and displays the official linked logo. The satellite and hybrid choices are disabled. A successful authenticated tile remains pending.
+- Unified provider credentials across the Web and Android demos through `ProviderCredentials`. The Android selector uses `GMapProviders` directly. [Blazor guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide)
+- Added support for LKS94 and its relief grid so the Blazor demo can select Lithuania map and relief layers.
+- Added Yandex streets and its linked attribution logo to the Web demo. Disabled its legacy satellite and hybrid layers.
 
 #### GMap.NET.WinForms
 
@@ -60,7 +59,7 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 #### GMap.NET.Utils
 
-- Added a LINQPad guide with `DumpMarkers` and `DumpRoute` examples that share a map panel. The examples compiled for .NET Framework 4.8. Execution inside LINQPad remains unverified. [Utils guide](https://github.com/judero01col/GMap.NET/wiki/Utils-Guide)
+- Added a LINQPad guide with `DumpMarkers` and `DumpRoute` examples that share a map panel. [Utils guide](https://github.com/judero01col/GMap.NET/wiki/Utils-Guide)
 
 #### GMap.NET.Windows
 
@@ -72,29 +71,22 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 #### NuGet packages
 
-- The `v2.2.6` tag run completed publication to both registries. [GitHub Actions run](https://github.com/judero01col/GMap.NET/actions/runs/48561133707)
-- Moved the six package README files into their project folders and verified their MSBuild packaging configuration. Reorganized the wiki navigation and linked the package folders and repository license. [Documentation index](https://github.com/judero01col/GMap.NET/wiki/Documentation)
+- Moved the six package README files into their project folders. Reorganized the wiki navigation and linked the package folders and repository license. [Documentation index](https://github.com/judero01col/GMap.NET/wiki/Documentation)
 
 #### Shared demo configuration
 
-- WinForms, WPF, Avalonia, Blazor Web and Android share `appsettings.json`. `ProviderCredentials` applies the settings under `MapTiles`. [Shared configuration](https://github.com/judero01col/GMap.NET/commit/f4346dd)
-- The optional `appsettings.Development.json` is ignored by Git and overrides the base file per key. Desktop and Android use it in Debug when available. Blazor Web uses it in the ASP.NET Core Development environment. Removed desktop support for `appsettings.Local.json`. [Development settings](https://github.com/judero01col/GMap.NET/wiki/Configuring-Map-Providers#development-settings-and-precedence)
-- Runtime checks with test values verified the shared settings across all five demos. A separate check verified that the desktop loader applies Development overrides in Debug and uses the base settings in Release.
+- Unified provider settings across the five demos and retired the desktop-only settings file.
 
 ## Version 2.2.6
 
 #### GMap.NET.Core
 
-- Configure each Stadia Stamen provider with `Configure(apiKey)` before use, or set `MapTiles__StadiaApiKey` for the Blazor demo. The key is sent in the authorization header. Verified authenticated downloads for Paris tile `10/518/352` on .NET 10. Toner and Terrain returned PNG, and Watercolor returned JPEG. [Stadia Maps authentication](https://docs.stadiamaps.com/authentication/)
-- Configure Mapbox Streets or Satellite with `GMapProviders.MapboxStreets.Configure(accessToken)` or `GMapProviders.MapboxSatellite.Configure(accessToken)` before selecting the provider. In the Blazor demo, set `MapTiles:MapboxAccessToken` (or the `MapTiles__MapboxAccessToken` environment variable). Both providers trim leading and trailing whitespace from the Mapbox token. Satellite also loads attribution and zoom limits from TileJSON.
-- Verified authenticated downloads for Paris tile `10/518/352` on .NET 10. Mapbox Streets returned PNG, and Mapbox Satellite returned JPEG.
-- Migrated `NearMap` to Nearmap Tile API v3 for vertical aerial imagery. Call `GMapProviders.NearMap.Configure(apiKey)` with a Nearmap account key before selecting the provider. [Nearmap Tile API](https://developer.nearmap.com/reference/tiles)
-- Verified the Nearmap v3 request for Sydney tile `15/30147/19663` on .NET 10. The endpoint returned HTTP 401 with an invalid key. Image retrieval still needs verification with a valid Nearmap key.
-- Verified that `MapTilerStreets` downloads a PNG for Paris tile `10/518/352` on .NET 10 with a MapTiler Cloud key.
+- Added API key authentication for Stadia Stamen layers.
+- Mapbox Streets and Satellite trim access tokens. Mapbox Satellite loads attribution and zoom limits from TileJSON.
+- Migrated `NearMap` to Nearmap Tile API v3 for vertical aerial imagery. [Nearmap Tile API](https://developer.nearmap.com/reference/tiles)
 - Removed the `OpenStreet4UMap` and `OpenStreetMapQuest` providers and their public Core types because their tile services were discontinued.
 - Removed `OpenStreetMapQuestSatellite` and `OpenStreetMapQuestHybrid` after MapQuest discontinued direct tile access. Removed `YahooMap` and its docking demo tab because the provider's legacy HERE tile endpoint returns HTTP 410. The original global Yahoo! Maps site closed at the end of June 2015.
 - Moved the Google China and Korea tile providers to `google.com` over HTTPS. China requests retain `gl=cn`, and Korea requests use `gl=kr` with the streets, satellite, and hybrid layers on `/maps/vt`.
-- Verified tile downloads for all seven Google China and Korea providers on .NET 10 using Beijing and Seoul at zoom 12. In a separate comparison that varied only `gl`, the Seoul samples were byte-for-byte identical with `gl=kr`, `gl=cn`, or no `gl`. The Beijing satellite sample returned different bytes with `gl=cn`.
 
 #### Docking demo
 
@@ -102,7 +94,7 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 #### NuGet packages
 
-- Pushing a tag such as `v2.2.6` runs the [publishing workflow](.github/workflows/publish-nuget.yml) once and publishes the same packages to NuGet.org and GitHub Packages. The tag must match `PackageVersion` in `Directory.Build.props` with a leading `v`. A manual run builds and uploads the packages as a workflow artifact. The GitHub Packages feed is `https://nuget.pkg.github.com/judero01col/index.json`. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry#authenticating-to-github-packages)
+- Unified NuGet.org and GitHub Packages publishing in a single workflow that builds the packages once. Manual runs generate a package artifact.
 - Added a dedicated README to each NuGet package with installation and usage instructions for that package.
 
 ## Version 2.2.5
