@@ -1,4 +1,6 @@
-﻿namespace GMap.NET.Projections
+﻿using GMap.NET.Geometry;
+
+namespace GMap.NET.Projections
 {
 #if OLD_PERGO
    using System;

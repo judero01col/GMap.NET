@@ -1,11 +1,12 @@
-﻿using System;
+﻿using GMap.NET.Geometry;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
 using System.Linq;
 using static System.Math;
 
-namespace GMap.NET
+namespace GMap.NET.Projections
 {
     /// <summary>
     ///     defines projection

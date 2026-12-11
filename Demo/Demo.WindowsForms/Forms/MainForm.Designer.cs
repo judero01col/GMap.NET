@@ -549,7 +549,7 @@ namespace Demo.WindowsForms
             this.MainMap.MaxZoom = 2;
             this.MainMap.MinZoom = 2;
             this.MainMap.MouseWheelZoomEnabled = true;
-            this.MainMap.MouseWheelZoomType = GMap.NET.MouseWheelZoomType.MousePositionAndCenter;
+            this.MainMap.MouseWheelZoomType = GMap.NET.Controls.MouseWheelZoomType.MousePositionAndCenter;
             this.MainMap.Name = "MainMap";
             this.MainMap.NegativeMode = false;
             this.MainMap.PolygonsEnabled = true;

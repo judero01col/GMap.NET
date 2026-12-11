@@ -23,7 +23,7 @@ namespace CloudsDemo
             }
         }
 
-        public GMapImage(GMap.NET.PointLatLng p)
+        public GMapImage(GMap.NET.Geometry.PointLatLng p)
             : base(p)
         {
             DisableRegionCheck = true;

@@ -1,4 +1,6 @@
-﻿namespace GMap.NET.CacheProviders
+﻿using GMap.NET.Geometry;
+
+namespace GMap.NET.CacheProviders
 {
 #if PostgreSQL
    using System;

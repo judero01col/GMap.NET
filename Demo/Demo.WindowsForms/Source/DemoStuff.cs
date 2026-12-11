@@ -1,3 +1,5 @@
+using GMap.NET.Geometry;
+using GMap.NET.Gps;
 using System;
 using System.Collections.Generic;
 using System.Data.SQLite;

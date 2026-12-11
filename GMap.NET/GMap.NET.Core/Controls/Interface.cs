@@ -1,6 +1,7 @@
-﻿using GMap.NET.MapProviders;
+﻿using GMap.NET.Geometry;
+using GMap.NET.MapProviders;
 
-namespace GMap.NET
+namespace GMap.NET.Controls
 {
     public interface Interface
     {

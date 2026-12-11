@@ -1,4 +1,4 @@
-﻿namespace GMap.NET
+﻿namespace GMap.NET.Controls
 {
     /// <summary>
     ///     types of map rendering

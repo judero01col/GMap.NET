@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GMap.NET.Geometry;
+using System;
 using System.Globalization;
 using GMap.NET.Projections;
 

@@ -1,4 +1,8 @@
-﻿using System;
+﻿using GMap.NET.Geometry;
+using GMap.NET.Services;
+using GMap.NET.Gps;
+using GMap.NET.CacheProviders;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;

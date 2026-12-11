@@ -1,6 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using GMap.NET.Geometry;
+using GMap.NET.Controls;
+using System.Collections.Generic;
 
-namespace GMap.NET
+namespace GMap.NET.Services
 {
     /// <summary>
     ///     roads interface

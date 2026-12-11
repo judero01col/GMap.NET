@@ -1,6 +1,7 @@
-﻿using System;
+﻿using GMap.NET.Geometry;
+using System;
 
-namespace GMap.NET
+namespace GMap.NET.Gps
 {
     public struct GpsLog
     {

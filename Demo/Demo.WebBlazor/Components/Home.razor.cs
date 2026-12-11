@@ -1,3 +1,5 @@
+using GMap.NET.Geometry;
+using GMap.NET.Services;
 using System.Globalization;
 using System.Text.Json;
 using Microsoft.AspNetCore.Components;

@@ -7,7 +7,7 @@
 //     the code is regenerated.
 // </auto-generated>
 //------------------------------------------------------------------------------
-namespace GMap.NET
+namespace GMap.NET.Gps
 {
    using System.Xml.Serialization;
 

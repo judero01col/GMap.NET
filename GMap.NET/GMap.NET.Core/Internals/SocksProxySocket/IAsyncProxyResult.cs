@@ -28,6 +28,7 @@
   OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
+using GMap.NET.Controls;
 using System;
 using System.Threading;
 

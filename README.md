@@ -36,6 +36,7 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 #### GMap.NET.Core
 
+- Public Core types now use the namespaces for their feature areas, including `GMap.NET.Geometry`, `GMap.NET.Services`, `GMap.NET.Controls`, and `GMap.NET.Gps`. Update imports and recompile consumers when upgrading.
 - Added `GMapProvider.Capabilities` and `Supports` to discover which services a provider implements. Added shared contracts for place search, traffic incidents, and traffic flow. Traffic tile layers are advertised separately from traffic data services.
 - **Azure Maps** added route calculation, turn-by-turn directions, forward and reverse geocoding, POI search, and traffic incidents. The existing raster and traffic tile layers remain available. These integrations use `AzureSubscriptionKey`. [Azure Maps REST API](https://learn.microsoft.com/en-us/azure/azure-maps/rest-api-azure-maps)
 - **ArcGIS** added routing, directions, geocoding, road snapping, and place search to the World layers. Added `GMapProviders.ArcGIS_World_Imagery_Map` and removed five legacy layers: DarbAE, Imagery World 2D, Shaded Relief World 2D, StreetMap World 2D, and Topo US 2D.

@@ -1,6 +1,8 @@
+using GMap.NET.Geometry;
+using GMap.NET.Controls;
 using System.Collections.Generic;
 
-namespace GMap.NET
+namespace GMap.NET.Services
 {
     public interface PlacesProvider<out TPlace> where TPlace : IMapPlace
     {

@@ -1,6 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using GMap.NET.Geometry;
+using System.Collections.Generic;
 
-namespace GMap.NET
+namespace GMap.NET.Services
 {
     public class GDirections
     {

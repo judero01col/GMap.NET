@@ -1,3 +1,5 @@
+using GMap.NET.Geometry;
+using GMap.NET.Services;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;

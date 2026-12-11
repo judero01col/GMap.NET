@@ -1,3 +1,4 @@
+using GMap.NET.Geometry;
 using System.Collections.Concurrent;
 using System.Text;
 using GMap.NET.MapProviders;

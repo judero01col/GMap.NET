@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using GMap.NET.Geometry;
+using System.Collections.Generic;
 
 namespace GMap.NET.Internals.Tiles
 {

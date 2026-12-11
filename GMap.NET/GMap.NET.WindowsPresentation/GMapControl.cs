@@ -1,4 +1,7 @@
-﻿using System;
+﻿using GMap.NET.Geometry;
+using GMap.NET.Services;
+using GMap.NET.Controls;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -15,6 +18,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using GMap.NET.Internals;
+using GMap.NET.Internals.Caching;
+using GMap.NET.Internals.Tiles;
 using GMap.NET.MapProviders;
 using GMap.NET.Projections;
 

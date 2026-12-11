@@ -1,6 +1,8 @@
-﻿using System;
+﻿using GMap.NET.Geometry;
+using GMap.NET.Controls;
+using System;
 
-namespace GMap.NET
+namespace GMap.NET.CacheProviders
 {
     /// <summary>
     ///     pure abstraction for image cache

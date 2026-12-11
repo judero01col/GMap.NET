@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GMap.NET.Geometry;
+using System;
 using GMap.NET.Projections;
 
 namespace GMap.NET.MapProviders

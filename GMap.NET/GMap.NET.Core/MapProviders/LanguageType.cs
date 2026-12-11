@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace GMap.NET
+namespace GMap.NET.MapProviders
 {
     /// <summary>
     ///     This enum contains all possible languages for the Google maps.

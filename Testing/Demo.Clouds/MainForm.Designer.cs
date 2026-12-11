@@ -42,7 +42,7 @@
            this.mapControl.MarkersEnabled = true;
            this.mapControl.MaxZoom = 17;
            this.mapControl.MinZoom = 2;
-           this.mapControl.MouseWheelZoomType = GMap.NET.MouseWheelZoomType.MousePositionAndCenter;
+           this.mapControl.MouseWheelZoomType = GMap.NET.Controls.MouseWheelZoomType.MousePositionAndCenter;
            this.mapControl.Name = "mapControl";
            this.mapControl.PolygonsEnabled = true;
            this.mapControl.RetryLoadTile = 0;

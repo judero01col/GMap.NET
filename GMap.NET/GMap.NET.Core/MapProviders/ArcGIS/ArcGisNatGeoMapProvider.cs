@@ -1,3 +1,4 @@
+using GMap.NET.Geometry;
 using System;
 
 namespace GMap.NET.MapProviders

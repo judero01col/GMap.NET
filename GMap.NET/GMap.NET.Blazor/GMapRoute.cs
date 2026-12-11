@@ -1,3 +1,6 @@
+using GMap.NET.Geometry;
+using GMap.NET.Services;
+
 namespace GMap.NET.Blazor;
 
 /// <summary>A line drawn through geographic coordinates in order.</summary>

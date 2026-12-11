@@ -1,4 +1,6 @@
-﻿using GMap.NET;
+﻿using GMap.NET.Geometry;
+using GMap.NET.Services;
+using GMap.NET;
 using GMap.NET.MapProviders;
 
 namespace UnitTest.GMap.NET.Core

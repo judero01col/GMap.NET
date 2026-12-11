@@ -1,7 +1,9 @@
+using GMap.NET.Geometry;
+using GMap.NET.Controls;
 using System;
 using System.Collections.Generic;
 
-namespace GMap.NET
+namespace GMap.NET.Services
 {
     /// <summary>
     ///     Traffic status code used by the traffic service contracts.

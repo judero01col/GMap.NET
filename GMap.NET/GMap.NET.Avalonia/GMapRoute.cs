@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using GMap.NET.Geometry;
+using GMap.NET.Controls;
+using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls.Shapes;
 using Avalonia.Media;

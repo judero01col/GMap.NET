@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using GMap.NET.Services;
+using System.Collections.Generic;
 using Newtonsoft.Json;
 
 namespace GMap.NET.Entity

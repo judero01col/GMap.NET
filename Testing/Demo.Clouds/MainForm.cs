@@ -1,4 +1,6 @@
-﻿using System;
+﻿using GMap.NET.Geometry;
+using GMap.NET.CacheProviders;
+using System;
 using System.Windows.Forms;
 using Demo.Clouds.Properties;
 using GMap.NET;

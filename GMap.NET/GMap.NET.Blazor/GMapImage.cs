@@ -1,3 +1,5 @@
+using GMap.NET.Geometry;
+
 namespace GMap.NET.Blazor;
 
 /// <summary>A raster image positioned over geographic bounds.</summary>

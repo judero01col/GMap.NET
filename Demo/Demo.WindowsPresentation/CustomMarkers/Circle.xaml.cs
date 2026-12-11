@@ -1,4 +1,5 @@
-﻿using System.Windows.Controls;
+﻿using GMap.NET.Geometry;
+using System.Windows.Controls;
 using GMap.NET;
 
 namespace Demo.WindowsPresentation.CustomMarkers

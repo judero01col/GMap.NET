@@ -13,7 +13,7 @@ dotnet add package GMap.NET.Blazor
 Load Leaflet CSS and JavaScript in the host, then render `GMapControl` in an interactive component. The default layer uses OpenStreetMap.
 
 ```razor
-@using GMap.NET
+@using GMap.NET.Geometry
 @using GMap.NET.Blazor
 
 <GMapControl Position="@(new PointLatLng(10.99337, -74.79731))" Zoom="14" />

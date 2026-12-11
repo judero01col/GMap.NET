@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Globalization;
 
-namespace GMap.NET
+namespace GMap.NET.Geometry
 {
     /// <summary>
     ///     the rect of coordinates

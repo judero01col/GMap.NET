@@ -14,7 +14,7 @@ Add a `GMap.NET.Avalonia.GMapControl` to your view and configure its provider, p
 
 ```csharp
 map.MapProvider = GMap.NET.MapProviders.GMapProviders.OpenStreetMap;
-map.Position = new GMap.NET.PointLatLng(10.99337, -74.79731);
+map.Position = new GMap.NET.Geometry.PointLatLng(10.99337, -74.79731);
 map.Zoom = 14;
 ```
 

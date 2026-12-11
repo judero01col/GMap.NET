@@ -1,7 +1,8 @@
-﻿using System;
+﻿using GMap.NET.Geometry;
+using System;
 using GMap.NET.MapProviders;
 
-namespace GMap.NET
+namespace GMap.NET.Controls
 {
     public delegate void PositionChanged(PointLatLng point);
 

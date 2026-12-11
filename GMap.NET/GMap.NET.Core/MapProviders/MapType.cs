@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace GMap.NET
+namespace GMap.NET.MapProviders
 {
     /// <summary>
     ///     types of great maps, legacy, not used anymore,

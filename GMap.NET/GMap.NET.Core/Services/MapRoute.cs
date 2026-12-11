@@ -1,10 +1,11 @@
-﻿using System;
+﻿using GMap.NET.Geometry;
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.Serialization;
 using GMap.NET.MapProviders;
 
-namespace GMap.NET
+namespace GMap.NET.Services
 {
     /// <summary>
     ///     represents route of map

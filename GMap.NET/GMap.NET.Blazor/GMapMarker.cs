@@ -1,3 +1,5 @@
+using GMap.NET.Geometry;
+
 namespace GMap.NET.Blazor;
 
 /// <summary>A labeled point on a Blazor map.</summary>

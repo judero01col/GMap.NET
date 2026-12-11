@@ -1,4 +1,6 @@
-﻿using System;
+﻿using GMap.NET.Geometry;
+using GMap.NET.Projections;
+using System;
 using System.Linq;
 using System.Windows.Forms;
 using System.Collections.Generic;

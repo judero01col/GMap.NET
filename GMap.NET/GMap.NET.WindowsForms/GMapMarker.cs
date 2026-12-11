@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GMap.NET.Geometry;
+using System;
 using System.Drawing;
 using System.Runtime.Serialization;
 using System.Windows.Forms;

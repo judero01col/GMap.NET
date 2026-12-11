@@ -1,4 +1,6 @@
 ﻿
+using GMap.NET.Geometry;
+
 namespace Demo.WindowsForms.CustomMarkers
 {
    using System;

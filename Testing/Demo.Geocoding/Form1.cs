@@ -1,4 +1,6 @@
-﻿using System;
+﻿using GMap.NET.Geometry;
+using GMap.NET.Services;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;

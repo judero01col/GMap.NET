@@ -1,4 +1,7 @@
-﻿namespace GMap.NET
+﻿using GMap.NET.Geometry;
+using GMap.NET.Controls;
+
+namespace GMap.NET.Services
 {
     /// <summary>
     ///     routing interface

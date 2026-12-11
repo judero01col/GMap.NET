@@ -1,4 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using GMap.NET.Geometry;
+using GMap.NET.Controls;
+using GMap.NET.Projections;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Effects;

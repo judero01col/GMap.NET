@@ -86,7 +86,7 @@ namespace Sample3
                 }));
         }
 
-        GMap.NET.PointLatLng last;
+        GMap.NET.Geometry.PointLatLng last;
         GMap.NET.WindowsPresentation.GMapControl lastMap;
 
         private void DocumentPane_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)

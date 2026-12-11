@@ -1,4 +1,6 @@
-﻿namespace GMap.NET.MapProviders
+﻿using GMap.NET.Geometry;
+
+namespace GMap.NET.MapProviders
 {
     using System;
     using GMap.NET.Projections;

@@ -1,3 +1,4 @@
+using GMap.NET.Geometry;
 using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;

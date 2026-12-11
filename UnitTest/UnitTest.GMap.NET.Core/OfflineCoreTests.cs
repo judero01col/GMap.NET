@@ -1,3 +1,6 @@
+using GMap.NET.Geometry;
+using GMap.NET.Services;
+using GMap.NET.Projections;
 using System.Data.SQLite;
 using System.Net;
 using System.Text;

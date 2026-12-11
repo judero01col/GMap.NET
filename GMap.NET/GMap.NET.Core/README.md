@@ -17,7 +17,9 @@ Use `GMapProviders` to select a provider and `PointLatLng` for geographic coordi
 - `Geometry` contains geographic coordinates and pixel geometry. `Projections` contains the projection contract and implementations.
 - `Services` contains routing, directions, geocoding, road matching, places, and traffic contracts and result types. `MapProviders` contains the provider catalog and implementations.
 - `Controls`, `Gps`, and `CacheProviders` contain the shared map control contracts, GPS and GPX models, and cache types.
-- `Internals` groups tile handling, caching, networking, threading, and compression. Existing public types retain their namespaces so consumers can keep their current imports.
+- `Internals` groups tile handling, caching, networking, threading, and compression.
+
+Applications upgrading from the previous release should import the namespaces that correspond to the types they use. For example, `PointLatLng` is in `GMap.NET.Geometry`, `MapRoute` is in `GMap.NET.Services`, and `AccessMode` is in `GMap.NET.CacheProviders`. Recompile consumers against the updated assemblies.
 
 Check `GMapProvider.Capabilities` before offering an operation in your application. `TrafficTiles` indicates a map layer that displays traffic. A flag indicates that Core implements the operation. Credentials, coverage, and upstream availability still affect individual requests.
 

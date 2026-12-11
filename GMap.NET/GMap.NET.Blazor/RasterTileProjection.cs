@@ -1,3 +1,4 @@
+using GMap.NET.Geometry;
 using GMap.NET.MapProviders;
 using GMap.NET.Projections;
 
