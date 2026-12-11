@@ -112,8 +112,6 @@ namespace GMap.NET.MapProviders
         public static readonly HereTerrainMapProvider HereTerrainMap = HereTerrainMapProvider.Instance;
 
         public static readonly YandexMapProvider YandexMap = YandexMapProvider.Instance;
-        public static readonly YandexSatelliteMapProvider YandexSatelliteMap = YandexSatelliteMapProvider.Instance;
-        public static readonly YandexHybridMapProvider YandexHybridMap = YandexHybridMapProvider.Instance;
 
         public static readonly LithuaniaMapProvider LithuaniaMap = LithuaniaMapProvider.Instance;
         public static readonly LithuaniaReliefMapProvider LithuaniaReliefMap = LithuaniaReliefMapProvider.Instance;
@@ -160,7 +158,6 @@ namespace GMap.NET.MapProviders
 
         public static readonly SwissTopoProvider SwissMap = SwissTopoProvider.Instance;
 
-        public static readonly SwedenMapProvider SwedenMap = SwedenMapProvider.Instance;
         public static readonly SwedenMapProviderAlt SwedenMapAlternative = SwedenMapProviderAlt.Instance;
 
         public static readonly UMPMapProvider UMPMap = UMPMapProvider.Instance;

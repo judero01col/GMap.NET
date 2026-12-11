@@ -38,6 +38,9 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 - Removed CloudMade, the remaining Yahoo layers, Osmarender (Tiles@home), and both OpenMapSurfer layers. [Removal commit](https://github.com/judero01col/GMap.NET/commit/5a67bd2)
 - `YandexMap` uses the authenticated Tiles API with Web Mercator. [Yandex Tiles API](https://yandex.com/maps-api/docs/tiles-api/index.html)
+- Removed `YandexSatelliteMapProvider` and `YandexHybridMapProvider` and their entries from the provider catalog and demos.
+- Migrated `SpainMapProvider` to the IGN raster TMS service over HTTPS. [IGN map services](https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign)
+- Removed the legacy `SwedenMapProvider` and its catalog entry. Simplified `SwedenMapProviderAlt` by removing its intermediate base class.
 
 #### GMap.NET.Avalonia
 
@@ -47,7 +50,7 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 - Unified provider credentials across the Web and Android demos through `ProviderCredentials`. The Android selector uses `GMapProviders` directly. [Blazor guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide)
 - Added support for LKS94 and its relief grid so the Blazor demo can select Lithuania map and relief layers.
-- Added Yandex streets and its linked attribution logo to the Web demo. Disabled its legacy satellite and hybrid layers.
+- Added Yandex streets and its linked attribution logo to the Web demo.
 
 #### GMap.NET.WinForms
 

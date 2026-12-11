@@ -72,11 +72,6 @@ public sealed class DemoMap
             return new(provider.Id, local.DataName + " (MBTiles)", tiles, center, local.CenterZoom);
         }
 
-        if (provider is YandexSatelliteMapProvider or YandexHybridMapProvider)
-        {
-            return Unavailable("Yandex Tiles API supports road maps only");
-        }
-
         var projection = RasterTileProjection.GetId(provider);
         if (projection is null)
         {

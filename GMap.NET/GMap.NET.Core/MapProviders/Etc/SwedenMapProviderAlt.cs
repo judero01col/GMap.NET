@@ -1,4 +1,4 @@
-﻿//--------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------
 // 20200313 (jokubokla): The Pseudo Mercator (EPSG:3857) instead of SWEREF99 (EPSG:3006)
 //
 // This project contains the Lantmäteriet SWEREF99 Map for quite some time. Recently I found 
@@ -16,71 +16,18 @@ namespace GMap.NET.MapProviders
     using System;
     using GMap.NET.Projections;
 
-    public abstract class SwedenMapProviderAltBase : GMapProvider
-    {
-        public SwedenMapProviderAltBase()
-        {
-            RefererUrl = "https://kso.etjanster.lantmateriet.se/?lang=en";
-            Copyright = string.Format("©{0} Lantmäteriet", DateTime.Today.Year);
-            MaxZoom = 15;
-        }
-
-        #region GMapProvider Members
-        public override Guid Id
-        {
-            get
-            {
-                throw new NotImplementedException();
-            }
-        }
-
-        public override string Name
-        {
-            get
-            {
-                throw new NotImplementedException();
-            }
-        }
-
-        public override PureProjection Projection
-        {
-            get
-            {
-                return MercatorProjection.Instance;
-            }
-        }
-
-        GMapProvider[] overlays;
-        public override GMapProvider[] Overlays
-        {
-            get
-            {
-                if (overlays == null)
-                {
-                    overlays = new GMapProvider[] { this };
-                }
-                return overlays;
-            }
-        }
-
-        public override PureImage GetTileImage(GPoint pos, int zoom)
-        {
-            throw new NotImplementedException();
-        }
-        #endregion
-
-        protected static readonly string UrlServerLetters = "bcde";
-    }
-
     /// <summary>
     /// SwedenMapAlt provider
     /// </summary>
-    public class SwedenMapProviderAlt : SwedenMapProviderAltBase
+    public class SwedenMapProviderAlt : GMapProvider
     {
         public static readonly SwedenMapProviderAlt Instance;
 
         SwedenMapProviderAlt()
         {
+            RefererUrl = "https://kso.etjanster.lantmateriet.se/?lang=en";
+            Copyright = string.Format("©{0} Lantmäteriet", DateTime.Today.Year);
+            MaxZoom = 15;
         }
 
         static SwedenMapProviderAlt()
@@ -105,6 +52,27 @@ namespace GMap.NET.MapProviders
             get
             {
                 return name;
+            }
+        }
+
+        public override PureProjection Projection
+        {
+            get
+            {
+                return MercatorProjection.Instance;
+            }
+        }
+
+        GMapProvider[] overlays;
+        public override GMapProvider[] Overlays
+        {
+            get
+            {
+                if (overlays == null)
+                {
+                    overlays = new GMapProvider[] { this };
+                }
+                return overlays;
             }
         }
 

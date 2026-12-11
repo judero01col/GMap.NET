@@ -24,7 +24,6 @@ namespace Sample3
             MapGoogleTerrain.MapProvider = GMapProviders.GoogleTerrainMap;
 
 
-            MapYandexMapRuHybrid.MapProvider = GMapProviders.YandexHybridMap;
             MapYandexRu.MapProvider = GMapProviders.YandexMap;
 
             MapLt.MapProvider = GMapProviders.LithuaniaMap;
