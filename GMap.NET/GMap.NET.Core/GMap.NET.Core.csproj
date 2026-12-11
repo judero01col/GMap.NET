@@ -8,7 +8,11 @@
     <DefineConstants>MONO_disabled;SQLite;MySQL_disabled;PostgreSQL_disabled;$(DefineConstants)</DefineConstants>
     <TargetFrameworks>net46;net461;net462;net47;net471;net472;net48;net481;netstandard2.1;netcoreapp3.0;netcoreapp3.1;net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
     <TargetFrameworks Condition="'$(AndroidDemoFramework)' != ''">$(AndroidDemoFramework)</TargetFrameworks>
-    <PackageReleaseNotes>Includes the Core tile-provider download audit documented in the README.</PackageReleaseNotes>
+    <PackageReleaseNotes>- Migrated Yandex streets to the authenticated Yandex Tiles API. Set the key with YandexMapProvider.Configure. Tile requests explicitly use Web Mercator.
+- Migrated SpainMapProvider from SIGPAC to the Spanish IGN raster TMS over HTTPS. The provider converts tile rows to TMS coordinates and supports zoom levels through 17.
+- Removed CloudMade, Yahoo map, satellite and hybrid layers, Osmarender (Tiles@home), and both OpenMapSurfer layers.
+- Removed Yandex satellite and hybrid, Sweden and Sweden Alt, and Turkey from the provider catalog. Also removed the legacy Sweden alternative base class.
+- Moved the package README into the Core project.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>

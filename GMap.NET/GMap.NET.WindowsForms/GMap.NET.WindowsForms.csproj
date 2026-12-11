@@ -9,7 +9,9 @@
     <UseWindowsForms>true</UseWindowsForms>
     <DefineConstants>ContinuesMapNo;$(DefineConstants)</DefineConstants>
     
-    <PackageReleaseNotes>Updated the GMap.NET.Core dependency to 2.2.5.</PackageReleaseNotes>
+    <PackageReleaseNotes>- Updated the GMap.NET.Core dependency to 2.2.7.
+- Moved the package README into the WinForms project and linked a dedicated guide with an interactive map and examples for markers, polygons, and routes.
+- The WinForms demo loads provider API keys through shared ProviderCredentials and appsettings.json, with optional Debug overrides from appsettings.Development.json.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
