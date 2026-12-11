@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Diagnostics;
 using GMap.NET.Internals;
+using GMap.NET.Internals.Caching;
+using GMap.NET.Internals.Tiles;
 
 namespace GMap.NET.CacheProviders
 {

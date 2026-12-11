@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace GMap.NET.Internals
+namespace GMap.NET.Internals.Tiles
 {
     /// <summary>
     ///     matrix for tiles

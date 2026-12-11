@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using GMap.NET.Internals.Tiles;
 
-namespace GMap.NET.Internals
+namespace GMap.NET.Internals.Caching
 {
     /// <summary>
     ///     kiber speed memory cache for tiles with history support ;}

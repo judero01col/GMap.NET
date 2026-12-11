@@ -11,6 +11,9 @@ using System.Xml;
 using System.Xml.Serialization;
 using GMap.NET.CacheProviders;
 using GMap.NET.Internals;
+using GMap.NET.Internals.Caching;
+using GMap.NET.Internals.Networking;
+using GMap.NET.Internals.Tiles;
 using GMap.NET.MapProviders;
 
 namespace GMap.NET

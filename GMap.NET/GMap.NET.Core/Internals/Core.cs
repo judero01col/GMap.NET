@@ -11,6 +11,7 @@ using GMap.NET.Projections;
 #if NETFRAMEWORK
 using System.Collections.Concurrent;
 #endif
+using GMap.NET.Internals.Tiles;
 
 namespace GMap.NET.Internals
 {

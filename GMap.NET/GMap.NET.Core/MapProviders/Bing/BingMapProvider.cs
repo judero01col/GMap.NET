@@ -9,6 +9,7 @@ using System.Threading;
 using System.Xml;
 using GMap.NET.Internals;
 using GMap.NET.Projections;
+using GMap.NET.Internals.Caching;
 
 namespace GMap.NET.MapProviders
 {

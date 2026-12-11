@@ -29,7 +29,7 @@ using System.Runtime.InteropServices;
 using System.Security;
 using System.Threading;
 
-namespace GMap.NET.Internals
+namespace GMap.NET.Internals.Threading
 {
 #if !MONO
     /// <summary>

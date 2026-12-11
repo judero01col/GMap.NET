@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using GMap.NET.CacheProviders;
 
-namespace GMap.NET.Internals
+namespace GMap.NET.Internals.Caching
 {
     internal class CacheLocator
     {

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace GMap.NET.Internals
+namespace GMap.NET.Internals.Tiles
 {
     /// <summary>
     ///     struct for drawing tile

@@ -11,6 +11,7 @@ using GMap.NET.Internals;
 using GMap.NET.Projections;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using GMap.NET.Internals.Caching;
 
 namespace GMap.NET.MapProviders
 {

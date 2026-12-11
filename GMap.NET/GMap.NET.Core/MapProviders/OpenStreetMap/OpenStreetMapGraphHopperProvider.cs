@@ -6,6 +6,7 @@ using System.Xml;
 using GMap.NET.Entity;
 using GMap.NET.Internals;
 using Newtonsoft.Json;
+using GMap.NET.Internals.Caching;
 
 namespace GMap.NET.MapProviders
 {

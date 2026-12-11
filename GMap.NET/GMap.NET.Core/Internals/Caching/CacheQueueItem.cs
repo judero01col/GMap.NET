@@ -1,4 +1,6 @@
-﻿namespace GMap.NET.Internals
+﻿using GMap.NET.Internals.Tiles;
+
+namespace GMap.NET.Internals.Caching
 {
     /// <summary>
     ///     cache queue item

@@ -12,6 +12,13 @@ dotnet add package GMap.NET.Core
 
 Use `GMapProviders` to select a provider and `PointLatLng` for geographic coordinates. Provider capabilities and credentials vary by service. To display an interactive map, install the GMap.NET package for your UI framework.
 
+## Project structure
+
+- `Geometry` contains geographic coordinates and pixel geometry. `Projections` contains the projection contract and implementations.
+- `Services` contains routing, directions, geocoding, road matching, places, and traffic contracts and result types. `MapProviders` contains the provider catalog and implementations.
+- `Controls`, `Gps`, and `CacheProviders` contain the shared map control contracts, GPS and GPX models, and cache types.
+- `Internals` groups tile handling, caching, networking, threading, and compression. Existing public types retain their namespaces so consumers can keep their current imports.
+
 Check `GMapProvider.Capabilities` before offering an operation in your application. `TrafficTiles` indicates a map layer that displays traffic. A flag indicates that Core implements the operation. Credentials, coverage, and upstream availability still affect individual requests.
 
 Google Maps and Azure Maps also expose text search for places through `PlacesProvider<IMapPlace>`. Configure the provider's credentials before calling `SearchPlaces`.

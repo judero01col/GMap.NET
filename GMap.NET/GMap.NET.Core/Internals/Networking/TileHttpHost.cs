@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading;
 using GMap.NET.MapProviders;
 
-namespace GMap.NET.Internals
+namespace GMap.NET.Internals.Networking
 {
     internal class TileHttpHost
     {

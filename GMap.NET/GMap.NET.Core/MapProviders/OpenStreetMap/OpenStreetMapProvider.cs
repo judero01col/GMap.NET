@@ -8,6 +8,7 @@ using GMap.NET.Entity;
 using GMap.NET.Internals;
 using GMap.NET.Projections;
 using Newtonsoft.Json;
+using GMap.NET.Internals.Caching;
 
 namespace GMap.NET.MapProviders
 {

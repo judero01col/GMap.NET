@@ -3,6 +3,7 @@
 #endif
 using System;
 using System.Runtime.InteropServices;
+using GMap.NET.Internals.Threading;
 
 namespace GMap.NET.Internals
 {
