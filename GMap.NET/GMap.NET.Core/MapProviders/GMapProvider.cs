@@ -143,11 +143,12 @@ namespace GMap.NET.MapProviders
         public static readonly CzechHistoryMapProvider CzechHistoryMap = CzechHistoryMapProvider.Instance;
         public static readonly CzechGeographicMapProvider CzechGeographicMap = CzechGeographicMapProvider.Instance;
 
+        public static readonly ArcGisNatGeoMapProvider ArcGIS_NatGeo_World_Map = ArcGisNatGeoMapProvider.Instance;
         public static readonly ArcGISImageryMapProvider ArcGIS_World_Imagery_Map = ArcGISImageryMapProvider.Instance;
         public static readonly ArcGisPhysicalMapProvider ArcGIS_World_Physical_Map = ArcGisPhysicalMapProvider.Instance;
         public static readonly ArcGisShadedReliefMapProvider ArcGIS_World_Shaded_Relief_Map = ArcGisShadedReliefMapProvider.Instance;
         public static readonly ArcGisStreetMapProvider ArcGIS_World_Street_Map = ArcGisStreetMapProvider.Instance;
-        public static readonly ArcGisMapProvider ArcGIS_World_Terrain_Base_Map = ArcGisMapProvider.Instance;
+        public static readonly ArcGisMapProviderServices ArcGIS_World_Terrain_Base_Map = ArcGisMapProviderServices.Instance;
         public static readonly ArcGisTopoMapProvider ArcGIS_World_Topo_Map = ArcGisTopoMapProvider.Instance;
 
         public static readonly SwissTopoProvider SwissMap = SwissTopoProvider.Instance;
