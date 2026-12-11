@@ -32,6 +32,55 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 # Release Notes
 
+## Version 2.2.7
+
+#### GMap.NET.Core
+
+- Removed CloudMade, the remaining Yahoo layers, Osmarender (Tiles@home), and both OpenMapSurfer layers. The cleanup passed 9 offline tests and 19 integration tests. All 11 sampled Paris tiles from OpenStreetMap, Google, MapTiler, Mapbox, Stadia and TomTom returned raster images. [Removal commit](https://github.com/judero01col/GMap.NET/commit/5a67bd2) · [Test results](https://github.com/judero01col/GMap.NET/wiki/Configuring-Map-Providers#provider-test-results)
+- `LithuaniaMap` returned PNGs for three Vilnius samples at zooms 6, 8 and 10. Of the 16 other providers checked for Blazor projection compatibility, SwissTopo returned a JPEG. The other samples had DNS failures, timeouts, HTTP errors or no image. A sample from the official SwissTopo Web Mercator endpoint also returned a JPEG. [SwissTopo XYZ documentation](https://docs.geo.admin.ch/visualize-data/xyz.html)
+- `YandexMap` uses the authenticated Tiles API with Web Mercator. The direct sample returned HTTP 403 with the configured key. [Yandex Tiles API](https://yandex.com/maps-api/docs/tiles-api/index.html)
+
+#### GMap.NET.Avalonia
+
+- Added a XAML and C# guide covering markers, polygons and routes. The example compiled with the published package and reported one dependency warning about legacy Windows runtime identifiers. [Avalonia guide](https://github.com/judero01col/GMap.NET/wiki/Avalonia-Guide)
+
+#### GMap.NET.Blazor
+
+- The Web and Android demos use the shared settings and `ProviderCredentials`. The Android selector uses `GMapProviders` directly. MAUI loads the packaged JSON and configures the Google and Bing entries used by the demo. Startup was verified on a Pixel 7 API 36 emulator with software rendering, and the packaged base JSON matched the shared file. [Blazor guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide)
+- Added support for LKS94 and its relief grid. Both Lithuania layers appeared in the selector. The demo served a valid Vilnius PNG, rejected an out-of-grid request, and produced tile indices matching Core. Visual verification and a live relief tile remain pending.
+- The Web demo enables Yandex streets with `MapTiles:YandexApiKey` and displays the official linked logo. The satellite and hybrid choices are disabled. A successful authenticated tile remains pending.
+
+#### GMap.NET.WinForms
+
+- Added a dedicated guide with an interactive map example covering markers, polygons and routes. [WinForms guide](https://github.com/judero01col/GMap.NET/wiki/WinForms-Guide)
+
+#### GMap.NET.WinPresentation
+
+- Added a dedicated WPF guide with XAML and examples for markers, polygons and routes. [WPF guide](https://github.com/judero01col/GMap.NET/wiki/WPF-Guide)
+
+#### GMap.NET.Utils
+
+- Added a LINQPad guide with `DumpMarkers` and `DumpRoute` examples that share a map panel. The examples compiled for .NET Framework 4.8. Execution inside LINQPad remains unverified. [Utils guide](https://github.com/judero01col/GMap.NET/wiki/Utils-Guide)
+
+#### GMap.NET.Windows
+
+- Removed the retired metapackage project from both solutions and kept its README as a migration guide to WinForms and WPF. [Project cleanup](https://github.com/judero01col/GMap.NET/commit/616b30e)
+
+#### Docking demo
+
+- Removed the legacy Yahoo Hybrid tab from the docking demo.
+
+#### NuGet packages
+
+- The `v2.2.6` tag run completed publication to both registries. [GitHub Actions run](https://github.com/judero01col/GMap.NET/actions/runs/48561133707)
+- Moved the six package README files into their project folders and verified their MSBuild packaging configuration. Reorganized the wiki navigation and linked the package folders and repository license. [Documentation index](https://github.com/judero01col/GMap.NET/wiki/Documentation)
+
+#### Shared demo configuration
+
+- WinForms, WPF, Avalonia, Blazor Web and Android share `appsettings.json`. `ProviderCredentials` applies the settings under `MapTiles`. [Shared configuration](https://github.com/judero01col/GMap.NET/commit/f4346dd)
+- The optional `appsettings.Development.json` is ignored by Git and overrides the base file per key. Desktop and Android use it in Debug when available. Blazor Web uses it in the ASP.NET Core Development environment. Removed desktop support for `appsettings.Local.json`. [Development settings](https://github.com/judero01col/GMap.NET/wiki/Configuring-Map-Providers#development-settings-and-precedence)
+- Runtime checks with test values verified the shared settings across all five demos. A separate check verified that the desktop loader applies Development overrides in Debug and uses the base settings in Release.
+
 ## Version 2.2.6
 
 #### GMap.NET.Core

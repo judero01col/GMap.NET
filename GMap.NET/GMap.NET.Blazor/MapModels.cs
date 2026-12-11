@@ -33,6 +33,7 @@ public sealed record MapTileLayer(string UrlTemplate, string Attribution, int Ma
     string? AttributionUrl = null)
 {
     public int MinZoom { get; init; }
+    public string Projection { get; init; } = "webMercator";
     public IReadOnlyList<string> OverlayUrlTemplates { get; init; } = Array.Empty<string>();
     public bool AllowOffline { get; init; }
     public string? TileSourceId { get; init; }

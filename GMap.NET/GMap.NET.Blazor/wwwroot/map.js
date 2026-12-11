@@ -1,4 +1,5 @@
 import { createTiles, cacheCommand, download, saveMap } from "./tiles.js";
+import { mapOptions } from "./projections.js";
 
 const maps = new WeakMap();
 const coordinates = point => [point.latitude, point.longitude];
@@ -22,9 +23,15 @@ export function render(element, receiver, center, zoom, layer, markers, route, i
     if (!leaflet) throw new Error("Include Leaflet before Blazor starts.");
 
     let state = maps.get(element);
+    if (state && state.projection !== layer.projection) {
+        state.dispose();
+        state = null;
+    }
     if (!state) {
-        const map = leaflet.map(element);
-        state = { map, overlays: leaflet.layerGroup().addTo(map), animation: leaflet.layerGroup().addTo(map) };
+        const map = leaflet.map(element, { ...mapOptions(leaflet, layer.projection),
+            minZoom: layer.minZoom, maxZoom: layer.maxZoom });
+        state = { map, projection: layer.projection, overlays: leaflet.layerGroup().addTo(map),
+            animation: leaflet.layerGroup().addTo(map) };
         maps.set(element, state);
         map.on("click", event => {
             receiver.invokeMethodAsync("NotifyMapClick", event.latlng.lat, event.latlng.lng).catch(() => {});
@@ -37,14 +44,17 @@ export function render(element, receiver, center, zoom, layer, markers, route, i
         resize.observe(element);
         const observer = new MutationObserver(() => {
             if (!element.isConnected) {
-                observer.disconnect();
-                resize.disconnect();
-                clearInterval(state.timer);
-                state.vehicleRequest?.abort();
-                map.remove();
-                maps.delete(element);
+                state.dispose();
             }
         });
+        state.dispose = () => {
+            observer.disconnect();
+            resize.disconnect();
+            clearInterval(state.timer);
+            state.vehicleRequest?.abort();
+            map.remove();
+            maps.delete(element);
+        };
         observer.observe(document.body, { childList: true, subtree: true });
     }
 
@@ -95,7 +105,9 @@ export function render(element, receiver, center, zoom, layer, markers, route, i
 
     const viewKey = JSON.stringify([center.latitude, center.longitude, zoom]);
     if (state.viewKey !== viewKey) {
-        state.map.setView(coordinates(center), Math.max(layer.minZoom, Math.min(zoom, layer.maxZoom)));
+        const bounds = state.map.options.maxBounds;
+        const position = bounds && !bounds.contains(coordinates(center)) ? bounds.getCenter() : coordinates(center);
+        state.map.setView(position, Math.max(layer.minZoom, Math.min(zoom, layer.maxZoom)));
         state.viewKey = viewKey;
     }
 

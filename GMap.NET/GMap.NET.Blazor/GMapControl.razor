@@ -1,6 +1,5 @@
 @using Microsoft.AspNetCore.Components
 @using GMap.NET.MapProviders
-@using GMap.NET.Projections
 @implements IDisposable
 
 <GMapView @ref="_view" Center="ToPosition(Position)" Zoom="Zoom" TileLayer="_layer"
@@ -53,9 +52,10 @@
         if (MapProvider is { } provider)
         {
             var overlays = provider is EmptyProvider ? Array.Empty<GMapProvider>() : provider.Overlays;
-            if (overlays.Any(source => source.Projection is not MercatorProjection))
+            var projection = provider is EmptyProvider ? TileLayer.Projection : RasterTileProjection.GetId(provider);
+            if (projection is null)
             {
-                throw new NotSupportedException("GMapControl requires raster providers using Web Mercator.");
+                throw new NotSupportedException("GMapControl requires Web Mercator or a supported LKS94 tile grid.");
             }
 
             var ids = overlays.Select(source => source.Id.ToString()).ToArray();
@@ -71,6 +71,7 @@
                 .Where(value => !string.IsNullOrWhiteSpace(value)).Distinct());
             _layer = new MapTileLayer("", attribution, Math.Clamp(maxZoom, 0, 30))
             {
+                Projection = projection,
                 MinZoom = Math.Clamp(minZoom, 0, Math.Clamp(maxZoom, 0, 30)),
                 TileSourceId = ids.FirstOrDefault(),
                 OverlayTileSourceIds = ids.Skip(1).ToArray()
@@ -107,7 +108,7 @@
     {
         if (_requests is not { } requests || !_sources.TryGetValue(request.SourceId, out var source)
             || request.Zoom < _layer.MinZoom || request.Zoom > _layer.MaxZoom
-            || request.X < 0 || request.Y < 0 || request.X >= (1L << request.Zoom) || request.Y >= (1L << request.Zoom))
+            || !RasterTileProjection.ContainsTile(source.Projection, request.Zoom, request.X, request.Y))
         {
             return null;
         }

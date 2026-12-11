@@ -6,7 +6,6 @@ using System.Text.RegularExpressions;
 using GMap.NET;
 using GMap.NET.Blazor;
 using GMap.NET.MapProviders;
-using GMap.NET.Projections;
 
 namespace Demo.WebBlazor;
 
@@ -73,8 +72,13 @@ public sealed class DemoMap
             return new(provider.Id, local.DataName + " (MBTiles)", tiles, center, local.CenterZoom);
         }
 
-        if (provider.Projection != MercatorProjection.Instance
-            || provider.Overlays.Any(overlay => overlay.Projection != MercatorProjection.Instance))
+        if (provider is YandexSatelliteMapProvider or YandexHybridMapProvider)
+        {
+            return Unavailable("Yandex Tiles API supports road maps only");
+        }
+
+        var projection = RasterTileProjection.GetId(provider);
+        if (projection is null)
         {
             return Unavailable("Requires a different map projection");
         }
@@ -109,9 +113,12 @@ public sealed class DemoMap
             provider.MaxZoom.GetValueOrDefault(19), attributionUrl)
         {
             MinZoom = provider.MinZoom,
+            Projection = projection,
             OverlayUrlTemplates = overlays.Skip(1).Select((_, index) => TileUrl(provider.Id, index + 1)).ToArray()
         };
-        return new(provider.Id, provider.Name, layer, Barranquilla, 14);
+        return projection == "webMercator"
+            ? new(provider.Id, provider.Name, layer, Barranquilla, 14)
+            : new(provider.Id, provider.Name, layer, new MapPosition(54.6872, 25.2797), 6);
     }
 
     public void MapTiles(WebApplication app) =>
@@ -127,7 +134,7 @@ public sealed class DemoMap
         var source = sources[layer];
         int minZoom = source is MBTilesMapProvider local ? local.MinZoom : source.MinZoom;
         int maxZoom = source is MBTilesMapProvider raster ? raster.MaxZoom : source.MaxZoom.GetValueOrDefault(30);
-        if (z < minZoom || z > maxZoom || z is < 0 or > 30 || x < 0 || y < 0 || x >= 1 << z || y >= 1 << z)
+        if (z < minZoom || z > maxZoom || !RasterTileProjection.ContainsTile(source.Projection, z, x, y))
         {
             return Results.NotFound();
         }

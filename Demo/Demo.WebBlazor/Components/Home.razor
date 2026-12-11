@@ -74,11 +74,19 @@
         </aside>
 
         <section class="map-card" aria-label="Interactive map">
-            <GMapControl @ref="_map" Position="MapCenter" Zoom="MapZoom" TileLayer="SelectedLayer.Tiles!"
-                         CssClass="map-canvas" ContainerStyle="" Markers="VisibleMarkers" Routes="VisibleRoutes"
-                         Polygons="VisiblePolygons" CanDragMap="_canDrag"
-                         Interaction="Interaction" MapClicked="SelectPosition" CurrentMarkerDragged="MoveCurrentMarker"
-                         ViewChanged="UpdateView" LiveVehicleCountChanged="UpdateVehicleCount" />
+            <div class="map-surface">
+                <GMapControl @ref="_map" Position="MapCenter" Zoom="MapZoom" TileLayer="SelectedLayer.Tiles!"
+                             CssClass="map-canvas" ContainerStyle="" Markers="VisibleMarkers" Routes="VisibleRoutes"
+                             Polygons="VisiblePolygons" CanDragMap="_canDrag"
+                             Interaction="Interaction" MapClicked="SelectPosition" CurrentMarkerDragged="MoveCurrentMarker"
+                             ViewChanged="UpdateView" LiveVehicleCountChanged="UpdateVehicleCount" />
+                @if (Provider is YandexMapProvider)
+                {
+                    <a class="yandex-logo" href="https://yandex.com/maps/">
+                        <img src="yandex-maps-logo.svg" alt="Yandex Maps" />
+                    </a>
+                }
+            </div>
             <div class="map-footer"><span>@SelectedLayer.Name</span><span>Zoom @_viewport.Zoom · @FormatPosition(_position)</span></div>
             <p class="map-status" role="status">@_status</p>
             @if (_animation == "vilnius")

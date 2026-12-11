@@ -46,6 +46,9 @@ button.secondary { color: #183e38; background: #fff; margin-top: 8px; }
 button:disabled { opacity: .5; cursor: default; }
 .status { color: #526760; font-size: .78rem; margin: 12px 0 0; }
 .map-canvas { height: clamp(430px, 64vh, 720px); background: #dce7df; }
+.map-surface { position: relative; isolation: isolate; }
+.yandex-logo { position: absolute; bottom: 0; left: 0; z-index: 1000; }
+.yandex-logo img { display: block; }
 .map-footer { padding: 11px 15px; display: flex; justify-content: space-between; gap: 12px; font-size: .76rem; color: #526760; font-variant-numeric: tabular-nums; }
 .map-card { grid-area: map; position: sticky; top: 12px; }
 .sidebar details { border-top: 1px solid #e1e8e3; padding: 14px 20px; }

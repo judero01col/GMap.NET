@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Globalization;
 using GMap.NET.Internals;
 using GMap.NET.Projections;
 
@@ -72,10 +73,13 @@ namespace GMap.NET.MapProviders
     public class YandexMapProvider : YandexMapProviderBase
     {
         public static readonly YandexMapProvider Instance;
+        private string _apiKey = string.Empty;
 
         YandexMapProvider()
         {
-            RefererUrl = "http://" + ServerCom + "/";
+            MaxZoom = 20;
+            BypassCache = true;
+            Copyright = "© Yandex";
         }
 
         static YandexMapProvider()
@@ -95,29 +99,51 @@ namespace GMap.NET.MapProviders
             get;
         } = "YandexMap";
 
+        public override PureProjection Projection => MercatorProjection.Instance;
+
         public override PureImage GetTileImage(GPoint pos, int zoom)
         {
-            string url = MakeTileImageUrl(pos, zoom, LanguageStr);
+            var key = _apiKey;
+            if (key.Length == 0 || zoom < 0 || zoom > 20)
+            {
+                return null;
+            }
 
+            var language = LanguageStr?.Replace('-', '_');
+            switch (language)
+            {
+                case "ru": language = "ru_RU"; break;
+                case "uk": language = "uk_UA"; break;
+                case "tr": language = "tr_TR"; break;
+                case "ru_RU":
+                case "en_RU":
+                case "en_US":
+                case "uk_UA":
+                case "ru_UA":
+                case "tr_TR":
+                    break;
+                default: language = "en_US"; break;
+            }
+
+            var url = string.Format(CultureInfo.InvariantCulture,
+                "https://tiles.api-maps.yandex.ru/v1/tiles/?apikey={0}&lang={1}&x={2}&y={3}&z={4}&l=map&projection=web_mercator&maptype=map",
+                Uri.EscapeDataString(key), language, pos.X, pos.Y, zoom);
             return GetTileImageUsingHttp(url);
         }
 
         #endregion
 
-        string MakeTileImageUrl(GPoint pos, int zoom, string language)
+        /// <summary>
+        ///     Sets the API key for this layer before the map requests tiles.
+        /// </summary>
+        public void Configure(string apiKey)
         {
-            return string.Format(UrlFormat,
-                UrlServer,
-                GetServerNum(pos, 4) + 1,
-                Version,
-                pos.X,
-                pos.Y,
-                zoom,
-                language,
-                Server);
-        }
+            if (string.IsNullOrWhiteSpace(apiKey))
+            {
+                throw new ArgumentException("A Yandex API key is required.", nameof(apiKey));
+            }
 
-        static readonly string UrlServer = "vec";
-        static readonly string UrlFormat = "http://{0}0{1}.{7}/tiles?l=map&v={2}&x={3}&y={4}&z={5}&lang={6}";
+            _apiKey = apiKey.Trim();
+        }
     }
 }

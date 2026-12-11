@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.Net;
 using GMap.NET.MapProviders;
@@ -51,6 +51,8 @@ namespace Demo
                         here.AppId = appId;
                         here.AppCode = appCode;
                         break;
+                    case YandexMapProvider yandex:
+                        return Required("YandexApiKey", yandex.Configure);
                 }
             }
             catch (Exception exception) when (exception is WebException || exception is FormatException
