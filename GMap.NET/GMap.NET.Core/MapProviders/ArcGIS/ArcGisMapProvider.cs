@@ -5,17 +5,17 @@ namespace GMap.NET.MapProviders
     /// <summary>
     ///     ArcGIS_World_Terrain_Base_Map provider, http://server.arcgisonline.com
     /// </summary>
-    public class ArcGIS_World_Terrain_Base_MapProvider : ArcGISMapMercatorProviderBase
+    public class ArcGisMapProvider : ArcGisMercatorProviderBase
     {
-        public static readonly ArcGIS_World_Terrain_Base_MapProvider Instance;
+        public static readonly ArcGisMapProvider Instance;
 
-        ArcGIS_World_Terrain_Base_MapProvider()
+        ArcGisMapProvider()
         {
         }
 
-        static ArcGIS_World_Terrain_Base_MapProvider()
+        static ArcGisMapProvider()
         {
-            Instance = new ArcGIS_World_Terrain_Base_MapProvider();
+            Instance = new ArcGisMapProvider();
         }
 
         #region GMapProvider Members

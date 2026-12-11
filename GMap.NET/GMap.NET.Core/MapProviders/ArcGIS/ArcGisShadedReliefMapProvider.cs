@@ -5,17 +5,17 @@ namespace GMap.NET.MapProviders
     /// <summary>
     ///     ArcGIS_World_Shaded_Relief_Map provider, http://server.arcgisonline.com
     /// </summary>
-    public class ArcGIS_World_Shaded_Relief_MapProvider : ArcGISMapMercatorProviderBase
+    public class ArcGisShadedReliefMapProvider : ArcGisMercatorProviderBase
     {
-        public static readonly ArcGIS_World_Shaded_Relief_MapProvider Instance;
+        public static readonly ArcGisShadedReliefMapProvider Instance;
 
-        ArcGIS_World_Shaded_Relief_MapProvider()
+        ArcGisShadedReliefMapProvider()
         {
         }
 
-        static ArcGIS_World_Shaded_Relief_MapProvider()
+        static ArcGisShadedReliefMapProvider()
         {
-            Instance = new ArcGIS_World_Shaded_Relief_MapProvider();
+            Instance = new ArcGisShadedReliefMapProvider();
         }
 
         #region GMapProvider Members

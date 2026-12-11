@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -9,7 +9,7 @@ namespace GMap.NET.MapProviders
     /// <summary>
     ///     Shared ArcGIS Location Platform services (geocoding, routing, places and snap-to-roads).
     /// </summary>
-    public abstract class ArcGISProviderBase : GMapProvider, DirectionsProvider, GeocodingProvider, RoutingProvider,
+    public abstract class ArcGisProviderBase : GMapProvider, DirectionsProvider, GeocodingProvider, RoutingProvider,
         RoadsProvider, PlacesProvider<ArcGISPlace>
     {
         private const string GeocodeBase =
@@ -258,31 +258,36 @@ namespace GMap.NET.MapProviders
                 ["geometry"] = new JObject { ["x"] = point.Lng, ["y"] = point.Lat }
             }));
 
-            var payload = new JObject
+            var pointsPayload = new JObject
             {
-                ["points"] = new JObject
-                {
-                    ["geometryType"] = "esriGeometryPoint",
-                    ["spatialReference"] = new JObject { ["wkid"] = 4326 },
-                    ["features"] = features
-                },
-                ["return_lines"] = true,
-                ["f"] = "json"
+                ["geometryType"] = "esriGeometryPoint",
+                ["spatialReference"] = new JObject { ["wkid"] = 4326 },
+                ["features"] = features
             };
+            var payload = "f=json&return_lines=" + (interpolate ? "true" : "false") +
+                "&points=" + Uri.EscapeDataString(pointsPayload.ToString(Newtonsoft.Json.Formatting.None));
+            var key = ApiKey?.Trim();
+            if (!string.IsNullOrEmpty(key)) payload += "&token=" + Uri.EscapeDataString(key);
 
-            if (!string.IsNullOrWhiteSpace(ApiKey))
-            {
-                payload["token"] = ApiKey;
-            }
-
-            var response = GetProviderResponse(SnapBase, payload.ToString(Newtonsoft.Json.Formatting.None));
+            var response = GetProviderResponse(SnapBase, payload,
+                request => request.ContentType = "application/x-www-form-urlencoded");
             if (!response.IsSuccess || string.IsNullOrWhiteSpace(response.Content))
             {
-                return new MapRoute("Route") { Status = MapRouteStatus(MapDirectionsStatus(response.StatusCode)) };
+                return new MapRoute("Route")
+                {
+                    Status = MapRouteStatus(MapDirectionsStatus(response.StatusCode)),
+                    ErrorCode = response.StatusCode
+                };
             }
 
             var result = JObject.Parse(response.Content);
-            var route = ReadArcGISResultGeometry(result);
+            if (result["error"] is JObject error)
+            {
+                var code = (int?)error["code"] ?? 0;
+                return new MapRoute("Route") { Status = MapRouteStatus(MapDirectionsStatus(code)), ErrorCode = code };
+            }
+
+            var route = ReadArcGISResultGeometry(result, interpolate);
             return new MapRoute(route, "Route")
             {
                 Status = route.Count == 0 ? RouteStatusCode.ZERO_RESULTS : RouteStatusCode.OK
@@ -377,7 +382,9 @@ namespace GMap.NET.MapProviders
             }
 
             status = DirectionsStatusCode.OK;
-            return routeFeatures.Select(route => ReadArcGISDirections(route, result["directions"], points))
+            var directions = result["directions"] as JArray;
+            return routeFeatures.Select((route, index) => ReadArcGISDirections(route,
+                    directions != null && index < directions.Count ? directions[index] : null, points))
                 .ToList();
         }
 
@@ -435,17 +442,19 @@ namespace GMap.NET.MapProviders
             };
         }
 
-        private static List<PointLatLng> ReadArcGISResultGeometry(JObject result)
+        private static List<PointLatLng> ReadArcGISResultGeometry(JObject result, bool interpolate)
         {
             var points = new List<PointLatLng>();
-            var value = result["results"]?[0]?["value"];
+            var results = (result["results"] as JArray) ?? new JArray();
+            var outputName = interpolate ? "output_lines" : "output_snapped_points";
+            var value = results.FirstOrDefault(item => (string)item["paramName"] == outputName)?["value"];
             foreach (var feature in (value?["features"] as JArray) ?? new JArray())
             {
-                points.AddRange(ReadPaths(feature["geometry"]?["paths"]));
-                if (points.Count == 0)
-                {
-                    points.AddRange(ReadGeoJsonLine(feature["geometry"]));
-                }
+                var geometry = feature["geometry"];
+                var x = (double?)geometry?["x"];
+                var y = (double?)geometry?["y"];
+                if (x.HasValue && y.HasValue) points.Add(new PointLatLng(y.Value, x.Value));
+                else points.AddRange(ReadPaths(geometry?["paths"]));
             }
 
             return points;
@@ -498,9 +507,10 @@ namespace GMap.NET.MapProviders
 
         private string AddToken(string url)
         {
-            return string.IsNullOrWhiteSpace(ApiKey)
+            var key = ApiKey?.Trim();
+            return string.IsNullOrEmpty(key)
                 ? url
-                : url + (url.Contains("?") ? "&" : "?") + "token=" + Uri.EscapeDataString(ApiKey);
+                : url + (url.Contains("?") ? "&" : "?") + "token=" + Uri.EscapeDataString(key);
         }
 
         private static string FormatPlacemark(Placemark placemark)

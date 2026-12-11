@@ -357,7 +357,7 @@ public class OfflineCoreTests
         Assert.IsTrue(GMapProviders.BingMap.Supports(MapProviderCapabilities.TrafficIncidents));
         Assert.IsTrue(GMapProviders.AzureMap.Supports(MapProviderCapabilities.Directions));
         Assert.IsTrue(GMapProviders.AzureMap.Supports(MapProviderCapabilities.TrafficIncidents));
-        Assert.IsTrue(GMapProviders.ArcGIS_StreetMap_World_2D_Map.Supports(MapProviderCapabilities.SnapToRoads));
+        Assert.IsTrue(GMapProviders.ArcGIS_World_Street_Map.Supports(MapProviderCapabilities.SnapToRoads));
         Assert.IsFalse(GMapProviders.MapboxStreets.Supports(MapProviderCapabilities.Traffic));
         Assert.IsFalse(GMapProviders.GoogleMap.Supports(MapProviderCapabilities.Traffic));
     }
@@ -521,12 +521,43 @@ public class OfflineCoreTests
     }
 
     [TestMethod]
+    public void ArcGISTilesUsePublicEndpointsEvenWithAnApiKey()
+    {
+        var provider = GMapProviders.ArcGIS_World_Imagery_Map;
+        var previousKey = provider.ApiKey;
+        var previousFactory = GMapProvider.WebRequestFactory;
+        using var request = new FakeWebRequest("tile", "image/jpeg");
+        try
+        {
+            Uri? uri = null;
+            GMapProvider.WebRequestFactory = (_, url) =>
+            {
+                uri = new Uri(url);
+                return request;
+            };
+
+            provider.ApiKey = " test+key ";
+            using var image = provider.GetTileImage(new GPoint(1, 2), 3);
+            Assert.AreEqual(string.Empty, uri?.Query);
+
+            provider.ApiKey = " ";
+            using var anonymousImage = provider.GetTileImage(new GPoint(1, 2), 3);
+            Assert.AreEqual(string.Empty, uri?.Query);
+        }
+        finally
+        {
+            provider.ApiKey = previousKey;
+            GMapProvider.WebRequestFactory = previousFactory;
+        }
+    }
+
+    [TestMethod]
     public void ArcGISGeocodingReadsCandidates()
     {
         using var request = new FakeWebRequest(
             "{\"candidates\":[{\"address\":\"Bogota\",\"location\":{\"x\":-74.0721,\"y\":4.711}," +
             "\"attributes\":{\"ResultID\":\"1\",\"PlaceName\":\"Bogota\",\"Addr_type\":\"Locality\"}}]}");
-        var provider = (ArcGISProviderBase)GMapProviders.ArcGIS_StreetMap_World_2D_Map;
+        var provider = GMapProviders.ArcGIS_World_Street_Map;
         var previousKey = provider.ApiKey;
         try
         {

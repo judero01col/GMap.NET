@@ -3,19 +3,19 @@
 namespace GMap.NET.MapProviders
 {
     /// <summary>
-    ///     ArcGIS_World_Topo_Map provider, http://server.arcgisonline.com
+    ///     ArcGIS_World_Street_Map provider, http://server.arcgisonline.com
     /// </summary>
-    public class ArcGIS_World_Topo_MapProvider : ArcGISMapMercatorProviderBase
+    public class ArcGisStreetMapProvider : ArcGisMercatorProviderBase
     {
-        public static readonly ArcGIS_World_Topo_MapProvider Instance;
+        public static readonly ArcGisStreetMapProvider Instance;
 
-        ArcGIS_World_Topo_MapProvider()
+        ArcGisStreetMapProvider()
         {
         }
 
-        static ArcGIS_World_Topo_MapProvider()
+        static ArcGisStreetMapProvider()
         {
-            Instance = new ArcGIS_World_Topo_MapProvider();
+            Instance = new ArcGisStreetMapProvider();
         }
 
         #region GMapProvider Members
@@ -23,12 +23,12 @@ namespace GMap.NET.MapProviders
         public override Guid Id
         {
             get;
-        } = new Guid("E0354A49-7447-4C9A-814F-A68565ED834B");
+        } = new Guid("E1FACDF6-E535-4D69-A49F-12B623A467A9");
 
         public override string Name
         {
             get;
-        } = "ArcGIS_World_Topo_Map";
+        } = "ArcGIS_World_Street_Map";
 
         public override PureImage GetTileImage(GPoint pos, int zoom)
         {
@@ -41,12 +41,12 @@ namespace GMap.NET.MapProviders
 
         string MakeTileImageUrl(GPoint pos, int zoom, string language)
         {
-            // https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/0/0/0jpg
+            // https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/0/0/0jpg
 
             return string.Format(UrlFormat, zoom, pos.Y, pos.X);
         }
 
         static readonly string UrlFormat =
-            "https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{0}/{1}/{2}";
+            "https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{0}/{1}/{2}";
     }
 }

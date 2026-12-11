@@ -30,6 +30,9 @@ namespace Demo
                         break;
                     case AzureMapProviderBase azure:
                         return Required("AzureSubscriptionKey", key => azure.SubscriptionKey = key);
+                    case ArcGisProviderBase arcgis:
+                        arcgis.ApiKey = Read("ArcGISApiKey");
+                        break;
                     case MapboxMapProvider mapbox:
                         return Required("MapboxAccessToken", mapbox.Configure);
                     case MapTilerStreetsMapProvider mapTiler:

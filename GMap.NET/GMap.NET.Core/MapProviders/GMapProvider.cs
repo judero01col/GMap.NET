@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -143,12 +143,12 @@ namespace GMap.NET.MapProviders
         public static readonly CzechHistoryMapProvider CzechHistoryMap = CzechHistoryMapProvider.Instance;
         public static readonly CzechGeographicMapProvider CzechGeographicMap = CzechGeographicMapProvider.Instance;
 
-        public static readonly ArcGIS_World_Imagery_MapProvider ArcGIS_World_Imagery_Map = ArcGIS_World_Imagery_MapProvider.Instance;
-        public static readonly ArcGIS_World_Physical_MapProvider ArcGIS_World_Physical_Map = ArcGIS_World_Physical_MapProvider.Instance;
-        public static readonly ArcGIS_World_Shaded_Relief_MapProvider ArcGIS_World_Shaded_Relief_Map = ArcGIS_World_Shaded_Relief_MapProvider.Instance;
-        public static readonly ArcGIS_World_Street_MapProvider ArcGIS_World_Street_Map = ArcGIS_World_Street_MapProvider.Instance;
-        public static readonly ArcGIS_World_Terrain_Base_MapProvider ArcGIS_World_Terrain_Base_Map = ArcGIS_World_Terrain_Base_MapProvider.Instance;
-        public static readonly ArcGIS_World_Topo_MapProvider ArcGIS_World_Topo_Map = ArcGIS_World_Topo_MapProvider.Instance;
+        public static readonly ArcGISImageryMapProvider ArcGIS_World_Imagery_Map = ArcGISImageryMapProvider.Instance;
+        public static readonly ArcGisPhysicalMapProvider ArcGIS_World_Physical_Map = ArcGisPhysicalMapProvider.Instance;
+        public static readonly ArcGisShadedReliefMapProvider ArcGIS_World_Shaded_Relief_Map = ArcGisShadedReliefMapProvider.Instance;
+        public static readonly ArcGisStreetMapProvider ArcGIS_World_Street_Map = ArcGisStreetMapProvider.Instance;
+        public static readonly ArcGisMapProvider ArcGIS_World_Terrain_Base_Map = ArcGisMapProvider.Instance;
+        public static readonly ArcGisTopoMapProvider ArcGIS_World_Topo_Map = ArcGisTopoMapProvider.Instance;
 
         public static readonly SwissTopoProvider SwissMap = SwissTopoProvider.Instance;
 

@@ -3,19 +3,19 @@
 namespace GMap.NET.MapProviders
 {
     /// <summary>
-    ///     ArcGIS_World_Physical_Map provider, http://server.arcgisonline.com
+    ///     ArcGIS_World_Topo_Map provider, http://server.arcgisonline.com
     /// </summary>
-    public class ArcGIS_World_Physical_MapProvider : ArcGISMapMercatorProviderBase
+    public class ArcGisTopoMapProvider : ArcGisMercatorProviderBase
     {
-        public static readonly ArcGIS_World_Physical_MapProvider Instance;
+        public static readonly ArcGisTopoMapProvider Instance;
 
-        ArcGIS_World_Physical_MapProvider()
+        ArcGisTopoMapProvider()
         {
         }
 
-        static ArcGIS_World_Physical_MapProvider()
+        static ArcGisTopoMapProvider()
         {
-            Instance = new ArcGIS_World_Physical_MapProvider();
+            Instance = new ArcGisTopoMapProvider();
         }
 
         #region GMapProvider Members
@@ -23,12 +23,12 @@ namespace GMap.NET.MapProviders
         public override Guid Id
         {
             get;
-        } = new Guid("0C0E73E3-5EA6-4F08-901C-AE85BCB1BFC8");
+        } = new Guid("E0354A49-7447-4C9A-814F-A68565ED834B");
 
         public override string Name
         {
             get;
-        } = "ArcGIS_World_Physical_Map";
+        } = "ArcGIS_World_Topo_Map";
 
         public override PureImage GetTileImage(GPoint pos, int zoom)
         {
@@ -41,12 +41,12 @@ namespace GMap.NET.MapProviders
 
         string MakeTileImageUrl(GPoint pos, int zoom, string language)
         {
-            // https://services.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/2/0/2.jpg
+            // https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/0/0/0jpg
 
             return string.Format(UrlFormat, zoom, pos.Y, pos.X);
         }
 
         static readonly string UrlFormat =
-            "https://services.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{0}/{1}/{2}";
+            "https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{0}/{1}/{2}";
     }
 }

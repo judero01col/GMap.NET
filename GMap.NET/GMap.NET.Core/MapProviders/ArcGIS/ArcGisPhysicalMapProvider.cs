@@ -3,19 +3,19 @@
 namespace GMap.NET.MapProviders
 {
     /// <summary>
-    ///     ArcGIS_World_Imagery_Map provider, http://server.arcgisonline.com
+    ///     ArcGIS_World_Physical_Map provider, http://server.arcgisonline.com
     /// </summary>
-    public class ArcGIS_World_Imagery_MapProvider : ArcGISMapMercatorProviderBase
+    public class ArcGisPhysicalMapProvider : ArcGisMercatorProviderBase
     {
-        public static readonly ArcGIS_World_Imagery_MapProvider Instance;
+        public static readonly ArcGisPhysicalMapProvider Instance;
 
-        ArcGIS_World_Imagery_MapProvider()
+        ArcGisPhysicalMapProvider()
         {
         }
 
-        static ArcGIS_World_Imagery_MapProvider()
+        static ArcGisPhysicalMapProvider()
         {
-            Instance = new ArcGIS_World_Imagery_MapProvider();
+            Instance = new ArcGisPhysicalMapProvider();
         }
 
         #region GMapProvider Members
@@ -23,12 +23,12 @@ namespace GMap.NET.MapProviders
         public override Guid Id
         {
             get;
-        } = new Guid("FF7ADDAD-F155-41DB-BC42-CC6FD97C8B9D");
+        } = new Guid("0C0E73E3-5EA6-4F08-901C-AE85BCB1BFC8");
 
         public override string Name
         {
             get;
-        } = "ArcGIS_World_Imagery_Map";
+        } = "ArcGIS_World_Physical_Map";
 
         public override PureImage GetTileImage(GPoint pos, int zoom)
         {
@@ -41,12 +41,12 @@ namespace GMap.NET.MapProviders
 
         string MakeTileImageUrl(GPoint pos, int zoom, string language)
         {
-            // https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/1/0/1.jpg
+            // https://services.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/2/0/2.jpg
 
             return string.Format(UrlFormat, zoom, pos.Y, pos.X);
         }
 
         static readonly string UrlFormat =
-            "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{0}/{1}/{2}";
+            "https://services.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{0}/{1}/{2}";
     }
 }
