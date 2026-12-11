@@ -15,7 +15,7 @@ namespace GMap.NET.WindowsForms.MapUtils
         {
             if (panel == null) throw new ArgumentNullException(nameof(panel));
 
-            var mapControl = GetMapControl(null, panel);
+            var mapControl = GetOrCreateMapControl(panel);
 
             var mapOverlay = mapControl.GetMapOverlay(overlay);
 
@@ -39,7 +39,7 @@ namespace GMap.NET.WindowsForms.MapUtils
         {
             if (panel == null) throw new ArgumentNullException(nameof(panel));
 
-            var mapControl = GetMapControl(null, panel);
+            var mapControl = GetOrCreateMapControl(panel);
 
             var mapOverlay = mapControl.GetMapOverlay(overlay);
             var route = new GMapRoute(routeName);
@@ -83,13 +83,26 @@ namespace GMap.NET.WindowsForms.MapUtils
             return mapOverlay;
         }
 
+#if NETFRAMEWORK
         public static GMapControl GetMapControl(this DataContextBase _, string panel = "Map")
+#else
+        public static GMapControl GetMapControl(string panel = "Map")
+#endif
+        {
+            return GetOrCreateMapControl(panel);
+        }
+
+        private static GMapControl GetOrCreateMapControl(string panel)
         {
             GMapControl mapControl;
             lock (PanelSync)
             {
-                var outputPanel = PanelManager.GetOutputPanel(panel);
-                if (outputPanel == null)
+#if NETFRAMEWORK
+                mapControl = (GMapControl)PanelManager.GetOutputPanel(panel)?.GetControl();
+#else
+                mapControl = (GMapControl)PanelManager.GetPanelControl(panel);
+#endif
+                if (mapControl == null)
                 {
                     mapControl = new GMapControl
                     {
@@ -128,13 +141,31 @@ namespace GMap.NET.WindowsForms.MapUtils
                     };
                     PanelManager.DisplayControl(mapControl, panel);
                 }
-                else
-                {
-                    mapControl = (GMapControl)outputPanel.GetControl();
-                }
             }
             return mapControl;
         }
+
+#if !NETFRAMEWORK
+        // LINQPad supplies its desktop panel API at runtime. Its NuGet reference omits that API.
+        private static class PanelManager
+        {
+            private static readonly Type ManagerType = Type.GetType("LINQPad.PanelManager, LINQPad.Runtime.UI", throwOnError: true);
+            private static readonly System.Reflection.MethodInfo FindPanel = ManagerType.GetMethod("GetOutputPanel", new[] { typeof(string) });
+            private static readonly System.Reflection.MethodInfo DisplayPanel = ManagerType.GetMethod("DisplayControl", new[] { typeof(Control), typeof(string) });
+            private static readonly System.Reflection.MethodInfo ReadControl = FindPanel.ReturnType.GetMethod("GetControl", Type.EmptyTypes);
+
+            public static Control GetPanelControl(string title)
+            {
+                var panel = FindPanel.Invoke(null, new object[] { title });
+                return panel == null ? null : (Control)ReadControl.Invoke(panel, null);
+            }
+
+            public static void DisplayControl(Control control, string title)
+            {
+                DisplayPanel.Invoke(null, new object[] { control, title });
+            }
+        }
+#endif
 
         public class GoogleMarkerWithData : GMarkerGoogle
         {

@@ -32,6 +32,13 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 # Release Notes
 
+## Unreleased
+
+#### GMap.NET.Utils
+
+- Fixed NuGet warning `NU1701` on modern .NET by switching to the compile-time `LINQPad.Reference` package. Utils uses the panel API supplied by LINQPad at runtime.
+- Verified that `DumpMarkers` and both `DumpRoute` overloads share a Windows Forms map panel in LINQPad 9 on .NET 10. To retrieve the panel's map control directly on modern .NET, call `ObjectExtensions.GetMapControl(panel)`.
+
 ## Version 2.2.7
 
 #### GMap.NET.Core
