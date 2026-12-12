@@ -1,4 +1,4 @@
-using GMap.NET.Geometry;
+﻿using GMap.NET.Geometry;
 using GMap.NET.Services;
 using GMap.NET.Controls;
 using GMap.NET.CacheProviders;
@@ -79,7 +79,7 @@ namespace Demo.WindowsForms
                 // Config Map at Startup
                 //----------------------------------------
                 DesktopSettings.ConfigureProviders();
-                MainMap.MapProvider = GMapProviders.GoogleMap;
+                MainMap.MapProvider = GMapProviders.OpenStreetMap;
 
 
                 // Custom Map Provider
@@ -515,64 +515,7 @@ namespace Demo.WindowsForms
             }
         }
 
-        bool TryExtractLeafletjs()
-        {
-            try
-            {
-                string launch = string.Empty;
-
-                string[] x = Assembly.GetExecutingAssembly().GetManifestResourceNames();
-                foreach (string f in x)
-                {
-                    if (f.Contains("leafletjs"))
-                    {
-                        string fName = f.Replace("Demo.WindowsForms.", string.Empty);
-                        fName = fName.Replace(".", "\\");
-                        int ll = fName.LastIndexOf("\\");
-                        string name = fName.Substring(0, ll) + "." + fName.Substring(ll + 1, fName.Length - ll - 1);
-
-                        //Demo.WindowsForms.leafletjs.dist.leaflet.js
-
-                        using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(f))
-                        {
-                            string fileFullPath = MainMap.CacheLocation + name;
-
-                            if (fileFullPath.Contains("gmap.html"))
-                            {
-                                launch = fileFullPath;
-                            }
-
-                            string dir = Path.GetDirectoryName(fileFullPath);
-                            if (!Directory.Exists(dir))
-                            {
-                                Directory.CreateDirectory(dir);
-                            }
-
-                            using (var fileStream = File.Create(fileFullPath, (int)stream.Length))
-                            {
-                                // Fill the bytes[] array with the stream data
-                                byte[] bytesInStream = new byte[stream.Length];
-                                stream.Read(bytesInStream, 0, bytesInStream.Length);
-
-                                // Use FileStream object to write to the specified file
-                                fileStream.Write(bytesInStream, 0, bytesInStream.Length);
-                            }
-                        }
-                    }
-                }
-
-                if (!string.IsNullOrEmpty(launch))
-                {
-                    Process.Start(launch);
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine("TryExtractLeafletjs: " + ex);
-                return false;
-            }
-            return true;
-        }
+        
 
         #endregion
 
@@ -1299,30 +1242,7 @@ namespace Demo.WindowsForms
                     _transportWorker.CancelAsync();
                 }
             }
-        }
-
-        // http://leafletjs.com/
-        // Leaflet is a modern open-source JavaScript library for mobile-friendly interactive maps
-        // Leaflet is designed with simplicity, performance and usability in mind. It works efficiently across all major desktop and mobile platforms out of the box
-        private void checkBoxTileHost_CheckedChanged(object sender, EventArgs e)
-        {
-            if (checkBoxTileHost.Checked)
-            {
-                try
-                {
-                    MainMap.Manager.EnableTileHost(8844);
-                    TryExtractLeafletjs();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("EnableTileHost: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }
-            else
-            {
-                MainMap.Manager.DisableTileHost();
-            }
-        }
+        }        
 
         #endregion
 

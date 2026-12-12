@@ -62,7 +62,6 @@ namespace Demo.WindowsForms
             this.btnZoomCenter = new System.Windows.Forms.Button();
             this.btnAddMarker = new System.Windows.Forms.Button();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.checkBoxTileHost = new System.Windows.Forms.CheckBox();
             this.checkBoxCurrentMarker = new System.Windows.Forms.CheckBox();
             this.checkBoxCanDrag = new System.Windows.Forms.CheckBox();
             this.btnSave = new System.Windows.Forms.Button();
@@ -423,7 +422,6 @@ namespace Demo.WindowsForms
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.checkBoxTileHost);
             this.groupBox2.Controls.Add(this.checkBoxCurrentMarker);
             this.groupBox2.Controls.Add(this.checkBoxCanDrag);
             this.groupBox2.Controls.Add(this.btnSave);
@@ -438,17 +436,7 @@ namespace Demo.WindowsForms
             this.groupBox2.TabIndex = 1;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Gmap";
-            // 
-            // checkBoxTileHost
-            // 
-            this.checkBoxTileHost.AutoSize = true;
-            this.checkBoxTileHost.Location = new System.Drawing.Point(9, 123);
-            this.checkBoxTileHost.Name = "checkBoxTileHost";
-            this.checkBoxTileHost.Size = new System.Drawing.Size(68, 17);
-            this.checkBoxTileHost.TabIndex = 7;
-            this.checkBoxTileHost.Text = "Tile Host";
-            this.checkBoxTileHost.UseVisualStyleBackColor = true;
-            this.checkBoxTileHost.CheckedChanged += new System.EventHandler(this.checkBoxTileHost_CheckedChanged);
+           
             // 
             // checkBoxCurrentMarker
             // 
@@ -639,7 +627,6 @@ namespace Demo.WindowsForms
         private System.Windows.Forms.CheckBox checkBoxUseRouteCache;
         private System.Windows.Forms.CheckBox checkBoxCanDrag;
         private System.Windows.Forms.CheckBox checkBoxCurrentMarker;
-        private System.Windows.Forms.CheckBox checkBoxTileHost;
     }
 }
 

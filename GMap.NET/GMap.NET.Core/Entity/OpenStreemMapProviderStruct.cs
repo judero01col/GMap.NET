@@ -21,8 +21,11 @@ namespace GMap.NET.Entity
 
         public class Address
         {
+            public string house_number { get; set; }
             public string road { get; set; }
+            public string residential { get; set; }
             public string suburb { get; set; }
+            public string hamlet { get; set; }
             public string city { get; set; }
             public string municipality { get; set; }
             public string county { get; set; }

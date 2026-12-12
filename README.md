@@ -30,6 +30,12 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 # Release Notes
 
+## Unreleased
+
+#### GMap.NET.Core
+
+- Fixed OpenStreetMap reverse geocoding to populate the street number, district, and neighborhood, and to use the hamlet as the locality when the suburb is missing. `Placemark.Address` now contains the formatted address from Nominatim. [#74](https://github.com/judero01col/GMap.NET/issues/74)
+
 ## Version 2.3.0
 
 #### GMap.NET.Core
@@ -37,10 +43,8 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - **Breaking change:** Moved public Core types into namespaces such as `GMap.NET.Geometry`, `GMap.NET.Services`, `GMap.NET.Controls`, and `GMap.NET.Gps`. 
 - Renamed concrete ArcGIS World provider types while retaining the catalog entries for the supported layers.
 - Added `GMapProvider.Capabilities`, `Supports`, and shared interfaces for place search, traffic incidents, and traffic flow. Traffic tiles and traffic data have separate capability flags.
-- Expanded routing and location services across Azure Maps, ArcGIS, HERE, TomTom, Mapbox, Bing Maps, OpenStreetMap, and Yandex.
-- Google Maps now exposes place search through the shared interface.
-- Added native location services for MapTiler Streets and Stadia Stamen, plus routing and map matching for Stadia.
-- GraphHopper now uses its own geocoding, search, routing, and map-matching APIs and is a service-only provider.
+- Expanded routing and location services across Azure Maps, ArcGIS, HERE, TomTom, Mapbox, Bing Maps, OpenStreetMap, and Yandex. Google Maps now exposes place search through the shared interface.
+- Added native location services for MapTiler Streets and Stadia Stamen, plus routing and map matching for Stadia. GraphHopper now uses its own geocoding, search, routing, and map-matching APIs and is a service-only provider.
 - Added public ArcGIS World Imagery and NatGeo layers, removed five legacy ArcGIS layers, and fixed ArcGIS directions parsing and road-snapping requests.
 - Switched OpenCycleMap and OpenSeaMap tile requests to HTTPS.
 

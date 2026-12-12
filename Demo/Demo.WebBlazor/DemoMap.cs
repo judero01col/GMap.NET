@@ -1,4 +1,4 @@
-using GMap.NET.Geometry;
+﻿using GMap.NET.Geometry;
 using System.Collections.Concurrent;
 using System.Net;
 using System.Security.Cryptography;

@@ -64,6 +64,52 @@ public class OfflineCoreTests
     }
 
     [TestMethod]
+    public void OpenStreetMapReverseGeocodingReadsAddressParts()
+    {
+        const string displayName = "4618 Fox View Court, Florida Gardens, Palm Beach County, Florida 33467";
+        using var request = new FakeWebRequest(new JObject
+        {
+            ["display_name"] = displayName,
+            ["address"] = new JObject
+            {
+                ["house_number"] = "4618",
+                ["road"] = "Fox View Court",
+                ["residential"] = "Legend Lake Estates",
+                ["hamlet"] = "Florida Gardens",
+                ["county"] = "Palm Beach County",
+                ["state"] = "Florida",
+                ["postcode"] = "33467",
+                ["country"] = "United States of America",
+                ["country_code"] = "us"
+            }
+        }.ToString());
+
+        var maps = GMaps.Instance;
+        var previousCacheSetting = maps.UsePlacemarkCache;
+        try
+        {
+            maps.UsePlacemarkCache = false;
+            WithRequest("https://nominatim.openstreetmap.org/reverse?", request, () =>
+            {
+                var placemark = GMapProviders.OpenStreetMap.GetPlacemark(
+                    new PointLatLng(26.611049, -80.1986642), out var status);
+
+                Assert.AreEqual(GeoCoderStatusCode.OK, status);
+                Assert.IsTrue(placemark.HasValue);
+                Assert.AreEqual(displayName, placemark.Value.Address);
+                Assert.AreEqual("4618", placemark.Value.StreetNumber);
+                Assert.AreEqual("Florida Gardens", placemark.Value.LocalityName);
+                Assert.AreEqual("Palm Beach County", placemark.Value.DistrictName);
+                Assert.AreEqual("Legend Lake Estates", placemark.Value.Neighborhood);
+            });
+        }
+        finally
+        {
+            maps.UsePlacemarkCache = previousCacheSetting;
+        }
+    }
+
+    [TestMethod]
     public void SendsPlacesSearchAndReadsResults()
     {
         const string query = "Museos en Barranquilla";

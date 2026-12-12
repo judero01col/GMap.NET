@@ -369,18 +369,21 @@ namespace GMap.NET.MapProviders
                 {
                     ret = new List<Placemark>();
 
-                    var p = new Placemark(result.display_name);
-
-                    p = new Placemark
+                    var p = new Placemark
                     {
                         PlacemarkId = result.place_id,
-                        Address = result.address.ToString(),
+                        Address = result.display_name,
                         CountryName = result.address.country,
                         CountryNameCode = result.address.country_code,
                         PostalCodeNumber = result.address.postcode,
                         AdministrativeAreaName = result.address.state,
                         SubAdministrativeAreaName = result.address.city,
-                        LocalityName = result.address.suburb,
+                        LocalityName = string.IsNullOrEmpty(result.address.suburb)
+                            ? result.address.hamlet
+                            : result.address.suburb,
+                        DistrictName = result.address.county,
+                        Neighborhood = result.address.residential,
+                        StreetNumber = result.address.house_number,
                         ThoroughfareName = result.address.road
                     };
 
