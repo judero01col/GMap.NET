@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <PackageId>GMap.NET.Core</PackageId>
@@ -8,11 +8,14 @@
     <DefineConstants>MONO_disabled;SQLite;MySQL_disabled;PostgreSQL_disabled;$(DefineConstants)</DefineConstants>
     <TargetFrameworks>net46;net461;net462;net47;net471;net472;net48;net481;netstandard2.1;netcoreapp3.0;netcoreapp3.1;net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
     <TargetFrameworks Condition="'$(AndroidDemoFramework)' != ''">$(AndroidDemoFramework)</TargetFrameworks>
-    <PackageReleaseNotes>- Migrated Yandex streets to the authenticated Yandex Tiles API. Set the key with YandexMapProvider.Configure. Tile requests explicitly use Web Mercator.
-- Migrated SpainMapProvider from SIGPAC to the Spanish IGN raster TMS over HTTPS. The provider converts tile rows to TMS coordinates and supports zoom levels through 17.
-- Removed CloudMade, Yahoo map, satellite and hybrid layers, Osmarender (Tiles@home), and both OpenMapSurfer layers.
-- Removed Yandex satellite and hybrid, Sweden and Sweden Alt, and Turkey from the provider catalog. Also removed the legacy Sweden alternative base class.
-- Moved the package README into the Core project.</PackageReleaseNotes>
+    <PackageReleaseNotes>- **Breaking change:** Moved public Core types into namespaces such as `GMap.NET.Geometry`, `GMap.NET.Services`, `GMap.NET.Controls`, and `GMap.NET.Gps`. 
+- Renamed concrete ArcGIS World provider types while retaining the catalog entries for the supported layers.
+- Added `GMapProvider.Capabilities`, `Supports`, and shared interfaces for place search, traffic incidents, and traffic flow. Traffic tiles and traffic data have separate capability flags.
+- Expanded routing and location services across Azure Maps, ArcGIS, HERE, TomTom, Mapbox, Bing Maps, OpenStreetMap, and Yandex. Google Maps now exposes place search through the shared interface.
+- Added native location services for MapTiler Streets and Stadia Stamen, plus routing and map matching for Stadia. GraphHopper now uses its own geocoding, search, routing, and map-matching APIs and is a service-only provider.
+- Added public ArcGIS World Imagery and NatGeo layers, removed five legacy ArcGIS layers, and fixed ArcGIS directions parsing and road-snapping requests.
+- Switched OpenCycleMap and OpenSeaMap tile requests to HTTPS.
+</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>

@@ -17,8 +17,6 @@ Install-Package GMap.NET.WinPresentation
 Install-Package GMap.NET.Utils
 ```
 
-`GMap.NET.Blazor` targets .NET 6 through .NET 10. Use a Blazor Server host on .NET 6 or 7. For the integration example on .NET 8 or later, see the [Blazor Guide](https://github.com/judero01col/GMap.NET/wiki/Blazor-Guide#install-from-nuget).
-
 # Documentation
 
 The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the installation, usage, and integration guides.
@@ -32,40 +30,30 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 # Release Notes
 
-## Unreleased
+## Version 2.3.0
 
 #### GMap.NET.Core
 
-- Public Core types now use the namespaces for their feature areas, including `GMap.NET.Geometry`, `GMap.NET.Services`, `GMap.NET.Controls`, and `GMap.NET.Gps`. Update imports and recompile consumers when upgrading.
-- Added `GMapProvider.Capabilities` and `Supports` to discover which services a provider implements. Added shared contracts for place search, traffic incidents, and traffic flow. Traffic tile layers are advertised separately from traffic data services.
-- **Azure Maps** added route calculation, turn-by-turn directions, forward and reverse geocoding, POI search, and traffic incidents. The existing raster and traffic tile layers remain available. These integrations use `AzureSubscriptionKey`. [Azure Maps REST API](https://learn.microsoft.com/en-us/azure/azure-maps/rest-api-azure-maps)
-- **ArcGIS** added routing, directions, geocoding, road snapping, and place search to the World layers. Added `GMapProviders.ArcGIS_World_Imagery_Map` and removed five legacy layers: DarbAE, Imagery World 2D, Shaded Relief World 2D, StreetMap World 2D, and Topo US 2D.
-- ArcGIS World layers request raster tiles from public endpoints. For location services, the demos read `MapTiles:ArcGISApiKey` from the shared settings or the local `appsettings.Development.json` in Debug builds.
-- The public ArcGIS raster catalog includes NatGeo World Map, World Imagery, World Physical Map, World Shaded Relief, World Street Map, World Terrain Base, and World Topo Map.
-- `GMapProviders.ArcGIS_NatGeo_World_Map` uses the public NatGeo service and supports zoom levels through 16. The concrete World Terrain Base type changed from `ArcGisMapProvider` to `ArcGisMapProviderServices`. The catalog entry remains `GMapProviders.ArcGIS_World_Terrain_Base_Map`.
-- The ArcGIS World layers retain their `GMapProviders.ArcGIS_World_*` catalog entries. Their concrete provider types were renamed, so code that references those types directly must update the type names.
-- Fixed the parsing of ArcGIS turn-by-turn directions and updated Snap to Roads to send form-encoded parameters and preserve the service error code. Live checks verified all six public tile layers, forward and reverse geocoding, place search, routing, and directions. Snap to Roads returned HTTP 403 with the local test key.
-- **HERE and TomTom** added routing, directions, geocoding, road snapping, place search, traffic incidents, and traffic flow. HERE directions decode the Flexible Polyline format.
-- **Mapbox** added routing, directions, geocoding, road snapping, and place search. **Bing Maps** extended its existing routing and geocoding with directions, road snapping, place search, and traffic incidents.
-- **OpenStreetMap** added directions, road snapping, and place search. **Yandex** added routing, directions, geocoding, and place search. **Google Maps** exposes its existing place search through the shared interface.
-- **MapTiler Streets** now uses its documented Search and geocoding API for forward/reverse geocoding and place search (including POIs). **Stadia Stamen** layers now use Stadia's own geocoding/search v2, Valhalla routing/directions, and map-matching APIs. Configure each layer with its own API key before requesting services. Stadia's traffic-influenced routing is not an incidents/flow data API and does not advertise `Traffic`.
-- These capabilities are based on actual upstream endpoints, not a promise that every tile-only provider implements every service. Providers such as national raster/WMS layers and MBTiles remain tile-only unless their own documented service exists. Requests requiring credentials have not been verified live without provider keys.
-- **GraphHopper** now uses its own `/geocode`, `/route` and GPX `/match` APIs for geocoding, place search, directions/routing and map matching. It no longer inherits the OSM/OSRM/Nominatim service implementations or advertises raster tiles; display its results over a separately selected map layer. Set `MapTiles:GraphHopperApiKey` in the demo's `appsettings.Development.json` (or in deployment configuration); the key is required for service calls. Matching requires a GraphHopper subscription that includes it. GraphHopper offers no incident/flow traffic API in these endpoints.
-- Follow-up audit item: `OpenCycleMap*` and `OpenSeaMapHybrid` still inherit OSM service interfaces via `OpenStreetMapProviderBase`; their service flags may represent OSM/OSRM/Nominatim rather than their tile backend. No OSM fallback was added for MapTiler, Stadia or GraphHopper.
-- Extended the offline suite with sample service responses and provider capability checks.
+- **Breaking change:** Moved public Core types into namespaces such as `GMap.NET.Geometry`, `GMap.NET.Services`, `GMap.NET.Controls`, and `GMap.NET.Gps`. 
+- Renamed concrete ArcGIS World provider types while retaining the catalog entries for the supported layers.
+- Added `GMapProvider.Capabilities`, `Supports`, and shared interfaces for place search, traffic incidents, and traffic flow. Traffic tiles and traffic data have separate capability flags.
+- Expanded routing and location services across Azure Maps, ArcGIS, HERE, TomTom, Mapbox, Bing Maps, OpenStreetMap, and Yandex. Google Maps now exposes place search through the shared interface.
+- Added native location services for MapTiler Streets and Stadia Stamen, plus routing and map matching for Stadia. GraphHopper now uses its own geocoding, search, routing, and map-matching APIs and is a service-only provider.
+- Added public ArcGIS World Imagery and NatGeo layers, removed five legacy ArcGIS layers, and fixed ArcGIS directions parsing and road-snapping requests.
+- Switched OpenCycleMap and OpenSeaMap tile requests to HTTPS.
 
 #### GMap.NET.Avalonia, GMap.NET.WinForms, and GMap.NET.WinPresentation
 
-- The map controls now expose `Capabilities` and service interfaces for the selected provider. An unavailable interface returns `null`. Applications that need to use a different provider for an operation can select that provider explicitly.
+- Map controls expose the selected provider's capabilities and service interfaces.
 
 #### GMap.NET.Blazor
 
-- `GMapControl.Capabilities` exposes the capabilities of the selected provider.
+- `GMapControl` exposes the selected provider's capabilities.
 
 #### GMap.NET.Utils
 
-- Fixed NuGet warning `NU1701` on modern .NET by switching to the compile-time `LINQPad.Reference` package. Utils uses the panel API supplied by LINQPad at runtime.
-- Verified that `DumpMarkers` and both `DumpRoute` overloads share a Windows Forms map panel in LINQPad 9 on .NET 10. To retrieve the panel's map control directly on modern .NET, call `ObjectExtensions.GetMapControl(panel)`.
+- Fixed LINQPad compatibility on modern .NET and resolved NuGet warning `NU1701` by using `LINQPad.Reference`.
+- Added `ObjectExtensions.GetMapControl` to retrieve the map control from a LINQPad panel on modern .NET.
 
 ## Version 2.2.7
 

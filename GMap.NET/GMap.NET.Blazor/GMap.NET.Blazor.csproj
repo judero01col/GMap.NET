@@ -9,10 +9,8 @@
     <Title>GMap.NET.Blazor</Title>
     <Description>Interactive Leaflet maps for Blazor on .NET 6 through .NET 10, including .NET MAUI Blazor Hybrid. Supports raster tile layers, markers, routes, polygons, and map events.</Description>
     <PackageTags>blazor;aspnetcore;leaflet;maps;gis;raster-tiles</PackageTags>
-    <PackageReleaseNotes>- Updated the GMap.NET.Core dependency to 2.2.7.
-- Added LKS94 and LKS94 relief tile grids alongside Web Mercator. GMapControl can now display Lithuania map and relief layers and validates tile coordinates against the provider's grid.
-- The Web demo adds Yandex streets with linked attribution. The Android demo selects providers directly from GMapProviders.
-- The Web and Android demos load provider API keys through shared ProviderCredentials and appsettings.json. Debug builds can override settings with an optional, Git-ignored appsettings.Development.json.</PackageReleaseNotes>
+    <PackageReleaseNotes>- `GMapControl` exposes the selected provider's capabilities.
+</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../GMap.NET.Core/GMap.NET.Core.csproj" />

@@ -8,10 +8,8 @@
     <TargetFrameworks>netcoreapp3.0;netcoreapp3.1;net46;net461;net462;net47;net471;net472;net48;net481;net6.0-windows;net7.0-windows;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>
     <UseWPF>true</UseWPF>
     
-    <PackageReleaseNotes>- Updated the GMap.NET.Core dependency to 2.2.7.
-- Removed the Turkey-specific tile row inversion from WPF tile prefetching after the provider was retired.
-- Moved the package README into the WinPresentation project and linked a dedicated WPF guide with XAML and examples for markers, polygons, and routes.
-- The WPF demo loads provider API keys through shared ProviderCredentials and appsettings.json, with optional Debug overrides from appsettings.Development.json.</PackageReleaseNotes>
+    <PackageReleaseNotes>- The map controls now expose `Capabilities` and service interfaces for the selected provider. An unavailable interface returns `null`. Applications that need to use a different provider for an operation can select that provider explicitly.
+</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
