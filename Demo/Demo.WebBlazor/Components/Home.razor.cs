@@ -35,6 +35,8 @@ public partial class Home
     private DemoMapLayer SelectedLayer => Map.Layers.FirstOrDefault(layer => layer.Id == _providerId && layer.Tiles is not null)
         ?? Map.DefaultLayer;
     private GMapProvider Provider => GMapProviders.List.Single(provider => provider.Id == SelectedLayer.Id);
+    private bool CanGeocode => Provider.Supports(MapProviderCapabilities.Geocoding);
+    private bool CanRoute => Provider.Supports(MapProviderCapabilities.Routing);
     private bool OfflineAvailable => SelectedLayer.Tiles?.AllowOffline == true;
     private MapPosition _start = Origin;
     private MapPosition _end = Destination;
@@ -177,8 +179,14 @@ public partial class Home
     {
         var query = _query.Trim();
         if (query.Length is < 1 or > 256 || _busy) return;
-        var geocoder = Provider as GeocodingProvider ?? GMapProviders.OpenStreetMap;
-        var key = (((GMapProvider)geocoder).Id, query);
+        var provider = Provider;
+        if (provider is not GeocodingProvider geocoder)
+        {
+            _status = provider.Name + " does not support geocoding.";
+            return;
+        }
+
+        var key = (provider.Id, query);
         await RunOperation("Looking up place…", async () =>
         {
             if (!_cachePlaces || !_places.TryGetValue(key, out var position))
@@ -214,16 +222,24 @@ public partial class Home
 
         var point = _position;
         var label = FormatPosition(point);
-        if (!_placeInfo)
+        if (!_placeInfo || !CanGeocode)
         {
             _markers.Add(new(point, label));
             _showMarkers = true;
-            _status = "Marker added.";
+            _status = _placeInfo && !CanGeocode
+                ? "Marker added without an address; the selected provider does not support geocoding."
+                : "Marker added.";
             return;
         }
 
-        var geocoder = Provider as GeocodingProvider ?? GMapProviders.OpenStreetMap;
-        var key = (((GMapProvider)geocoder).Id, point);
+        var provider = Provider;
+        if (provider is not GeocodingProvider geocoder)
+        {
+            _status = provider.Name + " does not support reverse geocoding.";
+            return;
+        }
+
+        var key = (provider.Id, point);
         await RunOperation("Looking up marker address…", async () =>
         {
             if (!_cachePlaces || !_addresses.TryGetValue(key, out label))
@@ -258,8 +274,14 @@ public partial class Home
             return;
         }
 
-        var routing = Provider as RoutingProvider ?? GMapProviders.OpenStreetMap;
-        var key = (Provider: ((GMapProvider)routing).Id, Start: _start, End: _end, _viewport.Zoom);
+        var provider = Provider;
+        if (provider is not RoutingProvider routing)
+        {
+            _status = provider.Name + " does not support routing.";
+            return;
+        }
+
+        var key = (Provider: provider.Id, Start: _start, End: _end, _viewport.Zoom);
         await RunOperation("Calculating route…", async () =>
         {
             if (!_cacheRoutes || !_routeCache.TryGetValue(key, out var path))

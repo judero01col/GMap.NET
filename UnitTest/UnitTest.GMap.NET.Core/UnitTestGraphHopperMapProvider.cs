@@ -7,7 +7,7 @@ namespace UnitTest.GMap.NET.Core
 {
     [TestClass]
     [TestCategory("Integration")]
-    public class UnitTestOpenStreetMapGraphHopperProvider
+    public class UnitTestGraphHopperMapProvider
     {
         private string ApiKey = null!;
 
@@ -27,7 +27,7 @@ namespace UnitTest.GMap.NET.Core
         [TestMethod]
         public void TestGetPoint()
         {
-            var mapProvider = GMapProviders.OpenStreetMapGraphHopper;
+            var mapProvider = GMapProviders.GraphHopper;
             mapProvider.ApiKey = ApiKey;
 
             GeoCoderStatusCode status;
@@ -41,7 +41,7 @@ namespace UnitTest.GMap.NET.Core
         [TestMethod]
         public void TestGetPoints()
         {
-            var mapProvider = GMapProviders.OpenStreetMapGraphHopper;
+            var mapProvider = GMapProviders.GraphHopper;
             mapProvider.ApiKey = ApiKey;
 
             GeoCoderStatusCode status;
@@ -56,7 +56,7 @@ namespace UnitTest.GMap.NET.Core
         [TestMethod]
         public void TestGetPlacemark()
         {
-            var mapProvider = GMapProviders.OpenStreetMapGraphHopper;
+            var mapProvider = GMapProviders.GraphHopper;
             mapProvider.ApiKey = ApiKey;
 
             GeoCoderStatusCode status;
@@ -72,7 +72,7 @@ namespace UnitTest.GMap.NET.Core
         [TestMethod]
         public void TestGetPlacemarks()
         {
-            var mapProvider = GMapProviders.OpenStreetMapGraphHopper;
+            var mapProvider = GMapProviders.GraphHopper;
             mapProvider.ApiKey = ApiKey;
 
             List<Placemark> placemarkList;
@@ -88,7 +88,7 @@ namespace UnitTest.GMap.NET.Core
         [TestMethod]
         public void TestGetRoute()
         {
-            var mapProvider = GMapProviders.OpenStreetMapGraphHopper;
+            var mapProvider = GMapProviders.GraphHopper;
             mapProvider.ApiKey = ApiKey;
 
             var point1 = new PointLatLng(8.681495, 49.41461);
@@ -98,6 +98,47 @@ namespace UnitTest.GMap.NET.Core
 
             Assert.AreEqual(mapRoute?.Status, RouteStatusCode.OK);
             Assert.AreNotEqual(mapRoute, null);            
+        }
+
+        [TestMethod]
+        public void TestDirections()
+        {
+            var provider = GMapProviders.GraphHopper;
+            provider.ApiKey = ApiKey;
+            var start = new PointLatLng(49.41461, 8.681495);
+            var end = new PointLatLng(49.420318, 8.687872);
+
+            var status = provider.GetDirections(out GDirections directions, start, end,
+                false, false, false, false, true);
+            Assert.AreEqual(DirectionsStatusCode.OK, status);
+            Assert.IsTrue(directions.Route.Count > 1);
+        }
+
+        [TestMethod]
+        public void TestMapMatching()
+        {
+            // Matching is not included in every GraphHopper subscription.
+            if (Environment.GetEnvironmentVariable("GMAP_TEST_GRAPHHOPPER_MATCHING_ENABLED") != "1")
+                Assert.Inconclusive("Enable a GraphHopper plan with Map Matching and set " +
+                    "GMAP_TEST_GRAPHHOPPER_MATCHING_ENABLED=1.");
+            var provider = GMapProviders.GraphHopper;
+            provider.ApiKey = ApiKey;
+            var start = new PointLatLng(49.41461, 8.681495);
+            var end = new PointLatLng(49.420318, 8.687872);
+            var matched = provider.GetRoadsRoute(new List<PointLatLng>
+                { start, new PointLatLng(49.417, 8.685), end }, true);
+            Assert.AreEqual(RouteStatusCode.OK, matched.Status);
+            Assert.IsTrue(matched.Points.Count > 1);
+        }
+
+        [TestMethod]
+        public void TestPlacesSearch()
+        {
+            var provider = GMapProviders.GraphHopper;
+            provider.ApiKey = ApiKey;
+            var places = provider.SearchPlaces("Barranquilla");
+            Assert.IsTrue(places.Count > 0);
+            Assert.IsNotNull(places[0].Location);
         }
     }
 }

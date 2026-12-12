@@ -12,7 +12,7 @@ namespace GMap.NET.MapProviders
     /// <summary>
     ///     MapTiler Cloud Streets raster tiles.
     /// </summary>
-    public sealed class MapTilerStreetsMapProvider : GMapProvider
+    public sealed partial class MapTilerStreetsMapProvider : GMapProvider
     {
         private const string Host = "api.maptiler.com";
         private const string TileJsonUrl = "https://" + Host + "/maps/streets-v4/256/tiles.json";
@@ -20,6 +20,7 @@ namespace GMap.NET.MapProviders
         public static readonly MapTilerStreetsMapProvider Instance = new MapTilerStreetsMapProvider();
 
         private volatile string _tileTemplate;
+        private volatile string _apiKey;
 
         private MapTilerStreetsMapProvider()
         {
@@ -68,6 +69,7 @@ namespace GMap.NET.MapProviders
             MinZoom = minZoom;
             MaxZoom = maxZoom;
             Copyright = attribution.Trim();
+            _apiKey = apiKey.Trim();
             _tileTemplate = template;
         }
 

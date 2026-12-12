@@ -18,9 +18,8 @@ namespace Demo
                     case GoogleMapProviderBase google:
                         google.ApiKey = Read("GoogleApiKey");
                         break;
-                    case OpenStreetMapGraphHopperProvider graphHopper:
-                        graphHopper.ApiKey = Read("GraphHopperApiKey");
-                        break;
+                    case GraphHopperMapProvider graphHopper:
+                        return Required("GraphHopperApiKey", key => graphHopper.ApiKey = key);
                     case BingMapProviderBase bing:
                         var bingKey = Read("BingClientKey");
                         if (bingKey.Length != 0)

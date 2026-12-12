@@ -9,7 +9,7 @@ namespace GMap.NET.MapProviders
     /// <summary>
     ///     Stadia Maps raster tiles for Stamen styles.
     /// </summary>
-    public abstract class StadiaMapProvider : GMapProvider
+    public abstract partial class StadiaMapProvider : GMapProvider
     {
         private const string TileBase = "https://tiles.stadiamaps.com/tiles/";
         private const string StamenAttribution = "© Stadia Maps © Stamen Design © OpenStreetMap";

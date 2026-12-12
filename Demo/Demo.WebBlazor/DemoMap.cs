@@ -46,6 +46,12 @@ public sealed class DemoMap
             return new(provider.Id, provider.Name, new MapTileLayer("", ""), Barranquilla, 14);
         }
 
+        if (provider is GraphHopperMapProvider)
+        {
+            ProviderCredentials.Configure(provider, name => settings[name] ?? "");
+            return Unavailable("GraphHopper provides services, not raster tiles; select a separate map layer");
+        }
+
         if (provider is MBTilesMapProvider local)
         {
             var path = settings["MbTilesPath"];

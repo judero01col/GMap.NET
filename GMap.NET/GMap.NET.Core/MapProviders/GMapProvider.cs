@@ -58,7 +58,7 @@ namespace GMap.NET.MapProviders
         public static readonly OpenCycleTransportMapProvider OpenCycleTransportMap = OpenCycleTransportMapProvider.Instance;
 
         public static readonly OpenStreetMapProvider OpenStreetMap = OpenStreetMapProvider.Instance;
-        public static readonly OpenStreetMapGraphHopperProvider OpenStreetMapGraphHopper = OpenStreetMapGraphHopperProvider.Instance;
+        public static readonly GraphHopperMapProvider GraphHopper = GraphHopperMapProvider.Instance;
         public static readonly OpenSeaMapHybridProvider OpenSeaMapHybrid = OpenSeaMapHybridProvider.Instance;
 
 
@@ -672,7 +672,7 @@ namespace GMap.NET.MapProviders
         ///     and lets service implementations map the upstream status to a library status code.
         /// </summary>
         protected ProviderHttpResponse GetProviderResponse(string url, string jsonBody = null,
-            Action<WebRequest> configureRequest = null)
+            Action<WebRequest> configureRequest = null, string requestContentType = "application/json; charset=utf-8")
         {
             var result = new ProviderHttpResponse();
 
@@ -740,7 +740,7 @@ namespace GMap.NET.MapProviders
                 {
                     var body = Encoding.UTF8.GetBytes(jsonBody);
                     request.Method = "POST";
-                    request.ContentType = "application/json; charset=utf-8";
+                    request.ContentType = requestContentType;
                     request.ContentLength = body.Length;
                     using (var stream = request.GetRequestStream())
                     {

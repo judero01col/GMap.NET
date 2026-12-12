@@ -212,6 +212,59 @@ public class OfflineCoreTests
     }
 
     [TestMethod]
+    public void MapTilerGeocodingAndPlacesUseOfficialSearchApi()
+    {
+        var provider = GMapProviders.MapTilerStreets;
+        var previousFactory = GMapProvider.WebRequestFactory;
+        using var metadata = new FakeWebRequest(
+            "{\"tiles\":[\"https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png\"]," +
+            "\"attribution\":\"MapTiler\"}");
+        using var results = new FakeWebRequest(
+            "{\"type\":\"FeatureCollection\",\"features\":[{" +
+            "\"id\":\"poi.123\",\"text\":\"Cafe Central\",\"place_name\":\"Cafe Central, Bogota\"," +
+            "\"geometry\":{\"type\":\"Point\",\"coordinates\":[-74.07,4.71]}}]}");
+        try
+        {
+            var urls = new List<string>();
+            GMapProvider.WebRequestFactory = (_, url) =>
+            {
+                urls.Add(url);
+                return url.Contains("tiles.json") ? metadata : results;
+            };
+            provider.Configure("test&key");
+
+            Assert.IsTrue(provider.Supports(MapProviderCapabilities.Tiles |
+                MapProviderCapabilities.Geocoding | MapProviderCapabilities.PlacesSearch));
+            Assert.IsFalse(provider.Supports(MapProviderCapabilities.Routing |
+                MapProviderCapabilities.Traffic));
+
+            var status = provider.GetPoints("Cafe Central", out var points);
+            Assert.AreEqual(GeoCoderStatusCode.OK, status);
+            Assert.AreEqual(new PointLatLng(4.71, -74.07), points.Single());
+
+            status = provider.GetPlacemarks(new PointLatLng(4.71, -74.07), out var placemarks);
+            Assert.AreEqual(GeoCoderStatusCode.OK, status);
+            Assert.AreEqual("Cafe Central, Bogota", placemarks.Single().Address);
+
+            var place = provider.SearchPlaces("cafe").Single();
+            Assert.AreEqual("poi.123", place.Id);
+            Assert.AreEqual("Cafe Central", place.DisplayName);
+            Assert.AreEqual(new PointLatLng(4.71, -74.07), place.Location);
+            CollectionAssert.AreEqual(new[]
+            {
+                "https://api.maptiler.com/maps/streets-v4/256/tiles.json?key=test%26key",
+                "https://api.maptiler.com/geocoding/Cafe%20Central.json?key=test%26key",
+                "https://api.maptiler.com/geocoding/-74.07,4.71.json?key=test%26key",
+                "https://api.maptiler.com/geocoding/cafe.json?key=test%26key"
+            }, urls);
+        }
+        finally
+        {
+            GMapProvider.WebRequestFactory = previousFactory;
+        }
+    }
+
+    [TestMethod]
     public void MapboxUsesStaticStreetsAndRasterSatelliteEndpoints()
     {
         var streets = GMapProviders.MapboxStreets;
@@ -299,6 +352,274 @@ public class OfflineCoreTests
                 Assert.AreEqual("Stadia-Auth test-stadia-key", request.Headers[HttpRequestHeader.Authorization]);
                 Assert.AreEqual(style.MaxZoom == 20, provider.Copyright.Contains("OpenMapTiles"));
             }
+        }
+        finally
+        {
+            GMapProvider.WebRequestFactory = previousFactory;
+        }
+    }
+
+    [TestMethod]
+    public void StadiaGeocodingAndPlacesUseItsOwnV2Api()
+    {
+        var provider = GMapProviders.StadiaStamenToner;
+        var previousFactory = GMapProvider.WebRequestFactory;
+        using var request = new FakeWebRequest(
+            "{\"features\":[{\"properties\":{\"gid\":\"poi:123\",\"name\":\"Cafe\"," +
+            "\"formatted_address_line\":\"Cafe, Tallinn\"},\"geometry\":{\"type\":\"Point\"," +
+            "\"coordinates\":[24.75,59.44]}}]}");
+        try
+        {
+            var urls = new List<string>();
+            GMapProvider.WebRequestFactory = (_, url) =>
+            {
+                urls.Add(url);
+                return request;
+            };
+            provider.Configure("stadia-key");
+
+            Assert.IsTrue(provider.Supports(MapProviderCapabilities.Geocoding |
+                MapProviderCapabilities.PlacesSearch));
+            Assert.IsFalse(provider.Supports(MapProviderCapabilities.Traffic));
+
+            var status = provider.GetPoints("Tallinn", out var points);
+            Assert.AreEqual(GeoCoderStatusCode.OK, status);
+            Assert.AreEqual(new PointLatLng(59.44, 24.75), points.Single());
+            status = provider.GetPlacemarks(new PointLatLng(59.44, 24.75), out var placemarks);
+            Assert.AreEqual(GeoCoderStatusCode.OK, status);
+            Assert.AreEqual("Cafe, Tallinn", placemarks.Single().Address);
+            var place = provider.SearchPlaces("cafe").Single();
+            Assert.AreEqual("poi:123", place.Id);
+            Assert.AreEqual(new PointLatLng(59.44, 24.75), place.Location);
+            CollectionAssert.AreEqual(new[]
+            {
+                "https://api.stadiamaps.com/geocoding/v2/search?text=Tallinn",
+                "https://api.stadiamaps.com/geocoding/v2/reverse?point.lat=59.44&point.lon=24.75",
+                "https://api.stadiamaps.com/geocoding/v2/search?text=cafe"
+            }, urls);
+            Assert.AreEqual("Stadia-Auth stadia-key", request.Headers[HttpRequestHeader.Authorization]);
+        }
+        finally
+        {
+            GMapProvider.WebRequestFactory = previousFactory;
+        }
+    }
+
+    [TestMethod]
+    public void StadiaRoutingPostsValhallaRequestAndDecodesShape()
+    {
+        var provider = GMapProviders.StadiaStamenToner;
+        provider.Configure("stadia-key");
+        using var request = new FakeWebRequest(
+            "{\"trip\":{\"summary\":{\"length\":2.5,\"time\":150}," +
+            "\"legs\":[{\"shape\":\"??_c`|@_c`|@\",\"maneuvers\":[" +
+            "{\"instruction\":\"Head north\",\"length\":2.5,\"time\":150}]}]}}");
+        Assert.IsTrue(provider.Supports(MapProviderCapabilities.Directions | MapProviderCapabilities.Routing));
+        WithRequest("https://api.stadiamaps.com/route/v1", request, () =>
+        {
+            var status = provider.GetDirections(out GDirections direction, new PointLatLng(0, 0),
+                new PointLatLng(1, 1), true, true, false, false, true);
+            Assert.AreEqual(DirectionsStatusCode.OK, status);
+            CollectionAssert.AreEqual(new[] { new PointLatLng(0, 0), new PointLatLng(1, 1) },
+                direction.Route);
+            Assert.AreEqual("Head north", direction.Steps.Single().HtmlInstructions);
+            Assert.AreEqual("POST", request.Method);
+            Assert.AreEqual("auto", (string?)request.JsonBody["costing"]);
+            Assert.AreEqual(0, (int?)request.JsonBody["costing_options"]?["auto"]?["use_highways"]);
+            Assert.AreEqual(0, (int?)request.JsonBody["costing_options"]?["auto"]?["use_tolls"]);
+            Assert.AreEqual("Stadia-Auth stadia-key", request.Headers[HttpRequestHeader.Authorization]);
+        });
+    }
+
+    [TestMethod]
+    public void StadiaMapMatchingPostsCoordinatesAndReturnsSnappedRoute()
+    {
+        var provider = GMapProviders.StadiaStamenToner;
+        provider.Configure("stadia-key");
+        using var request = new FakeWebRequest(
+            "{\"trip\":{\"summary\":{\"time\":150},\"legs\":[{\"shape\":\"??_c`|@_c`|@\"}]}}");
+        Assert.IsTrue(provider.Supports(MapProviderCapabilities.SnapToRoads));
+        WithRequest("https://api.stadiamaps.com/map_match/v1", request, () =>
+        {
+            var route = provider.GetRoadsRoute(
+                new List<PointLatLng> { new(0, 0), new(1, 1) }, true);
+            Assert.AreEqual(RouteStatusCode.OK, route.Status);
+            CollectionAssert.AreEqual(new[] { new PointLatLng(0, 0), new PointLatLng(1, 1) },
+                route.Points);
+            Assert.AreEqual("POST", request.Method);
+            Assert.AreEqual(2, ((JArray)request.JsonBody["shape"]!).Count);
+            Assert.AreEqual("auto", (string?)request.JsonBody["costing"]);
+        });
+    }
+
+    [TestMethod]
+    public void GraphHopperGeocodesAndSearchesUsingItsOwnEndpoint()
+    {
+        var provider = GMapProviders.GraphHopper;
+        var oldKey = provider.ApiKey;
+        try
+        {
+            provider.ApiKey = "offline-key";
+            using var geocode = new FakeWebRequest(
+                "{\"hits\":[{\"name\":\"Museum\",\"osm_type\":\"N\",\"osm_id\":12," +
+                "\"point\":{\"lat\":10.98,\"lng\":-74.79},\"city\":\"Barranquilla\",\"country\":\"Colombia\"}]}");
+            WithRequest("https://graphhopper.com/api/1/geocode?q=Museum&key=offline-key", geocode, () =>
+            {
+                Assert.AreEqual(GeoCoderStatusCode.OK, provider.GetPoints("Museum", out var points));
+                Assert.AreEqual(new PointLatLng(10.98, -74.79), points.Single());
+            });
+            using var places = new FakeWebRequest(
+                "{\"hits\":[{\"name\":\"Museum\",\"osm_type\":\"N\",\"osm_id\":12," +
+                "\"point\":{\"lat\":10.98,\"lng\":-74.79},\"city\":\"Barranquilla\"}]}");
+            WithRequest("https://graphhopper.com/api/1/geocode?q=Museum&limit=10&key=offline-key",
+                places, () => Assert.AreEqual("N:12", provider.SearchPlaces("Museum").Single().Id));
+            using var reverse = new FakeWebRequest(
+                "{\"hits\":[{\"name\":\"Museum\",\"point\":{\"lat\":10.98,\"lng\":-74.79}," +
+                "\"street\":\"Calle 1\",\"housenumber\":\"2\",\"city\":\"Barranquilla\"}]}");
+            WithRequest("https://graphhopper.com/api/1/geocode?reverse=true&point=10.98,-74.79&key=offline-key",
+                reverse, () =>
+                {
+                    Assert.AreEqual(GeoCoderStatusCode.OK,
+                        provider.GetPlacemarks(new PointLatLng(10.98, -74.79), out var found));
+                    Assert.AreEqual("Calle 1", found.Single().ThoroughfareName);
+                });
+            Assert.IsTrue(provider.Supports(MapProviderCapabilities.Geocoding |
+                MapProviderCapabilities.PlacesSearch));
+            Assert.IsFalse(provider.Supports(MapProviderCapabilities.Tiles |
+                MapProviderCapabilities.Traffic));
+            Assert.IsNull(provider.GetTileImage(new GPoint(0, 0), 0));
+        }
+        finally
+        {
+            provider.ApiKey = oldKey;
+        }
+    }
+
+    [TestMethod]
+    public void GraphHopperRoutesWithViaPointsAndCustomModel()
+    {
+        var provider = GMapProviders.GraphHopper;
+        var oldKey = provider.ApiKey;
+        try
+        {
+            provider.ApiKey = "offline-key";
+            using var response = new FakeWebRequest(
+                "{\"paths\":[{\"distance\":1500,\"time\":120000,\"points\":{\"type\":\"LineString\"," +
+                "\"coordinates\":[[20,10],[20.5,10.5],[21,11]]}," +
+                "\"instructions\":[{\"text\":\"Continue\",\"distance\":1500,\"time\":120000," +
+                "\"interval\":[0,2]}]}]}");
+            WithRequest("https://graphhopper.com/api/1/route?key=offline-key", response, () =>
+            {
+                var status = provider.GetDirections(out GDirections directions,
+                    new PointLatLng(10, 20), new[] { new PointLatLng(10.5, 20.5) },
+                    new PointLatLng(11, 21), true, true, false, false, true);
+                Assert.AreEqual(DirectionsStatusCode.OK, status);
+                Assert.AreEqual(3, directions.Route.Count);
+                Assert.AreEqual("Continue", directions.Steps.Single().HtmlInstructions);
+                Assert.AreEqual("120 s", directions.Duration);
+                Assert.AreEqual("POST", response.Method);
+                Assert.AreEqual(3, ((JArray)response.JsonBody["points"]!).Count);
+                Assert.AreEqual(20, (double)response.JsonBody["points"]![0]![0]!);
+                Assert.AreEqual(true, (bool)response.JsonBody["ch.disable"]!);
+                Assert.AreEqual(2, ((JArray)response.JsonBody["custom_model"]!["priority"]!).Count);
+            });
+            Assert.IsTrue(provider.Supports(MapProviderCapabilities.Routing |
+                MapProviderCapabilities.Directions));
+        }
+        finally
+        {
+            provider.ApiKey = oldKey;
+        }
+    }
+
+    [TestMethod]
+    public void GraphHopperMatchesGpxWithoutOsmFallback()
+    {
+        var provider = GMapProviders.GraphHopper;
+        var oldKey = provider.ApiKey;
+        try
+        {
+            provider.ApiKey = "offline-key";
+            using var response = new FakeWebRequest(
+                "{\"paths\":[{\"time\":3000,\"points\":{\"coordinates\":[[20,10],[21,11]]}," +
+                "\"snapped_waypoints\":{\"coordinates\":[[20,10],[21,11]]}}]}");
+            WithRequest("https://graphhopper.com/api/1/match?profile=car&points_encoded=false&key=offline-key",
+                response, () =>
+                {
+                    var route = provider.GetRoadsRoute(
+                        new List<PointLatLng> { new(10, 20), new(11, 21) }, true);
+                    Assert.AreEqual(RouteStatusCode.OK, route.Status);
+                    Assert.AreEqual(new PointLatLng(11, 21), route.Points.Last());
+                    Assert.AreEqual("POST", response.Method);
+                    Assert.AreEqual("application/gpx+xml; charset=utf-8", response.ContentType);
+                    StringAssert.Contains(response.BodyText, "<trkpt lat=\"10\" lon=\"20\"");
+                });
+            Assert.IsTrue(provider.Supports(MapProviderCapabilities.SnapToRoads));
+        }
+        finally
+        {
+            provider.ApiKey = oldKey;
+        }
+    }
+
+    [TestMethod]
+    public void GraphHopperEmptyResultsAndMissingCredentials()
+    {
+        var provider = GMapProviders.GraphHopper;
+        var oldKey = provider.ApiKey;
+        try
+        {
+            provider.ApiKey = "";
+            Assert.AreEqual(GeoCoderStatusCode.REQUEST_DENIED,
+                provider.GetPoints("Museum", out _));
+            Assert.AreEqual(RouteStatusCode.REQUEST_DENIED,
+                provider.GetRoute(new PointLatLng(10, 20), new PointLatLng(11, 21), false, false, 12).Status);
+            Assert.AreEqual(RouteStatusCode.INVALID_REQUEST,
+                provider.GetRoadsRoute("not,coordinates", true).Status);
+            provider.ApiKey = "offline-key";
+            using var empty = new FakeWebRequest("{\"hits\":[]}");
+            WithRequest("https://graphhopper.com/api/1/geocode?", empty, () =>
+            {
+                Assert.AreEqual(GeoCoderStatusCode.ZERO_RESULTS,
+                    provider.GetPoints("nowhere", out var points));
+                Assert.AreEqual(0, points.Count);
+            });
+            using var emptyPlaces = new FakeWebRequest("{\"hits\":[]}");
+            WithRequest("https://graphhopper.com/api/1/geocode?", emptyPlaces, () =>
+                Assert.AreEqual(0, provider.SearchPlaces("nowhere").Count));
+        }
+        finally
+        {
+            provider.ApiKey = oldKey;
+        }
+    }
+
+    [TestMethod]
+    public void NewProvidersReportEmptyResultsWithoutInventingServices()
+    {
+        var previousFactory = GMapProvider.WebRequestFactory;
+        using var empty = new FakeWebRequest("{\"features\":[]}");
+        using var metadata = new FakeWebRequest(
+            "{\"tiles\":[\"https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png\"]," +
+            "\"attribution\":\"MapTiler\"}");
+        try
+        {
+            GMapProvider.WebRequestFactory = (_, url) =>
+                url.Contains("tiles.json") ? metadata : empty;
+            var mapTiler = GMapProviders.MapTilerStreets;
+            var stadia = GMapProviders.StadiaStamenToner;
+            mapTiler.Configure("test-key");
+            stadia.Configure("test-key");
+            Assert.AreEqual(GeoCoderStatusCode.ZERO_RESULTS,
+                mapTiler.GetPoints("nonexistent", out var points));
+            Assert.AreEqual(0, points.Count);
+            Assert.AreEqual(0, mapTiler.SearchPlaces("nonexistent").Count);
+            Assert.AreEqual(GeoCoderStatusCode.ZERO_RESULTS,
+                stadia.GetPlacemarks(new PointLatLng(0, 0), out var places));
+            Assert.AreEqual(0, places.Count);
+            Assert.IsFalse(mapTiler.Supports(MapProviderCapabilities.Directions |
+                MapProviderCapabilities.SnapToRoads | MapProviderCapabilities.Traffic));
+            Assert.IsFalse(stadia.Supports(MapProviderCapabilities.Traffic));
         }
         finally
         {
@@ -669,6 +990,7 @@ public class OfflineCoreTests
         public override WebHeaderCollection Headers { get; set; } = new();
 
         public JObject JsonBody => JObject.Parse(Encoding.UTF8.GetString(_body.ToArray()));
+        public string BodyText => Encoding.UTF8.GetString(_body.ToArray());
 
         public override Stream GetRequestStream() => _body;
         public override WebResponse GetResponse() => new FakeWebResponse(_jsonResponse, _responseContentType);

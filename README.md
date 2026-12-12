@@ -48,6 +48,10 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 - **HERE and TomTom** added routing, directions, geocoding, road snapping, place search, traffic incidents, and traffic flow. HERE directions decode the Flexible Polyline format.
 - **Mapbox** added routing, directions, geocoding, road snapping, and place search. **Bing Maps** extended its existing routing and geocoding with directions, road snapping, place search, and traffic incidents.
 - **OpenStreetMap** added directions, road snapping, and place search. **Yandex** added routing, directions, geocoding, and place search. **Google Maps** exposes its existing place search through the shared interface.
+- **MapTiler Streets** now uses its documented Search and geocoding API for forward/reverse geocoding and place search (including POIs). **Stadia Stamen** layers now use Stadia's own geocoding/search v2, Valhalla routing/directions, and map-matching APIs. Configure each layer with its own API key before requesting services. Stadia's traffic-influenced routing is not an incidents/flow data API and does not advertise `Traffic`.
+- These capabilities are based on actual upstream endpoints, not a promise that every tile-only provider implements every service. Providers such as national raster/WMS layers and MBTiles remain tile-only unless their own documented service exists. Requests requiring credentials have not been verified live without provider keys.
+- **GraphHopper** now uses its own `/geocode`, `/route` and GPX `/match` APIs for geocoding, place search, directions/routing and map matching. It no longer inherits the OSM/OSRM/Nominatim service implementations or advertises raster tiles; display its results over a separately selected map layer. Set `MapTiles:GraphHopperApiKey` in the demo's `appsettings.Development.json` (or in deployment configuration); the key is required for service calls. Matching requires a GraphHopper subscription that includes it. GraphHopper offers no incident/flow traffic API in these endpoints.
+- Follow-up audit item: `OpenCycleMap*` and `OpenSeaMapHybrid` still inherit OSM service interfaces via `OpenStreetMapProviderBase`; their service flags may represent OSM/OSRM/Nominatim rather than their tile backend. No OSM fallback was added for MapTiler, Stadia or GraphHopper.
 - Extended the offline suite with sample service responses and provider capability checks.
 
 #### GMap.NET.Avalonia, GMap.NET.WinForms, and GMap.NET.WinPresentation
@@ -394,7 +398,7 @@ See [Building and Testing](https://github.com/judero01col/GMap.NET/wiki/Building
 
 #### GMap.NET.Core
 
-- New Provider OpenStreetMapGraphHopper
+- New Provider GraphHopper
 - Fix OpenStreetMap GetRoute
 - .Net Framework 4.6, 4.7, 4.8 support added
 - .Net Core 3.1, 5.0, 6.0 support added
