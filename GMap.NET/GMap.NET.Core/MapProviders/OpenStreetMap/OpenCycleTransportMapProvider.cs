@@ -4,7 +4,7 @@ using System;
 namespace GMap.NET.MapProviders
 {
     /// <summary>
-    ///     OpenCycleMap Transport provider - http://www.opencyclemap.org
+    ///     OpenCycleMap Transport provider - https://www.opencyclemap.org
     /// </summary>
     public class OpenCycleTransportMapProvider : OpenStreetMapProviderBase
     {
@@ -12,7 +12,7 @@ namespace GMap.NET.MapProviders
 
         OpenCycleTransportMapProvider()
         {
-            RefererUrl = "http://www.opencyclemap.org/";
+            RefererUrl = "https://www.opencyclemap.org/";
         }
 
         static OpenCycleTransportMapProvider()
@@ -62,6 +62,6 @@ namespace GMap.NET.MapProviders
             return string.Format(UrlFormat, letter, zoom, pos.X, pos.Y);
         }
 
-        static readonly string UrlFormat = "http://{0}.tile2.opencyclemap.org/transport/{1}/{2}/{3}.png";
+        static readonly string UrlFormat = "https://{0}.tile2.opencyclemap.org/transport/{1}/{2}/{3}.png";
     }
 }

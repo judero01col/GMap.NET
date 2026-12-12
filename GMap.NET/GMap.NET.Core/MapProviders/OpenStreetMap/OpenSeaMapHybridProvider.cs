@@ -4,7 +4,7 @@ using System;
 namespace GMap.NET.MapProviders
 {
     /// <summary>
-    ///     OpenSeaMapHybrid provider - http://openseamap.org
+    ///     OpenSeaMapHybrid provider - https://openseamap.org
     /// </summary>
     public class OpenSeaMapHybridProvider : OpenStreetMapProviderBase
     {
@@ -12,7 +12,7 @@ namespace GMap.NET.MapProviders
 
         OpenSeaMapHybridProvider()
         {
-            RefererUrl = "http://openseamap.org/";
+            RefererUrl = "https://openseamap.org/";
         }
 
         static OpenSeaMapHybridProvider()
@@ -61,6 +61,6 @@ namespace GMap.NET.MapProviders
             return string.Format(UrlFormat, zoom, pos.X, pos.Y);
         }
 
-        static readonly string UrlFormat = "http://tiles.openseamap.org/seamark/{0}/{1}/{2}.png";
+        static readonly string UrlFormat = "https://tiles.openseamap.org/seamark/{0}/{1}/{2}.png";
     }
 }

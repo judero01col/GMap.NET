@@ -12,7 +12,7 @@ namespace GMap.NET.MapProviders
 
         OpenCycleMapProvider()
         {
-            RefererUrl = "http://www.opencyclemap.org/";
+            RefererUrl = "https://www.opencyclemap.org/";
         }
 
         static OpenCycleMapProvider()
@@ -62,6 +62,6 @@ namespace GMap.NET.MapProviders
             return string.Format(UrlFormat, letter, zoom, pos.X, pos.Y);
         }
 
-        static readonly string UrlFormat = "http://{0}.tile.opencyclemap.org/cycle/{1}/{2}/{3}.png";
+        static readonly string UrlFormat = "https://{0}.tile.opencyclemap.org/cycle/{1}/{2}/{3}.png";
     }
 }
