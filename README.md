@@ -36,6 +36,10 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 - Fixed OpenStreetMap reverse geocoding to populate the street number, district, and neighborhood, and to use the hamlet as the locality when the suburb is missing. `Placemark.Address` now contains the formatted address from Nominatim. [#74](https://github.com/judero01col/GMap.NET/issues/74)
 
+#### GMap.NET.WinPresentation
+
+- Added `GMapRoute.Stroke` to set the WPF route color before adding it to the map or update it while it is visible. The selected brush is retained when the route shape is recreated. [#183](https://github.com/judero01col/GMap.NET/issues/183)
+
 ## Version 2.3.0
 
 #### GMap.NET.Core

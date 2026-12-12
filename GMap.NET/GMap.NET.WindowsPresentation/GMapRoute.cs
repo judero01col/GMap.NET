@@ -24,6 +24,24 @@ namespace GMap.NET.WindowsPresentation
     {
         public List<PointLatLng> Points { get; set; }
 
+        private Brush _stroke = Brushes.Navy;
+
+        /// <summary>
+        ///     Gets or sets the brush used to draw the route.
+        /// </summary>
+        public Brush Stroke
+        {
+            get => _stroke;
+            set
+            {
+                _stroke = value;
+                if (Shape is Path path)
+                {
+                    path.Stroke = value;
+                }
+            }
+        }
+
         #region -- render cache --
 
         // World pixel coordinates of Points at CacheZoom. They only depend on the zoom, as panning
@@ -110,7 +128,7 @@ namespace GMap.NET.WindowsPresentation
                     myPath.Effect = ef;
                 }
 
-                myPath.Stroke = Brushes.Navy;
+                myPath.Stroke = Stroke;
                 myPath.StrokeThickness = 5;
                 myPath.StrokeLineJoin = PenLineJoin.Round;
                 myPath.StrokeStartLineCap = PenLineCap.Triangle;
