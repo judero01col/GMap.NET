@@ -1,5 +1,6 @@
-﻿using GMap.NET.Geometry;
+using GMap.NET.Geometry;
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Net;
@@ -14,7 +15,45 @@ namespace GMap.NET.MapProviders
     /// </summary>
     public abstract partial class AzureMapProviderBase : GMapProvider
     {
+        private static readonly Dictionary<string, string> TileLanguages =
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["ar"] = "ar",
+                ["bg"] = "bg-BG",
+                ["cs"] = "cs-CZ",
+                ["da"] = "da-DK",
+                ["de"] = "de-DE",
+                ["el"] = "el-GR",
+                ["en-AU"] = "en-AU",
+                ["en-GB"] = "en-GB",
+                ["es"] = "es-ES",
+                ["fi"] = "fi-FI",
+                ["fr"] = "fr-FR",
+                ["hu"] = "hu-HU",
+                ["id"] = "id-ID",
+                ["it"] = "it-IT",
+                ["ko"] = "ko-KR",
+                ["lt"] = "lt-LT",
+                ["lv"] = "lv-LV",
+                ["nl"] = "nl-NL",
+                ["no"] = "nb-NO",
+                ["pl"] = "pl-PL",
+                ["pt-BR"] = "pt-BR",
+                ["pt"] = "pt-PT",
+                ["pt-PT"] = "pt-PT",
+                ["ro"] = "ro-RO",
+                ["ru"] = "ru-RU",
+                ["sk"] = "sk-SK",
+                ["sl"] = "sl-SI",
+                ["sv"] = "sv-SE",
+                ["th"] = "th-TH",
+                ["tr"] = "tr-TR",
+                ["zh-CN"] = "zh-Hans-CN",
+                ["zh-TW"] = "zh-Hant-TW",
+            };
+
         private string _subscriptionKey;
+        private string _language;
 
         /// <summary>
         /// Azure Maps subscription key. When it is empty the key is left out of the tile Uri, so a request factory
@@ -46,9 +85,14 @@ namespace GMap.NET.MapProviders
         protected const string BaseUrl = "https://atlas.microsoft.com";
 
         /// <summary>
-        /// Language for map labels (IETF language tag)
+        /// Explicit Azure Maps language (IETF language tag). When unset, labeled tiles
+        /// use the global map language and Azure services keep their default language.
         /// </summary>
-        public new string Language { get; set; } = "en-US";
+        public new string Language
+        {
+            get => _language ?? "en-US";
+            set => _language = value;
+        }
 
         /// <summary>
         /// View parameter for geopolitically disputed regions
@@ -119,9 +163,17 @@ namespace GMap.NET.MapProviders
             var url = FormattableString.Invariant(
                 $"{BuildRenderUrl("tile", zoom)}&x={pos.X}&y={pos.Y}&tileSize={TileSize}");
 
-            if (!string.IsNullOrEmpty(Language) && Language != "en-US")
+            var language = _language;
+            if (language == null && (TilesetId == "microsoft.base.road" ||
+                                     TilesetId == "microsoft.base.darkgrey" ||
+                                     TilesetId == "microsoft.base.hybrid.road"))
             {
-                url += "&language=" + Uri.EscapeDataString(Language);
+                TileLanguages.TryGetValue(LanguageStr, out language);
+            }
+
+            if (!string.IsNullOrEmpty(language) && language != "en-US")
+            {
+                url += "&language=" + Uri.EscapeDataString(language);
             }
 
             if (!string.IsNullOrEmpty(View) && View != "Unified")

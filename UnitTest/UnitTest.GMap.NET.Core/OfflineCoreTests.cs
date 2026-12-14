@@ -683,8 +683,10 @@ public class OfflineCoreTests
             (Provider: GMapProviders.TomTomSatellite, Path: "satellite/tile/3/1/2", Type: "image/jpeg", MaxZoom: 19)
         };
         var previousFactory = GMapProvider.WebRequestFactory;
+        var previousLanguage = GMapProvider.Language;
         try
         {
+            GMapProvider.Language = LanguageType.Spanish;
             foreach (var layer in layers)
             {
                 using var request = new FakeWebRequest("tile", layer.Type);
@@ -707,11 +709,40 @@ public class OfflineCoreTests
                 CollectionAssert.AreEqual(new[] { "https://api.tomtom.com/maps/orbis/display/" + layer.Path }, urls);
                 Assert.AreEqual("test-tomtom-key", request.Headers["TomTom-Api-Key"]);
                 Assert.AreEqual("2", request.Headers["TomTom-Api-Version"]);
+                Assert.AreEqual(layer.Provider == GMapProviders.TomTomStreets ? "es" : null,
+                    request.Headers["Accept-Language"]);
             }
         }
         finally
         {
             GMapProvider.WebRequestFactory = previousFactory;
+            GMapProvider.Language = previousLanguage;
+        }
+    }
+
+    [TestMethod]
+    public void AzureLabeledTilesUseGlobalLanguageUnlessOverridden()
+    {
+        var provider = GMapProviders.AzureMap;
+        var previousLanguage = GMapProvider.Language;
+        var previousAzureLanguage = provider.Language;
+        try
+        {
+            GMapProvider.Language = LanguageType.Spanish;
+            provider.Language = null!;
+            using var global = new FakeWebRequest("tile", "image/png");
+            WithRequest("https://atlas.microsoft.com/map/tile?api-version=2024-04-01&tilesetId=microsoft.base.road&zoom=3&x=1&y=2&tileSize=256&language=es-ES",
+                global, () => provider.GetTileImage(new GPoint(1, 2), 3)?.Dispose());
+
+            provider.Language = "fr-FR";
+            using var overridden = new FakeWebRequest("tile", "image/png");
+            WithRequest("https://atlas.microsoft.com/map/tile?api-version=2024-04-01&tilesetId=microsoft.base.road&zoom=3&x=1&y=2&tileSize=256&language=fr-FR",
+                overridden, () => provider.GetTileImage(new GPoint(1, 2), 3)?.Dispose());
+        }
+        finally
+        {
+            provider.Language = previousAzureLanguage == "en-US" ? null! : previousAzureLanguage;
+            GMapProvider.Language = previousLanguage;
         }
     }
 

@@ -66,6 +66,32 @@ namespace GMap.NET.MapProviders
 
             request.Headers.Set("TomTom-Api-Key", _apiKey);
             request.Headers.Set("TomTom-Api-Version", "2");
+
+            if (this == Streets)
+            {
+                var language = LanguageStr;
+                switch (language)
+                {
+                    case "zh-CN":
+                        language = "zh-Hans";
+                        break;
+                    case "zh-TW":
+                        language = "zh-Hant";
+                        break;
+                    case "iw":
+                        language = "he";
+                        break;
+                    case "en-AU":
+                    case "en-GB":
+                        language = "en";
+                        break;
+                    case "pt-BR":
+                    case "pt-PT":
+                        language = "pt";
+                        break;
+                }
+                request.Headers.Set("Accept-Language", language);
+            }
         }
 
         private sealed class StreetsProvider : TomTomMapProvider
