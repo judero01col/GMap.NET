@@ -1,18 +1,22 @@
 ﻿using GMap.NET.Geometry;
 using System;
+using System.Globalization;
 
 namespace GMap.NET.MapProviders
 {
     /// <summary>
-    ///     OpenCycleMap Landscape provider - https://www.opencyclemap.org
+    ///     Thunderforest Landscape raster tiles.
     /// </summary>
     public class OpenCycleLandscapeMapProvider : OpenStreetMapProviderBase
     {
+        private const string HostedUrlFormat = "https://{0}.tile.hosted.thunderforest.com/landscape/{1}/{2}/{3}.png";
+        private const string ApiUrlFormat = "https://api.thunderforest.com/landscape/{0}/{1}/{2}.png?apikey={3}";
+
         public static readonly OpenCycleLandscapeMapProvider Instance;
 
         OpenCycleLandscapeMapProvider()
         {
-            RefererUrl = "https://www.opencyclemap.org/";
+            Copyright = "Maps © Thunderforest, Data © OpenStreetMap contributors";
         }
 
         static OpenCycleLandscapeMapProvider()
@@ -32,6 +36,11 @@ namespace GMap.NET.MapProviders
             get;
         } = "OpenCycleLandscapeMap";
 
+        /// <summary>
+        ///     Optional Thunderforest API key. When omitted, tiles are loaded from the hosted endpoint.
+        /// </summary>
+        public string ApiKey { get; set; }
+
         GMapProvider[] _overlays;
 
         public override GMapProvider[] Overlays
@@ -49,20 +58,16 @@ namespace GMap.NET.MapProviders
 
         public override PureImage GetTileImage(GPoint pos, int zoom)
         {
-            string url = MakeTileImageUrl(pos, zoom, string.Empty);
+            string apiKey = ApiKey;
+            string url = string.IsNullOrWhiteSpace(apiKey)
+                ? string.Format(CultureInfo.InvariantCulture, HostedUrlFormat,
+                    ServerLetters[GetServerNum(pos, ServerLetters.Length)], zoom, pos.X, pos.Y)
+                : string.Format(CultureInfo.InvariantCulture, ApiUrlFormat,
+                    zoom, pos.X, pos.Y, Uri.EscapeDataString(apiKey.Trim()));
 
             return GetTileImageUsingHttp(url);
         }
 
         #endregion
-
-        string MakeTileImageUrl(GPoint pos, int zoom, string language)
-        {
-            char letter = ServerLetters[GetServerNum(pos, 3)];
-            return string.Format(UrlFormat, letter, zoom, pos.X, pos.Y);
-        }
-
-
-        static readonly string UrlFormat = "https://{0}.tile3.opencyclemap.org/landscape/{1}/{2}/{3}.png";
     }
 }

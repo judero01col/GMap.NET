@@ -64,6 +64,60 @@ public class OfflineCoreTests
     }
 
     [TestMethod]
+    public void OpenCycleLandscapeLoadsFromThunderforestWithoutCachedTiles()
+    {
+        var provider = GMapProviders.OpenCycleLandscapeMap;
+        var maps = GMaps.Instance;
+        var previousKey = provider.ApiKey;
+        var previousFactory = GMapProvider.WebRequestFactory;
+        var previousMode = maps.Mode;
+        var previousUseMemoryCache = maps.UseMemoryCache;
+        var position = new GPoint(512, 340);
+        using var request = new FakeWebRequest("landscape tile", "image/png");
+
+        try
+        {
+            maps.Mode = AccessMode.ServerOnly;
+            maps.UseMemoryCache = false;
+            var urls = new List<string>();
+            GMapProvider.WebRequestFactory = (_, url) =>
+            {
+                urls.Add(url);
+                return request;
+            };
+
+            provider.ApiKey = " ";
+            foreach (var x in new[] { 511, 512, 513 })
+            {
+                using var hostedTile = maps.GetImageFrom(provider, new GPoint(x, 340), 10, out var hostedError);
+                Assert.IsNull(hostedError);
+                Assert.IsNotNull(hostedTile);
+                CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("landscape tile"), hostedTile.Data.ToArray());
+            }
+
+            provider.ApiKey = " test+key&value ";
+            using var tile = maps.GetImageFrom(provider, position, 10, out var loadError);
+            Assert.IsNull(loadError);
+            Assert.IsNotNull(tile);
+            CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("landscape tile"), tile.Data.ToArray());
+            CollectionAssert.AreEqual(new[]
+            {
+                "https://a.tile.hosted.thunderforest.com/landscape/10/511/340.png",
+                "https://b.tile.hosted.thunderforest.com/landscape/10/512/340.png",
+                "https://c.tile.hosted.thunderforest.com/landscape/10/513/340.png",
+                "https://api.thunderforest.com/landscape/10/512/340.png?apikey=test%2Bkey%26value"
+            }, urls);
+        }
+        finally
+        {
+            provider.ApiKey = previousKey;
+            GMapProvider.WebRequestFactory = previousFactory;
+            maps.Mode = previousMode;
+            maps.UseMemoryCache = previousUseMemoryCache;
+        }
+    }
+
+    [TestMethod]
     public void OpenStreetMapReverseGeocodingReadsAddressParts()
     {
         const string displayName = "4618 Fox View Court, Florida Gardens, Palm Beach County, Florida 33467";

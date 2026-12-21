@@ -34,6 +34,7 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 #### GMap.NET.Core
 
+- Fixed Landscape tile downloads that failed because the legacy OpenCycleMap hosts presented a mismatched TLS certificate. By default, `OpenCycleLandscapeMapProvider` distributes HTTPS requests across `a`, `b`, and `c` on `tile.hosted.thunderforest.com` based on tile coordinates. To use the authenticated endpoint at `api.thunderforest.com`, set `GMapProviders.OpenCycleLandscapeMap.ApiKey` before loading tiles. [#225](https://github.com/judero01col/GMap.NET/issues/225)
 - Azure Maps Road, Dark, and Hybrid and TomTom Orbis Streets now use `GMapProvider.Language` for tile labels. An explicit Azure Maps layer language takes precedence. Set the language before loading tiles and use a fresh cache when switching languages. [#171](https://github.com/judero01col/GMap.NET/issues/171)
 - Fixed OpenStreetMap reverse geocoding to populate the street number, district, and neighborhood, and to use the hamlet as the locality when the suburb is missing. `Placemark.Address` now contains the formatted address from Nominatim. [#74](https://github.com/judero01col/GMap.NET/issues/74)
 
