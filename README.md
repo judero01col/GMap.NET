@@ -30,7 +30,7 @@ The [GMap.NET Wiki](https://github.com/judero01col/GMap.NET/wiki) contains the i
 
 # Release Notes
 
-## Unreleased
+## Version 2.3.1
 
 #### GMap.NET.Core
 

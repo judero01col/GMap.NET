@@ -9,8 +9,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <DefineConstants>ContinuesMapNo;$(DefineConstants)</DefineConstants>
     
-    <PackageReleaseNotes>- The map controls now expose `Capabilities` and service interfaces for the selected provider. An unavailable interface returns `null`. Applications that need to use a different provider for an operation can select that provider explicitly.
-</PackageReleaseNotes>
+    <PackageReleaseNotes>- Updated the GMap.NET.Core dependency to $(PackageVersion).</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>

@@ -8,9 +8,7 @@
     <TargetFrameworks>net46;net461;net462;net47;net471;net472;net48;net481;net6.0-windows;net7.0-windows;net8.0-windows;net9.0-windows;net10.0-windows</TargetFrameworks>
     <UseWindowsForms>true</UseWindowsForms>
       
-    <PackageReleaseNotes>- Fixed LINQPad compatibility on modern .NET and resolved NuGet warning `NU1701` by using `LINQPad.Reference`.
-- Added `ObjectExtensions.GetMapControl` to retrieve the map control from a LINQPad panel on modern .NET.
-</PackageReleaseNotes>
+    <PackageReleaseNotes>- Updated the GMap.NET.Core and GMap.NET.WinForms dependencies to $(PackageVersion).</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>    
